@@ -45,6 +45,22 @@
             settings:keywords="@string/keywords_double_tap_power_wallet_action"
             settings:controller="com.android.settings.gestures.DoubleTapPowerForWalletPreferenceController"/>
     </PreferenceCategory>
+    <PreferenceCategory
+        android:key="gesture_double_tap_power_activation_actions"
+        android:title="@string/double_tap_power_activation_category">
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="gesture_double_power_tap_flashlight"
+            android:title="@string/double_tap_power_flashlight_action_title"
+            settings:controller="com.android.settings.gestures.DoubleTapPowerForFlashlightPreferenceController"/>
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="gesture_double_power_tap_lockdown"
+            android:title="@string/double_tap_power_lockdown_action_title"
+            settings:controller="com.android.settings.gestures.DoubleTapPowerForLockdownPreferenceController"/>
+    </PreferenceCategory>
+    <com.android.settingslib.widget.FooterPreference
+        android:key="gesture_double_tap_power_selected_item_details"
+        android:title="@string/double_tap_power_selected_item_summary"
+        settings:searchable="false" />
     <com.android.settingslib.widget.CardPreference
         android:key="gesture_double_tap_power_lockscreen_shortcut_tip"
         android:title="@string/double_tap_power_lockscreen_shortcut_tip_title"

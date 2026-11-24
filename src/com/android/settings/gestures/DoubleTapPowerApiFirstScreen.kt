@@ -84,6 +84,10 @@ class DoubleTapPowerApiFirstScreen :
                         )
                     if (launchApp == CAMERA_LAUNCH_VALUE) {
                         PowerButtonLaunchApp.CAMERA
+                    } else if (launchApp == FLASHLIGHT_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.FLASHLIGHT
+                    } else if (launchApp == LOCKDOWN_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.LOCKDOWN
                     } else {
                         PowerButtonLaunchApp.WALLET
                     }
@@ -115,10 +119,11 @@ class DoubleTapPowerApiFirstScreen :
                 }
                 execute { value ->
                     val launchApp =
-                        if (value == PowerButtonLaunchApp.CAMERA) {
-                            CAMERA_LAUNCH_VALUE
-                        } else {
-                            WALLET_LAUNCH_VALUE
+                        when (value) {
+                            PowerButtonLaunchApp.CAMERA -> CAMERA_LAUNCH_VALUE
+                            PowerButtonLaunchApp.FLASHLIGHT -> FLASHLIGHT_LAUNCH_VALUE
+                            PowerButtonLaunchApp.LOCKDOWN -> LOCKDOWN_LAUNCH_VALUE
+                            else -> WALLET_LAUNCH_VALUE
                         }
                     Settings.Secure.putInt(
                         context.contentResolver,
@@ -136,6 +141,8 @@ class DoubleTapPowerApiFirstScreen :
 
         internal const val CAMERA_LAUNCH_VALUE = 0
         internal const val WALLET_LAUNCH_VALUE = 1
+        internal const val FLASHLIGHT_LAUNCH_VALUE = 2
+        internal const val LOCKDOWN_LAUNCH_VALUE = 3
     }
 }
 
@@ -144,6 +151,8 @@ class DoubleTapPowerApiFirstScreen :
 //     DoubleTapPowerSettings.java,
 //     DoubleTapPowerForCameraPreferenceController.java,
 //     DoubleTapPowerForWalletPreferenceController.java,
+//     DoubleTapPowerForFlashlightPreferenceController.java,
+//     DoubleTapPowerForLockdownPreferenceController.java,
 // )
 
 internal enum class PowerButtonLaunchApp(override val asApiValue: Int, override val purpose: Int) :
@@ -151,6 +160,14 @@ internal enum class PowerButtonLaunchApp(override val asApiValue: Int, override 
     CAMERA(
         DoubleTapPowerApiFirstScreen.CAMERA_LAUNCH_VALUE,
         R.string.double_tap_power_camera_action_title,
+    ),
+    FLASHLIGHT(
+        DoubleTapPowerApiFirstScreen.FLASHLIGHT_LAUNCH_VALUE,
+        R.string.double_tap_power_flashlight_action_title,
+    ),
+    LOCKDOWN(
+        DoubleTapPowerApiFirstScreen.LOCKDOWN_LAUNCH_VALUE,
+        R.string.double_tap_power_lockdown_action_title,
     ),
     WALLET(
         DoubleTapPowerApiFirstScreen.WALLET_LAUNCH_VALUE,

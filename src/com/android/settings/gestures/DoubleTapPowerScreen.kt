@@ -114,13 +114,18 @@ open class DoubleTapPowerScreen(context: Context) :
             DoubleTapPowerSettingsUtils.isDoubleTapPowerButtonGestureEnabled(context) -> {
                 val onString: CharSequence = context.getText(R.string.gesture_setting_on)
                 val actionString: CharSequence =
-                    if (
+                    when {
                         DoubleTapPowerSettingsUtils
-                            .isDoubleTapPowerButtonGestureForCameraLaunchEnabled(context)
-                    ) {
-                        context.getText(R.string.double_tap_power_camera_action_summary)
-                    } else {
-                        context.getText(R.string.double_tap_power_wallet_action_summary)
+                            .isDoubleTapPowerButtonGestureForCameraLaunchEnabled(context) ->
+                            context.getText(R.string.double_tap_power_camera_action_summary)
+                        DoubleTapPowerSettingsUtils
+                            .isDoubleTapPowerButtonGestureForFlashlightEnabled(context) ->
+                            context.getText(R.string.double_tap_power_flashlight_action_summary)
+                        DoubleTapPowerSettingsUtils
+                            .isDoubleTapPowerButtonGestureForLockdownEnabled(context) ->
+                            context.getText(R.string.double_tap_power_lockdown_action_summary)
+                        else ->
+                            context.getText(R.string.double_tap_power_wallet_action_summary)
                     }
                 context.getString(R.string.double_tap_power_summary, onString, actionString)
             }

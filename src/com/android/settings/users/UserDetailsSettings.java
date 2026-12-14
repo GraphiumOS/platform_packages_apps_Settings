@@ -25,6 +25,7 @@ import static com.android.settings.flags.Flags.showSelectedUserInfoUserDetailsSe
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.admin.DevicePolicyIdentifiers;
 import android.app.admin.DevicePolicyManager;
@@ -43,9 +44,18 @@ import android.os.RemoteException;
 import android.os.Trace;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.text.InputType;
 import android.util.Log;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import com.android.internal.widget.LockPatternUtils;
+import com.android.internal.widget.LockscreenCredential;
 
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
@@ -98,6 +108,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
 
     private static final String KEY_APP_INSTALLS = "app_installs";
     private static final String KEY_RUN_IN_BACKGROUND = "allow_run_in_background";
+    private static final String KEY_DURESS_DELETE_CREDENTIAL = "user_duress_delete_credential";
 
     /** Integer extra containing the userId to manage */
     static final String EXTRA_USER_ID = "user_id";
@@ -117,10 +128,12 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
     private static final int MESSAGE_PADDING = 20;
     @VisibleForTesting
     static final int REQUEST_CONFIRM_REMOVE = 1;
+    private static final int REQUEST_CONFIRM_DURESS_DELETE = 2;
 
     private UserManager mUserManager;
     private UserCapabilities mUserCaps;
     private ActivityResultLauncher mUserRemovalCredentialConfirmationActivityResultLauncher;
+    private ActivityResultLauncher mDuressDeleteAuthLauncher;
     private boolean mGuestUserAutoCreated;
     private final AtomicBoolean mGuestCreationScheduled = new AtomicBoolean();
 
@@ -137,6 +150,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
     TwoStatePreference mGrantAdminPref;
     Preference mAppsInstallsPref;
     private SwitchPreferenceCompat mRunInBackgroundPref;
+    private Preference mDuressDeletePref;
 
     @VisibleForTesting
     UserPreference mSelectedUserPref;
@@ -170,6 +184,13 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mUserRemovalCredentialConfirmationActivityResultLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> onRemoveUserConfirmationActivityLauncherResult(result));
+        mDuressDeleteAuthLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        showUserDuressDeleteDialog();
+                    }
+                });
 
         mUserRestrictionsObserver = (key, reason) -> {
             if (mRemoveUserPref instanceof RestrictedPreference) {
@@ -210,6 +231,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mAppsInstallsPref.setSummary(UserAppsInstallSettings.getDescription(
                 requireContext(), userRestrictions));
         mAppCopyingPref.setEnabled(!userRestrictions.isSet(UserManager.DISALLOW_INSTALL_APPS));
+        updateDuressDeleteSummary();
     }
 
     @Override
@@ -254,6 +276,11 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
             return true;
         } else if (preference == mAppsInstallsPref) {
             UserAppsInstallSettings.launch(preference, mUserInfo.id);
+            return true;
+        } else if (preference == mDuressDeletePref) {
+            if (!runDuressDeleteKeyguardConfirmation()) {
+                showUserDuressDeleteDialog();
+            }
             return true;
         }
         return false;
@@ -594,6 +621,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mGrantAdminPref.setChecked(mUserInfo.isAdmin());
         mAppsInstallsPref = findPreference(KEY_APP_INSTALLS);
         mRunInBackgroundPref = findPreference(KEY_RUN_IN_BACKGROUND);
+        mDuressDeletePref = findPreference(KEY_DURESS_DELETE_CREDENTIAL);
 
         mSwitchUserPref.setVisible(mUserCaps.mUserSwitchingUiEnabled
                 && UserHandle.myUserId() != mUserInfo.id);
@@ -644,6 +672,8 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
             removePreference(KEY_APP_COPYING);
             removePreference(KEY_APP_INSTALLS);
             removePreference(KEY_RUN_IN_BACKGROUND);
+            removePreference(KEY_DURESS_DELETE_CREDENTIAL);
+            mDuressDeletePref = null;
         } else {
             if (!Utils.isVoiceCapable(context)) { // no telephony
                 removePreference(KEY_ENABLE_TELEPHONY_CALLING);
@@ -679,6 +709,13 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
             // on the current user or the user selected in user details settings is a main user.
             if (isRemoveUserDisallowed(context) || mUserInfo.isMain()) {
                 removePreference(KEY_REMOVE_USER);
+            }
+            if (isRemoveUserDisallowed(context) || mUserInfo.isMain() || mUserInfo.isGuest()) {
+                removePreference(KEY_DURESS_DELETE_CREDENTIAL);
+                mDuressDeletePref = null;
+            } else if (mDuressDeletePref != null) {
+                mDuressDeletePref.setOnPreferenceClickListener(this);
+                updateDuressDeleteSummary();
             }
 
             mAppsInstallsPref.setOnPreferenceClickListener(this);
@@ -844,6 +881,156 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         if (result.getResultCode() == Activity.RESULT_OK) {
             removeUser();
         }
+    }
+
+    private boolean runDuressDeleteKeyguardConfirmation() {
+        final ChooseLockSettingsHelper.Builder builder =
+                new ChooseLockSettingsHelper.Builder(getActivity(), this);
+        return builder
+                .setActivityResultLauncher(mDuressDeleteAuthLauncher)
+                .setRequestCode(REQUEST_CONFIRM_DURESS_DELETE)
+                .setUserId(UserHandle.myUserId())
+                .show();
+    }
+
+    private void updateDuressDeleteSummary() {
+        if (mDuressDeletePref == null || mUserInfo == null
+                || mUserInfo.id <= UserHandle.USER_SYSTEM) {
+            return;
+        }
+        final Context ctx = getContext();
+        if (ctx == null) return;
+        boolean has = false;
+        try {
+            has = new LockPatternUtils(ctx).hasUserDeleteCredential(mUserInfo.id);
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to query user delete credential", e);
+        }
+        mDuressDeletePref.setSummary(has
+                ? R.string.user_duress_delete_summary_on
+                : R.string.user_duress_delete_summary_off);
+    }
+
+    private void showUserDuressDeleteDialog() {
+        final Context ctx = getContext();
+        if (ctx == null || mUserInfo == null) return;
+        final LockPatternUtils lpu = new LockPatternUtils(ctx);
+        final boolean alreadySet;
+        boolean tmpSet = false;
+        try {
+            tmpSet = lpu.hasUserDeleteCredential(mUserInfo.id);
+        } catch (Exception ignored) {
+        }
+        alreadySet = tmpSet;
+
+        final int pad = (int) (20 * ctx.getResources().getDisplayMetrics().density);
+        final LinearLayout container = new LinearLayout(ctx);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(pad, pad / 2, pad, 0);
+
+        final TextView msg = new TextView(ctx);
+        msg.setText(getString(R.string.user_duress_delete_dialog_message, mUserInfo.name));
+        container.addView(msg);
+
+        final RadioGroup typeGroup = new RadioGroup(ctx);
+        typeGroup.setOrientation(LinearLayout.HORIZONTAL);
+        typeGroup.setPadding(0, pad / 2, 0, pad / 3);
+        final RadioButton rbPin = new RadioButton(ctx);
+        rbPin.setId(1);
+        rbPin.setText(R.string.user_duress_delete_type_pin);
+        final RadioButton rbPass = new RadioButton(ctx);
+        rbPass.setId(2);
+        rbPass.setText(R.string.user_duress_delete_type_password);
+        typeGroup.addView(rbPin);
+        typeGroup.addView(rbPass);
+        typeGroup.check(rbPin.getId());
+        container.addView(typeGroup);
+
+        final EditText etFirst = new EditText(ctx);
+        final EditText etConfirm = new EditText(ctx);
+        etFirst.setSingleLine(true);
+        etConfirm.setSingleLine(true);
+
+        final Runnable applyInputMode = () -> {
+            boolean isPin = typeGroup.getCheckedRadioButtonId() == rbPin.getId();
+            int inputType = isPin
+                    ? (InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD)
+                    : (InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            etFirst.setInputType(inputType);
+            etConfirm.setInputType(inputType);
+            etFirst.setHint(isPin ? R.string.user_duress_delete_hint_pin
+                    : R.string.user_duress_delete_hint_password);
+            etConfirm.setHint(isPin ? R.string.user_duress_delete_hint_confirm_pin
+                    : R.string.user_duress_delete_hint_confirm_password);
+            etFirst.setText("");
+            etConfirm.setText("");
+            etFirst.setError(null);
+            etConfirm.setError(null);
+        };
+        applyInputMode.run();
+        typeGroup.setOnCheckedChangeListener((g, id) -> applyInputMode.run());
+
+        container.addView(etFirst);
+        container.addView(etConfirm);
+
+        final AlertDialog.Builder builder = new AlertDialog.Builder(ctx)
+                .setTitle(R.string.user_duress_delete_dialog_title)
+                .setView(container)
+                .setPositiveButton(R.string.user_duress_delete_save, null)
+                .setNegativeButton(android.R.string.cancel, null);
+
+        if (alreadySet) {
+            builder.setNeutralButton(R.string.user_duress_delete_remove, (d, w) -> {
+                try {
+                    lpu.setUserDeleteCredential(mUserInfo.id, LockscreenCredential.createNone());
+                    Toast.makeText(ctx, R.string.user_duress_delete_removed_toast,
+                            Toast.LENGTH_SHORT).show();
+                } catch (Exception e) {
+                    Log.w(TAG, "Failed to remove user delete credential", e);
+                    Toast.makeText(ctx, R.string.user_duress_delete_failed_toast,
+                            Toast.LENGTH_SHORT).show();
+                }
+                updateDuressDeleteSummary();
+            });
+        }
+
+        final AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    final boolean isPin = typeGroup.getCheckedRadioButtonId() == rbPin.getId();
+                    final String s1 = etFirst.getText().toString();
+                    final String s2 = etConfirm.getText().toString();
+                    if (s1.length() < 4) {
+                        etFirst.setError(getString(R.string.user_duress_delete_error_short));
+                        return;
+                    }
+                    if (isPin && !s1.matches("\\d+")) {
+                        etFirst.setError(getString(R.string.user_duress_delete_error_digits));
+                        return;
+                    }
+                    if (!s1.equals(s2)) {
+                        etConfirm.setError(getString(R.string.user_duress_delete_error_mismatch));
+                        return;
+                    }
+                    LockscreenCredential cred = null;
+                    try {
+                        cred = isPin
+                                ? LockscreenCredential.createPin(s1)
+                                : LockscreenCredential.createPassword(s1);
+                        lpu.setUserDeleteCredential(mUserInfo.id, cred);
+                        Toast.makeText(ctx, R.string.user_duress_delete_saved_toast,
+                                Toast.LENGTH_SHORT).show();
+                        updateDuressDeleteSummary();
+                        dialog.dismiss();
+                    } catch (Exception e) {
+                        Log.w(TAG, "Failed to save user delete credential", e);
+                        Toast.makeText(ctx, R.string.user_duress_delete_failed_toast,
+                                Toast.LENGTH_SHORT).show();
+                    } finally {
+                        if (cred != null) cred.zeroize();
+                    }
+                }));
+        dialog.show();
     }
 
     /**

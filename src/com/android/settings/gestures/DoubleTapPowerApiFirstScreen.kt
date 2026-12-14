@@ -89,6 +89,16 @@ class DoubleTapPowerApiFirstScreen :
                         )
                     if (launchApp == CAMERA_LAUNCH_VALUE) {
                         PowerButtonLaunchApp.CAMERA
+                    } else if (launchApp == FLASHLIGHT_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.FLASHLIGHT
+                    } else if (launchApp == LOCKDOWN_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.LOCKDOWN
+                    } else if (launchApp == USER_SWITCHER_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.USER_SWITCHER
+                    } else if (launchApp == SHUTDOWN_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.SHUTDOWN
+                    } else if (launchApp == AUDIO_RECORD_LAUNCH_VALUE) {
+                        PowerButtonLaunchApp.AUDIO_RECORD
                     } else {
                         PowerButtonLaunchApp.WALLET
                     }
@@ -121,10 +131,14 @@ class DoubleTapPowerApiFirstScreen :
                 }
                 execute { value ->
                     val launchApp =
-                        if (value == PowerButtonLaunchApp.CAMERA) {
-                            CAMERA_LAUNCH_VALUE
-                        } else {
-                            WALLET_LAUNCH_VALUE
+                        when (value) {
+                            PowerButtonLaunchApp.CAMERA -> CAMERA_LAUNCH_VALUE
+                            PowerButtonLaunchApp.FLASHLIGHT -> FLASHLIGHT_LAUNCH_VALUE
+                            PowerButtonLaunchApp.LOCKDOWN -> LOCKDOWN_LAUNCH_VALUE
+                            PowerButtonLaunchApp.USER_SWITCHER -> USER_SWITCHER_LAUNCH_VALUE
+                            PowerButtonLaunchApp.SHUTDOWN -> SHUTDOWN_LAUNCH_VALUE
+                            PowerButtonLaunchApp.AUDIO_RECORD -> AUDIO_RECORD_LAUNCH_VALUE
+                            else -> WALLET_LAUNCH_VALUE
                         }
                     Settings.Secure.putInt(
                         context.contentResolver,
@@ -142,6 +156,11 @@ class DoubleTapPowerApiFirstScreen :
 
         internal const val CAMERA_LAUNCH_VALUE = 0
         internal const val WALLET_LAUNCH_VALUE = 1
+        internal const val FLASHLIGHT_LAUNCH_VALUE = 2
+        internal const val LOCKDOWN_LAUNCH_VALUE = 3
+        internal const val USER_SWITCHER_LAUNCH_VALUE = 4
+        internal const val AUDIO_RECORD_LAUNCH_VALUE = 5
+        internal const val SHUTDOWN_LAUNCH_VALUE = 6
     }
 }
 
@@ -157,6 +176,26 @@ internal enum class PowerButtonLaunchApp(override val asApiValue: Int, override 
     CAMERA(
         DoubleTapPowerApiFirstScreen.CAMERA_LAUNCH_VALUE,
         R.string.double_tap_power_camera_action_title,
+    ),
+    FLASHLIGHT(
+        DoubleTapPowerApiFirstScreen.FLASHLIGHT_LAUNCH_VALUE,
+        R.string.double_tap_power_flashlight_action_title,
+    ),
+    LOCKDOWN(
+        DoubleTapPowerApiFirstScreen.LOCKDOWN_LAUNCH_VALUE,
+        R.string.double_tap_power_lockdown_action_title,
+    ),
+    USER_SWITCHER(
+        DoubleTapPowerApiFirstScreen.USER_SWITCHER_LAUNCH_VALUE,
+        R.string.double_tap_power_user_switcher_action_title,
+    ),
+    AUDIO_RECORD(
+        DoubleTapPowerApiFirstScreen.AUDIO_RECORD_LAUNCH_VALUE,
+        R.string.double_tap_power_audio_record_action_title,
+    ),
+    SHUTDOWN(
+        DoubleTapPowerApiFirstScreen.SHUTDOWN_LAUNCH_VALUE,
+        R.string.double_tap_power_shutdown_action_title,
     ),
     WALLET(
         DoubleTapPowerApiFirstScreen.WALLET_LAUNCH_VALUE,

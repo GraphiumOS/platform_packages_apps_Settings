@@ -94,4 +94,56 @@
         android:title="@string/gesture_prevent_ringing_screen_title"
         android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
         settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
+
+    <SwitchPreference
+        android:key="gesture_three_finger_screenshot"
+        android:title="@string/three_finger_screenshot_title"
+        android:summary="@string/three_finger_screenshot_summary"
+        settings:controller="com.android.settings.gestures.ThreeFingerScreenshotPreferenceController" />
+
+    <ListPreference
+        android:key="gesture_shake"
+        android:title="@string/shake_gesture_title"
+        android:entries="@array/shake_gesture_entries"
+        android:entryValues="@array/shake_gesture_values"
+        android:summary="%s"
+        settings:controller="com.android.settings.gestures.ShakeGesturePreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="gesture_shake_sensitivity"
+        android:title="@string/shake_sensitivity_title"
+        android:summary="@string/shake_sensitivity_summary"
+        settings:textStart="@string/shake_sensitivity_low"
+        settings:textEnd="@string/shake_sensitivity_high"
+        settings:controller="com.android.settings.gestures.ShakeSensitivityPreferenceController" />
+
+    <ListPreference
+        android:key="gesture_back_tap_single"
+        android:title="@string/back_tap_single_title"
+        android:entries="@array/back_tap_gesture_entries"
+        android:entryValues="@array/back_tap_gesture_values"
+        android:summary="%s"
+        settings:controller="com.android.settings.gestures.BackTapSinglePreferenceController" />
+
+    <ListPreference
+        android:key="gesture_back_tap_double"
+        android:title="@string/back_tap_double_title"
+        android:entries="@array/back_tap_gesture_entries"
+        android:entryValues="@array/back_tap_gesture_values"
+        android:summary="%s"
+        settings:controller="com.android.settings.gestures.BackTapDoublePreferenceController" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="gesture_back_tap_sensitivity"
+        android:title="@string/back_tap_sensitivity_title"
+        android:summary="@string/back_tap_sensitivity_summary"
+        settings:textStart="@string/back_tap_sensitivity_low"
+        settings:textEnd="@string/back_tap_sensitivity_high"
+        settings:controller="com.android.settings.gestures.BackTapSensitivityPreferenceController" />
+
+    <SwitchPreference
+        android:key="gesture_volume_key_music_control"
+        android:title="@string/volume_key_music_control_title"
+        android:summary="@string/volume_key_music_control_summary"
+        settings:controller="com.android.settings.gestures.VolumeKeyMusicControlPreferenceController" />
 </PreferenceScreen>

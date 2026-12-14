@@ -47,6 +47,52 @@
         <item>1800000</item>
     </string-array>
 
+    <!-- GraphiumOS: options of the audio recording started by the power button. -->
+    <string-array name="audio_record_quality_entries">
+        <item>Low (32 kbps, small files)</item>
+        <item>Standard (64 kbps)</item>
+        <item>High (128 kbps)</item>
+        <item>Highest (192 kbps)</item>
+    </string-array>
+    <string-array name="audio_record_quality_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="audio_record_max_size_entries">
+        <item>No limit</item>
+        <item>10 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+    </string-array>
+    <string-array name="audio_record_max_size_values" translatable="false">
+        <item>0</item>
+        <item>10</item>
+        <item>50</item>
+        <item>100</item>
+        <item>500</item>
+        <item>1024</item>
+    </string-array>
+    <string-array name="audio_record_max_length_entries">
+        <item>No limit</item>
+        <item>5 minutes</item>
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+        <item>2 hours</item>
+    </string-array>
+    <string-array name="audio_record_max_length_values" translatable="false">
+        <item>0</item>
+        <item>5</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+    </string-array>
+
     <!-- Dark theme scheduling preferences  [CHAR LIMIT=NONE] -->
     <string-array name="dark_ui_scheduler_preference_titles">
         <!-- 0: None -->

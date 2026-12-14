@@ -437,4 +437,136 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="app_clipboard_read_shared_uid_warning">"The clipboard access setting, blocked access message setting, and temporary Paste access are shared among these apps:
 %1$s"</string>
 
+    <!-- Double-press power user switch target -->
+    <string name="double_tap_power_user_target_title">Switch to profile</string>
+    <string name="double_tap_power_user_target_ask">Ask: show the profile selector</string>
+    <string name="double_tap_power_user_target_unnamed">User %1$d</string>
+
+    <!-- Hardware gestures -->
+    <string name="three_finger_screenshot_title">Three-finger screenshot</string>
+    <string name="three_finger_screenshot_summary">Swipe down with three fingers to take a screenshot</string>
+    <string name="shake_gesture_title">Shake the phone</string>
+    <string name="shake_gesture_none">Do nothing</string>
+    <string name="shake_gesture_flashlight">Toggle flashlight</string>
+    <string name="shake_gesture_screenshot">Take a screenshot</string>
+    <string name="shake_gesture_camera">Open camera</string>
+    <string name="shake_gesture_lock">Lock the screen</string>
+    <string name="shake_sensitivity_title">Shake sensitivity</string>
+    <string name="shake_sensitivity_summary">Higher means a lighter shake is enough</string>
+    <string name="shake_sensitivity_low">Hard shake</string>
+    <string name="shake_sensitivity_high">Light shake</string>
+    <string name="back_tap_single_title">Back single tap</string>
+    <string name="back_tap_double_title">Back double tap</string>
+    <string name="back_tap_sensitivity_title">Back tap sensitivity</string>
+    <string name="back_tap_sensitivity_summary">Higher means a lighter tap on the back is enough</string>
+    <string name="back_tap_sensitivity_low">Firm tap</string>
+    <string name="back_tap_sensitivity_high">Light tap</string>
+    <string name="gesture_action_media_play_pause">Play or pause media</string>
+    <string name="gesture_action_media_next">Next media track</string>
+    <string name="gesture_action_notifications">Show notifications</string>
+    <string name="gesture_action_quick_settings">Open Quick Settings</string>
+    <string name="gesture_action_recents">Open recent apps</string>
+    <string name="gesture_action_home">Go Home</string>
+    <string name="gesture_action_back">Go Back</string>
+    <string name="gesture_action_dnd">Toggle Do Not Disturb</string>
+    <string name="gesture_action_ringer_toggle">Cycle ring / vibrate / silent</string>
+    <string name="gesture_action_volume_panel">Show volume panel</string>
+    <string name="gesture_action_assistant">Open digital assistant</string>
+    <string name="volume_key_music_control_title">Skip tracks with the volume keys</string>
+    <string name="volume_key_music_control_summary">While the screen is off and music plays, hold volume up for the next track or volume down for the previous one.</string>
+
+    <string-array name="shake_gesture_entries">
+        <item>@string/shake_gesture_none</item>
+        <item>@string/shake_gesture_flashlight</item>
+        <item>@string/shake_gesture_screenshot</item>
+        <item>@string/shake_gesture_camera</item>
+        <item>@string/shake_gesture_lock</item>
+        <item>@string/gesture_action_media_play_pause</item>
+        <item>@string/gesture_action_media_next</item>
+        <item>@string/gesture_action_notifications</item>
+        <item>@string/gesture_action_quick_settings</item>
+        <item>@string/gesture_action_recents</item>
+        <item>@string/gesture_action_home</item>
+        <item>@string/gesture_action_back</item>
+        <item>@string/gesture_action_dnd</item>
+        <item>@string/gesture_action_ringer_toggle</item>
+        <item>@string/gesture_action_volume_panel</item>
+        <item>@string/gesture_action_assistant</item>
+    </string-array>
+    <string-array name="shake_gesture_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+    </string-array>
+    <string-array name="back_tap_gesture_entries">
+        <item>@string/shake_gesture_none</item>
+        <item>@string/shake_gesture_flashlight</item>
+        <item>@string/shake_gesture_screenshot</item>
+        <item>@string/shake_gesture_camera</item>
+        <item>@string/shake_gesture_lock</item>
+        <item>@string/gesture_action_media_play_pause</item>
+        <item>@string/gesture_action_media_next</item>
+        <item>@string/gesture_action_notifications</item>
+        <item>@string/gesture_action_quick_settings</item>
+        <item>@string/gesture_action_recents</item>
+        <item>@string/gesture_action_home</item>
+        <item>@string/gesture_action_back</item>
+        <item>@string/gesture_action_dnd</item>
+        <item>@string/gesture_action_ringer_toggle</item>
+        <item>@string/gesture_action_volume_panel</item>
+        <item>@string/gesture_action_assistant</item>
+    </string-array>
+    <string-array name="back_tap_gesture_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+    </string-array>
+
+    <!-- Per-user lockscreen delete credential (user duress) -->
+    <string name="user_duress_delete_title">Delete user from lock screen</string>
+    <string name="user_duress_delete_summary_off">Set a PIN or password that permanently deletes this user when entered on the lock screen</string>
+    <string name="user_duress_delete_summary_on">Active — entering this PIN or password on any lock screen permanently deletes this user</string>
+    <string name="user_duress_delete_dialog_title">Lock screen delete credential</string>
+    <string name="user_duress_delete_dialog_message">Entering this credential on any lock screen will immediately and permanently delete \"%1$s\" and all of its data without confirmation. Do not use your real screen lock PIN or password.</string>
+    <string name="user_duress_delete_type_pin">PIN</string>
+    <string name="user_duress_delete_type_password">Password</string>
+    <string name="user_duress_delete_hint_pin">Enter delete PIN (at least 4 digits)</string>
+    <string name="user_duress_delete_hint_confirm_pin">Confirm delete PIN</string>
+    <string name="user_duress_delete_hint_password">Enter delete password (at least 4 characters)</string>
+    <string name="user_duress_delete_hint_confirm_password">Confirm delete password</string>
+    <string name="user_duress_delete_error_short">Must be at least 4 characters</string>
+    <string name="user_duress_delete_error_digits">PIN must contain digits only</string>
+    <string name="user_duress_delete_error_mismatch">Credentials do not match</string>
+    <string name="user_duress_delete_save">Save</string>
+    <string name="user_duress_delete_remove">Remove</string>
+    <string name="user_duress_delete_saved_toast">Lock screen delete credential saved</string>
+    <string name="user_duress_delete_removed_toast">Lock screen delete credential removed</string>
+    <string name="user_duress_delete_failed_toast">Could not save credential</string>
+
 </resources>

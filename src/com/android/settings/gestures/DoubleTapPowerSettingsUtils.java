@@ -58,6 +58,11 @@ final class DoubleTapPowerSettingsUtils {
 
     private static final int DOUBLE_TAP_POWER_BUTTON_CAMERA_LAUNCH_VALUE = 0;
     private static final int DOUBLE_TAP_POWER_BUTTON_WALLET_LAUNCH_VALUE = 1;
+    private static final int DOUBLE_TAP_POWER_BUTTON_FLASHLIGHT_LAUNCH_VALUE = 2;
+    private static final int DOUBLE_TAP_POWER_BUTTON_LOCKDOWN_LAUNCH_VALUE = 3;
+    private static final int DOUBLE_TAP_POWER_BUTTON_USER_SWITCHER_LAUNCH_VALUE = 4;
+    private static final int DOUBLE_TAP_POWER_BUTTON_AUDIO_RECORD_LAUNCH_VALUE = 5;
+    private static final int DOUBLE_TAP_POWER_BUTTON_SHUTDOWN_LAUNCH_VALUE = 6;
 
     static final int ON = 1;
     static final int OFF = 0;
@@ -100,6 +105,19 @@ final class DoubleTapPowerSettingsUtils {
                 context.getContentResolver(),
                 DOUBLE_TAP_POWER_BUTTON_GESTURE_ENABLED,
                 enable ? ON : OFF);
+    }
+
+    /** @return true if the double tap power gesture is set to open the wallet. */
+    public static boolean isDoubleTapPowerButtonGestureForWalletLaunchEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_WALLET_LAUNCH_VALUE;
     }
 
     /**
@@ -149,6 +167,186 @@ final class DoubleTapPowerSettingsUtils {
                 context.getContentResolver(),
                 DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
                 DOUBLE_TAP_POWER_BUTTON_WALLET_LAUNCH_VALUE);
+    }
+
+    /**
+     * @param context App context
+     * @return true if double tap on the power button gesture for flashlight toggle is currently
+     * enabled.
+     */
+    public static boolean isDoubleTapPowerButtonGestureForFlashlightEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_FLASHLIGHT_LAUNCH_VALUE;
+    }
+
+    /**
+     * Sets double tap power button gesture behavior to toggle the flashlight.
+     *
+     * @param context App context
+     * @return {@code true} if the setting is updated.
+     */
+    public static boolean setDoubleTapPowerButtonForFlashlight(@NonNull Context context) {
+        getMetricsFeatureProvider().action(
+                context, SettingsEnums.ACTION_DOUBLE_TAP_POWER_BUTTON_BEHAVIOR,
+                DOUBLE_TAP_POWER_BUTTON_FLASHLIGHT_LAUNCH_VALUE);
+        return Settings.Secure.putInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                DOUBLE_TAP_POWER_BUTTON_FLASHLIGHT_LAUNCH_VALUE);
+    }
+
+    /**
+     * @param context App context
+     * @return true if double tap on the power button gesture for lockdown mode is currently
+     * enabled.
+     */
+    public static boolean isDoubleTapPowerButtonGestureForLockdownEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_LOCKDOWN_LAUNCH_VALUE;
+    }
+
+    /**
+     * Sets double tap power button gesture behavior to activate lockdown mode.
+     *
+     * @param context App context
+     * @return {@code true} if the setting is updated.
+     */
+    public static boolean setDoubleTapPowerButtonForLockdown(@NonNull Context context) {
+        getMetricsFeatureProvider().action(
+                context, SettingsEnums.ACTION_DOUBLE_TAP_POWER_BUTTON_BEHAVIOR,
+                DOUBLE_TAP_POWER_BUTTON_LOCKDOWN_LAUNCH_VALUE);
+        return Settings.Secure.putInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                DOUBLE_TAP_POWER_BUTTON_LOCKDOWN_LAUNCH_VALUE);
+    }
+
+    /**
+     * Returns true if the double tap power button gesture starts or stops an audio recording.
+     *
+     * @param context App context
+     */
+    public static boolean isDoubleTapPowerButtonGestureForAudioRecordEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_AUDIO_RECORD_LAUNCH_VALUE;
+    }
+
+    /**
+     * Sets double tap power button gesture behavior to start or stop an audio recording.
+     *
+     * @param context App context
+     * @return {@code true} if the setting is updated.
+     */
+    public static boolean setDoubleTapPowerButtonForAudioRecord(@NonNull Context context) {
+        getMetricsFeatureProvider().action(
+                context, SettingsEnums.ACTION_DOUBLE_TAP_POWER_BUTTON_BEHAVIOR,
+                DOUBLE_TAP_POWER_BUTTON_AUDIO_RECORD_LAUNCH_VALUE);
+        return Settings.Secure.putInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                DOUBLE_TAP_POWER_BUTTON_AUDIO_RECORD_LAUNCH_VALUE);
+    }
+
+    /**
+     * Returns true if the double tap power button gesture opens the profile selector.
+     *
+     * @param context App context
+     */
+    public static boolean isDoubleTapPowerButtonGestureForUserSwitcherEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_USER_SWITCHER_LAUNCH_VALUE;
+    }
+
+    /**
+     * Sets double tap power button gesture behavior to open the profile selector.
+     *
+     * @param context App context
+     * @return {@code true} if the setting is updated.
+     */
+    public static boolean setDoubleTapPowerButtonForUserSwitcher(@NonNull Context context) {
+        getMetricsFeatureProvider().action(
+                context, SettingsEnums.ACTION_DOUBLE_TAP_POWER_BUTTON_BEHAVIOR,
+                DOUBLE_TAP_POWER_BUTTON_USER_SWITCHER_LAUNCH_VALUE);
+        return Settings.Secure.putInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                DOUBLE_TAP_POWER_BUTTON_USER_SWITCHER_LAUNCH_VALUE);
+    }
+
+    /**
+     * Returns true if the double tap power button gesture asks to shut the device down.
+     *
+     * @param context App context
+     */
+    public static boolean isDoubleTapPowerButtonGestureForShutdownEnabled(
+            @NonNull Context context) {
+        return Settings.Secure.getInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                context.getResources()
+                        .getInteger(
+                                R.integer
+                                        .config_doubleTapPowerGestureMultiTargetDefaultAction))
+                == DOUBLE_TAP_POWER_BUTTON_SHUTDOWN_LAUNCH_VALUE;
+    }
+
+    /**
+     * Sets double tap power button gesture behavior to ask to shut the device down.
+     *
+     * @param context App context
+     * @return {@code true} if the setting is updated.
+     */
+    public static boolean setDoubleTapPowerButtonForShutdown(@NonNull Context context) {
+        getMetricsFeatureProvider().action(
+                context, SettingsEnums.ACTION_DOUBLE_TAP_POWER_BUTTON_BEHAVIOR,
+                DOUBLE_TAP_POWER_BUTTON_SHUTDOWN_LAUNCH_VALUE);
+        return Settings.Secure.putInt(
+                context.getContentResolver(),
+                DOUBLE_TAP_POWER_BUTTON_GESTURE_TARGET_ACTION,
+                DOUBLE_TAP_POWER_BUTTON_SHUTDOWN_LAUNCH_VALUE);
+    }
+
+    /** Bitmask of Settings.Secure.LOCKDOWN_ACTION_* run by the lockdown gesture. */
+    public static int getLockdownActions(@NonNull Context context) {
+        return Settings.Secure.getInt(context.getContentResolver(),
+                Settings.Secure.DOUBLE_TAP_POWER_LOCKDOWN_ACTIONS,
+                Settings.Secure.LOCKDOWN_ACTIONS_DEFAULT);
+    }
+
+    /** Turns one Settings.Secure.LOCKDOWN_ACTION_* flag on or off. */
+    public static boolean setLockdownAction(@NonNull Context context, int flag, boolean on) {
+        int actions = getLockdownActions(context);
+        actions = on ? (actions | flag) : (actions & ~flag);
+        return Settings.Secure.putInt(context.getContentResolver(),
+                Settings.Secure.DOUBLE_TAP_POWER_LOCKDOWN_ACTIONS, actions);
     }
 
     /**

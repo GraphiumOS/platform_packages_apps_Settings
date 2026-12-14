@@ -20,6 +20,20 @@ public class UsbPortSecurityPrefController extends IntSettingPrefController {
                 com.android.internal.R.bool.config_usb_port_security_applies_to_pogo_pins);
     }
 
+    private final UsbPortLinkedPrefs mLinked = new UsbPortLinkedPrefs(mContext, this::updatePreference);
+
+    @Override
+    public void onResume(@androidx.annotation.NonNull androidx.lifecycle.LifecycleOwner owner) {
+        super.onResume(owner);
+        mLinked.start();
+    }
+
+    @Override
+    public void onPause(@androidx.annotation.NonNull androidx.lifecycle.LifecycleOwner owner) {
+        mLinked.stop();
+        super.onPause(owner);
+    }
+
     @Override
     public int getAvailabilityStatus() {
         String prefKey = getPreferenceKey();

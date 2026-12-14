@@ -33,6 +33,15 @@ public class RadioButtonPickerFragment2 extends RadioButtonPickerFragment {
 
     private AbstractListPreferenceController prefController;
 
+    /** The arguments that open this picker for a controller and key directly, without a preference. */
+    public static android.os.Bundle makeArgs(String prefControllerClass, String prefKey) {
+        android.os.Bundle args = new android.os.Bundle();
+        args.putString(KEY_PREF_CONTROLLER_CLASS, prefControllerClass);
+        args.putString(KEY_PREF_KEY, prefKey);
+        args.putBoolean(EXTRA_FOR_WORK, false);
+        return args;
+    }
+
     public static void fillArgs(Preference pref, AbstractListPreferenceController pc, boolean isForWork) {
         Bundle args = pref.getExtras();
         args.putString(KEY_PREF_CONTROLLER_CLASS, pc.getClass().getName());

@@ -8,6 +8,7 @@ import android.content.pm.GosPackageState
 import android.content.pm.GosPackageStateFlag
 import android.content.pm.PackageManager.NameNotFoundException
 import android.ext.PackageId
+import android.ext.settings.ExtSettings
 import android.ext.settings.app.AswBlockPlayIntegrityApi
 import android.net.Uri
 import android.os.Bundle
@@ -47,6 +48,7 @@ fun AppManagePlayIntegrityApiPreference(app: ApplicationInfo) {
 class AppManagePlayIntegrityApiFragment : AppInfoWithHeader() {
     private lateinit var showUsageNotifsSwitch: SwitchPreferenceCompat
     private lateinit var blockUsageAttemptsSwitch: SwitchPreferenceCompat
+    private lateinit var blockByDefaultSwitch: SwitchPreferenceCompat
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,6 +99,18 @@ class AppManagePlayIntegrityApiFragment : AppInfoWithHeader() {
             }
             screen.addPreference(this)
         }
+        blockByDefaultSwitch = SwitchPreferenceCompat(prefCtx).apply {
+            setTitle(R.string.app_play_integrity_block_by_default)
+            setSummary(R.string.app_play_integrity_block_by_default_summary)
+            setOnPreferenceChangeListener { _, value ->
+                val res = ExtSettings.BLOCK_PLAY_INTEGRITY_API_BY_DEFAULT.put(
+                        requireContext(), value as Boolean)
+                // the per-app switch follows the default unless it was set for this app
+                view?.post { refreshUi() }
+                res
+            }
+            screen.addPreference(this)
+        }
         AswAdapterManagePlayIntegrityApi.addAppListPageLink(
                 screen, getText(R.string.app_play_integrity_see_all_apps))
 
@@ -111,6 +125,9 @@ class AppManagePlayIntegrityApiFragment : AppInfoWithHeader() {
 
         blockUsageAttemptsSwitch.isChecked = AswBlockPlayIntegrityApi.I
                 .get(requireContext(), mUserId, appInfo, gosPs)
+
+        blockByDefaultSwitch.isChecked =
+                ExtSettings.BLOCK_PLAY_INTEGRITY_API_BY_DEFAULT.get(requireContext())
 
         return true
     }

@@ -172,6 +172,9 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
                     com.android.settings.applications.AswAdapterManagePlayIntegrityApi.makeAppListPageProvider(),
                     com.android.settings.applications.AswAdapterUseExecSpawning.makeAppListPageProvider(),
                     com.android.settings.applications.AswAdapterClipboardRead.makeAppListPageProvider(),
+                    com.android.settings.applications.AswAdapterForceCoarseLocation.makeAppListPageProvider(),
+                    com.android.settings.applications.AswAdapterSpoofBatteryState.makeAppListPageProvider(),
+                    com.android.settings.applications.AswAdapterUseUtcTimeZone.makeAppListPageProvider(),
                     com.android.settings.network.telephony.carriersettingsoverride.CarrierSettingsOverridesProvider,
                 )
             )

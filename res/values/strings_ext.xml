@@ -105,6 +105,13 @@ No query or data is sent to the server. These files contain orbits and statuses 
     <string name="psds_disabled_summary">Will make acquiring location lock significantly slower, especially if SUPL is turned off too</string>
 
     <string name="contact_scopes">Contact Scopes</string>
+    <string name="call_log_scopes">Call Log Scopes</string>
+    <string name="calendar_scopes">Calendar Scopes</string>
+    <string name="sms_scopes">SMS Scopes</string>
+    <string name="location_scopes">Location Scopes</string>
+    <string name="scopes_title">Scopes</string>
+    <string name="scopes_summary">Storage, Contact, Call Log, Calendar, SMS and Location Scopes: what each app can see</string>
+    <string name="scopes_none">No apps use this Scope</string>
 
     <string name="storage_scopes">Storage Scopes</string>
 
@@ -167,6 +174,48 @@ There are HTTP, HTTPS, DNS, DNS-over-TLS and DNS-over-HTTPS connectivity checks.
     <string name="view_logs">View logs</string>
 
     <string name="usbc_port_title">USB-C port</string>
+    <string name="app_play_integrity_block_by_default">Block for all apps by default</string>
+    <string name="app_play_integrity_block_by_default_summary">Applies to apps where you haven\'t chosen otherwise</string>
+    <string name="app_force_coarse_location_title">Approximate location only</string>
+    <string name="app_account_access_title">Account access</string>
+    <string name="app_account_access_no_accounts">There are no accounts on this device</string>
+    <plurals name="app_account_access_summary">
+        <item quantity="one"><xliff:g id="visible">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g> account visible</item>
+        <item quantity="other"><xliff:g id="visible">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g> accounts visible</item>
+    </plurals>
+    <string name="app_account_access_footer">The app can see only the accounts that are turned on here. The app that manages an account always has access to it. Old apps can also see accounts with the Contacts permission; Contact Scopes can be used instead of that permission.</string>
+    <string name="hide_install_details_title">Hide when apps were installed</string>
+    <string name="other_sensors_off_title">Sensors off</string>
+    <string name="other_sensors_off_summary">Apps can\'t use sensors that need the Sensors permission, such as the accelerometer and gyroscope. Also available as a Quick Settings tile.</string>
+    <string name="hide_install_details_summary">Apps see placeholder install and update times, and no installer, for other apps. System apps and each app\'s own details aren\'t affected.</string>
+    <string name="app_fingerprinting_ir_is_system_app">Not available for system apps</string>
+    <string name="app_spoof_battery_title">Hide battery state</string>
+    <string name="app_spoof_battery_on">Hidden</string>
+    <string name="app_spoof_battery_off">Not hidden</string>
+    <string name="app_spoof_battery_on_summary">The app sees a fixed battery state: 80%, not charging</string>
+    <string name="app_spoof_battery_off_summary">The app sees the real battery state</string>
+    <string name="app_spoof_battery_footer">Battery level, charging state, temperature and charge cycles can be used to recognize a device across apps. With this on, the app sees fixed values instead. Apps that show or react to the battery level won\'t work as expected.</string>
+    <string name="app_utc_time_zone_title">App time zone</string>
+    <string name="app_utc_time_zone_on">Chosen time zone</string>
+    <string name="app_time_zone_choose_title">Time zone for this app</string>
+    <string name="app_utc_time_zone_off">Device time zone</string>
+    <string name="app_utc_time_zone_on_summary">The app uses the time zone chosen below (UTC unless you pick another one) instead of your device time zone</string>
+    <string name="app_utc_time_zone_off_summary">The app uses your device time zone</string>
+    <string name="app_utc_time_zone_footer">The time zone reveals roughly where you are. With this on, the app uses the time zone you choose, so times it shows may be off by the difference to your time zone. Other apps can see which time zone is chosen for each app. Native code in the app can still read the device time zone.</string>
+    <string name="app_force_coarse_location_on">Approximate only</string>
+    <string name="app_force_coarse_location_off">As granted</string>
+    <string name="app_force_coarse_location_on_summary">The app gets your approximate location, even if it has precise location permission</string>
+    <string name="app_force_coarse_location_off_summary">The app gets precise location if it has precise location permission</string>
+    <string name="app_force_coarse_location_ir_is_system_app">Not available for system apps</string>
+    <string name="app_force_coarse_location_footer">With approximate location only, the app sees your location to within about 3 km (2 miles), as if you had granted only approximate location. Some apps that need precise location, such as navigation apps, may not work as expected.</string>
+    <string name="coarse_location_default_title">Approximate location for all apps</string>
+    <string name="coarse_location_default_summary">Apps get only approximate location, even with precise location allowed. An app can override this in its App info.</string>
+    <string name="spoof_battery_default_title">Hide battery state from apps</string>
+    <string name="spoof_battery_default_summary">Apps see a fixed battery state. An app can override this in its App info.</string>
+    <string name="utc_time_zone_default_title">UTC time zone for apps</string>
+    <string name="utc_time_zone_default_summary">Apps see the UTC time zone instead of yours. An app can override this in its App info.</string>
+    <string name="usbc_port_auto_revert_title">Turn off USB-C port data automatically</string>
+    <string name="usbc_port_auto_revert_footer">When the USB-C port is set to On, for example from the Quick Settings tile, it goes back to its previous mode after the selected time, even if the device is locked.</string>
     <string name="usbc_port_off_title">Off</string>
     <string name="usbc_port_off_summary">Turns off the USB-C port.
         Doesn’t impact the separate charging mode, which is activated by turning off the device and plugging it in to a charger.

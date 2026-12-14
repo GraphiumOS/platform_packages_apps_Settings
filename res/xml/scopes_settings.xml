@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/scopes_title">
+
+    <!-- Filled by ScopesPrefController: a category per Scope, listing the apps that use it. -->
+    <PreferenceCategory
+        android:key="scopes_container" />
+
+</PreferenceScreen>

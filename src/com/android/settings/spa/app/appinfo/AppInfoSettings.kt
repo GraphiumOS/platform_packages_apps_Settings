@@ -174,6 +174,10 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             AppPermissionPreference(app)
             AppStorageScopesPreference(app)
             AppContactScopesPreference(app)
+            AppCallLogScopesPreference(app)
+            AppCalendarScopesPreference(app)
+            AppSmsScopesPreference(app)
+            AppLocationScopesPreference(app)
             AppStoragePreference(app)
             InstantAppDomainsPreference(app)
             AppDataUsagePreference(app)
@@ -219,6 +223,9 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
         Category(title = stringResource(R.string.advanced_apps)) {
             com.android.settings.applications.AppManagePlayIntegrityApiPreference(app)
             com.android.settings.applications.AppClipboardReadPreference(app)
+            com.android.settings.applications.AppForceCoarseLocationPreference(app)
+            com.android.settings.applications.AppFingerprintingPreferences(app)
+            com.android.settings.applications.AppAccountAccessPreference(app)
             ManageAgentAppInteractionAccessPreference(app)
             if (
                 android.companion.virtualdevice.flags.Flags.computerControlAccess() &&

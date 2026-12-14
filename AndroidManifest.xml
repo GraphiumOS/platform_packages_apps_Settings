@@ -490,6 +490,21 @@
             </intent-filter>
         </receiver>
 
+        <!-- GraphiumOS: opens the USB-C port setting directly (USB-C reminder).
+             Only callers that may change secure settings (system_server, SystemUI) can start it. -->
+        <activity
+            android:name=".security.UsbPortSecurityActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.settings.USB_PORT_SECURITY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name="Settings$MemtagPageActivity"
             android:label="@string/memtag_title"

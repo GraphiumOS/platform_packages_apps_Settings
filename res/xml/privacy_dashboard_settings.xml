@@ -161,9 +161,45 @@
         settings:controller="com.android.settings.privacy.EnableContentCaptureWithServiceSettingsPreferenceController"/>
 
     <Preference
+        android:key="scopes"
+        android:title="@string/scopes_title"
+        android:summary="@string/scopes_summary"
+        android:fragment="com.android.settings.privacy.ScopesSettingsFragment" />
+
+    <Preference
         android:key="app_clipboard_read"
         android:title="@string/app_clipboard_read_title"
         android:summary="@string/app_clipboard_read_summary"
         android:fragment="com.android.settings.applications.ClipboardAccessFragment" />
+
+    <SwitchPreferenceCompat
+        android:key="hide_install_details"
+        android:title="@string/hide_install_details_title"
+        android:summary="@string/hide_install_details_summary"
+        settings:controller="com.android.settings.privacy.HideInstallDetailsPrefController" />
+
+    <SwitchPreferenceCompat
+        android:key="coarse_location_default"
+        android:title="@string/coarse_location_default_title"
+        android:summary="@string/coarse_location_default_summary"
+        settings:controller="com.android.settings.privacy.CoarseLocationByDefaultPrefController" />
+
+    <SwitchPreferenceCompat
+        android:key="spoof_battery_default"
+        android:title="@string/spoof_battery_default_title"
+        android:summary="@string/spoof_battery_default_summary"
+        settings:controller="com.android.settings.privacy.SpoofBatteryByDefaultPrefController" />
+
+    <SwitchPreferenceCompat
+        android:key="utc_time_zone_default"
+        android:title="@string/utc_time_zone_default_title"
+        android:summary="@string/utc_time_zone_default_summary"
+        settings:controller="com.android.settings.privacy.UtcTimeZoneByDefaultPrefController" />
+
+    <SwitchPreferenceCompat
+        android:key="other_sensors_off"
+        android:title="@string/other_sensors_off_title"
+        android:summary="@string/other_sensors_off_summary"
+        settings:controller="com.android.settings.privacy.SensorsOffPrefController" />
 
 </PreferenceScreen>

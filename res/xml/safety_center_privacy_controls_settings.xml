@@ -72,11 +72,32 @@
             android:order="50" />
 
         <Preference
+            android:key="scopes"
+            android:title="@string/scopes_title"
+            android:summary="@string/scopes_summary"
+            android:fragment="com.android.settings.privacy.ScopesSettingsFragment"
+            android:order="59" />
+
+        <Preference
             android:key="app_clipboard_read"
             android:title="@string/app_clipboard_read_title"
             android:summary="@string/app_clipboard_read_summary"
             android:fragment="com.android.settings.applications.ClipboardAccessFragment"
             android:order="60" />
+
+        <SwitchPreferenceCompat
+            android:key="hide_install_details"
+            android:title="@string/hide_install_details_title"
+            android:summary="@string/hide_install_details_summary"
+            settings:controller="com.android.settings.privacy.HideInstallDetailsPrefController"
+            android:order="65" />
+
+        <SwitchPreferenceCompat
+            android:key="other_sensors_off"
+            android:title="@string/other_sensors_off_title"
+            android:summary="@string/other_sensors_off_summary"
+            settings:controller="com.android.settings.privacy.SensorsOffPrefController"
+            android:order="66" />
 
         <!-- Show passwords -->
         <SwitchPreferenceCompat

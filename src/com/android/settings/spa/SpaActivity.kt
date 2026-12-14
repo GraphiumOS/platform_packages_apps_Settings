@@ -21,6 +21,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.VisibleForTesting
+import com.android.settings.graphium.GraphiumThemeManager
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin
 import com.android.settingslib.spa.framework.BrowseActivity
@@ -30,12 +31,31 @@ import com.android.settingslib.spa.framework.util.appendSpaParams
 import com.google.android.setupcompat.util.WizardManagerHelper
 
 class SpaActivity : BrowseActivity() {
+    private var appliedGraphiumTheme = false
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(GraphiumThemeManager.wrapContext(newBase))
+    }
+
     override fun isPageEnabled(page: SettingsPage) =
         super.isPageEnabled(page) && !isSuwAndPageBlocked(page.sppName)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (!WizardManagerHelper.isAnySetupWizard(intent)) {
+            appliedGraphiumTheme = GraphiumThemeManager.isGraphiumThemeEnabled(this)
+            GraphiumThemeManager.applyThemeOverlayIfEnabled(this)
+        }
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(HideNonSystemOverlayMixin(this))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!WizardManagerHelper.isAnySetupWizard(intent) &&
+            appliedGraphiumTheme != GraphiumThemeManager.isGraphiumThemeEnabled(this)
+        ) {
+            recreate()
+        }
     }
 
     companion object {

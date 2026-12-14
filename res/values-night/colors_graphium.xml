@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 GraphiumOS
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+    <!-- Graphium Oceanic Dark Palette -->
+    <color name="graphium_primary">#8FD0FF</color>
+    <color name="graphium_on_primary">#00344E</color>
+    <color name="graphium_primary_container">#004B6F</color>
+    <color name="graphium_on_primary_container">#CAE6FF</color>
+    <color name="graphium_primary_inverse">#006493</color>
+
+    <color name="graphium_secondary">#B5C9D8</color>
+    <color name="graphium_on_secondary">#20333E</color>
+    <color name="graphium_secondary_container">#364955</color>
+    <color name="graphium_on_secondary_container">#D1E5F5</color>
+
+    <color name="graphium_tertiary">#CCC0EA</color>
+    <color name="graphium_on_tertiary">#332B4C</color>
+    <color name="graphium_tertiary_container">#4A4164</color>
+    <color name="graphium_on_tertiary_container">#E8DDFF</color>
+
+    <color name="graphium_error">#FFB4AB</color>
+    <color name="graphium_on_error">#690005</color>
+    <color name="graphium_error_container">#93000A</color>
+    <color name="graphium_on_error_container">#FFDAD6</color>
+
+    <color name="graphium_background">#0E1419</color>
+    <color name="graphium_on_background">#DEE3E8</color>
+    <color name="graphium_surface">#0E1419</color>
+    <color name="graphium_on_surface">#DEE3E8</color>
+    <color name="graphium_surface_variant">#3E4850</color>
+    <color name="graphium_on_surface_variant">#BEC8D0</color>
+    <color name="graphium_surface_bright">#242B31</color>
+    <color name="graphium_surface_dim">#0E1419</color>
+    <color name="graphium_surface_container_lowest">#090F13</color>
+    <color name="graphium_surface_container_low">#161C21</color>
+    <color name="graphium_surface_container">#1A2026</color>
+    <color name="graphium_surface_container_high">#242B31</color>
+    <color name="graphium_surface_container_highest">#2F363C</color>
+
+    <color name="graphium_inverse_surface">#DEE3E8</color>
+    <color name="graphium_inverse_on_surface">#2C3135</color>
+    <color name="graphium_outline">#88929A</color>
+    <color name="graphium_outline_variant">#3E4850</color>
+</resources>

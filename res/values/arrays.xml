@@ -47,6 +47,21 @@
         <item>1800000</item>
     </string-array>
 
+    <!-- GraphiumOS: longer screen timeouts, appended to screen_timeout_entries/values in code so that
+         the translated screen_timeout_entries keep the same length as screen_timeout_values. -->
+    <string-array name="screen_timeout_extra_entries">
+        <item>45 minutes</item>
+        <item>1 hour</item>
+        <item>2 hours</item>
+    </string-array>
+
+    <!-- Do not translate. -->
+    <string-array name="screen_timeout_extra_values" translatable="false">
+        <item>2700000</item>
+        <item>3600000</item>
+        <item>7200000</item>
+    </string-array>
+
     <!-- GraphiumOS: options of the audio recording started by the power button. -->
     <string-array name="audio_record_quality_entries">
         <item>Low (32 kbps, small files)</item>

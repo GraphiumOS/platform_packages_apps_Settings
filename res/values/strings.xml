@@ -17008,4 +17008,22 @@
     <string name="user_avatar_color_summary">Replaces the profile picture with a colored icon</string>
     <!-- Content description of one color in the avatar color picker; the number is its position [CHAR LIMIT=40] -->
     <string name="user_avatar_color_option">Color <xliff:g id="number">%1$d</xliff:g></string>
+
+    <!-- What's new card & top-level entries -->
+    <string name="whats_new_title">What\u2019s new</string>
+    <string name="whats_new_see_all">See all</string>
+    <string name="whats_new_dismiss">Dismiss</string>
+    <string name="whats_new_entry_summary">GraphiumOS <xliff:g id="release">%1$s</xliff:g> \u00b7 <xliff:g id="count">%2$d</xliff:g> new changes</string>
+    <string name="whats_new_entry_summary_default">See recent GraphiumOS updates and changes</string>
+    <string name="whats_new_screen_heading">What\u2019s new in GraphiumOS</string>
+    <string name="whats_new_highlights_title">Recent changes</string>
+    <string name="whats_new_check_updates">Check for updates</string>
+    <string name="whats_new_dismiss_from_top">Remove from top of Settings</string>
+    <string name="whats_new_dismissed_toast">Hidden until the next GraphiumOS release</string>
+    <string name="top_level_update_available_title">System update available</string>
+    <string name="top_level_update_downloaded_title">Update ready to install</string>
+    <string name="top_level_update_reboot_title">Restart to finish update</string>
+    <string name="top_level_update_available_summary">Tap to view details and download</string>
+    <string name="top_level_update_downloaded_summary">Downloaded on device \u00b7 Tap to install</string>
+    <string name="top_level_update_reboot_summary">Installed \u00b7 Tap to restart now or schedule</string>
 </resources>

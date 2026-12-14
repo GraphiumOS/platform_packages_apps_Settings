@@ -65,6 +65,13 @@
                 android:layout_height="wrap_content"
                 android:animateLayoutChanges="true"/>
 
+            <FrameLayout
+                android:id="@+id/graphium_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:animateLayoutChanges="true"
+                android:visibility="gone"/>
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -79,6 +86,7 @@
             android:id="@+id/app_bar_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingTop="@dimen/search_bar_container_top_padding"
             android:paddingBottom="@dimen/settingslib_expressive_space_extrasmall4"
@@ -86,7 +94,53 @@
             android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
             android:background="?android:attr/colorBackground">
 
-            <include layout="@layout/search_bar"/>
+            <include
+                layout="@layout/search_bar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/graphium_theme_segment"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_graphium_theme_segment_track"
+                android:contentDescription="@string/graphium_homepage_switcher_desc"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/graphium_theme_segment_system"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:text="@string/graphium_theme_mode_system"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/graphium_theme_segment_graphium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:text="@string/graphium_theme_mode_graphium"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>

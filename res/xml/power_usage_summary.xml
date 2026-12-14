@@ -84,11 +84,24 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="charging_optimization_category">
         <Preference
-            android:fragment="com.android.settings.fuelgauge.BatteryChargingOptimizationFragment"
             android:key="charging_optimization"
-            android:title="@string/charging_optimization_title"
+            android:title="@string/charge_mode_title"
             settings:keywords="@string/charge_limit_indexing_keywords"
-            settings:controller="com.android.settings.fuelgauge.BatteryChargingOptimizationPrefController" />
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeModePrefController" />
+        <Preference
+            android:key="charging_optimization_skip_level"
+            android:title="@string/charge_skip_level_title"
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeSkipLevelPrefController" />
+        <Preference
+            android:key="charging_optimization_once"
+            android:title="@string/charge_full_once_title"
+            android:summary="@string/charge_full_once_summary"
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeOncePrefController" />
+        <Preference
+            android:key="battery_live_info"
+            android:title="@string/battery_live_info_title"
+            android:selectable="false"
+            settings:controller="com.android.settings.fuelgauge.BatteryLiveInfoPreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

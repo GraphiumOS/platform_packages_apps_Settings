@@ -745,4 +745,136 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_dynamic_island_reset_title">Reset appearance</string>
     <string name="graphium_dynamic_island_reset_summary">Back to the default animation, size and position</string>
 
+    <!-- Charging modes & live battery info -->
+    <string name="charge_mode_title">Charging</string>
+    <string name="charge_mode_full_title">Charge to 100%</string>
+    <string name="charge_mode_full_summary">Charge all the way, as fast as possible</string>
+    <string name="charge_mode_limit_title">Stop at 80%</string>
+    <string name="charge_mode_limit_summary">Keeps the battery healthier. Use the Quick Settings tile to charge to 100% once</string>
+    <string name="charge_mode_alarm_title">Until the first alarm</string>
+    <string name="charge_mode_alarm_summary">Waits at 80% and finishes charging shortly before your first alarm</string>
+    <string name="charge_skip_level_title">When skipping “Until the first alarm”, charge to</string>
+    <string name="charge_mode_footer">Limiting regular charging to 80% or finishing before your first alarm slows long-term battery wear. You can bypass the limit for a single charge anytime from Battery settings, Quick Settings, or the Dynamic Island.</string>
+    <string name="charge_full_once_title">Charge to 100% once</string>
+    <string name="charge_full_once_summary">Temporarily bypass the charging limit until unplugged</string>
+    <string name="charge_full_once_toast">Charging to 100% until unplugged</string>
+    <string name="charge_full_once_failed">Could not update charging policy</string>
+    <string name="battery_live_info_title">Live battery &amp; charging info</string>
+    <string name="battery_live_info_charging">Charging (%1$d%%)</string>
+    <string name="battery_live_info_discharging">Discharging (%1$d%%)</string>
+    <string name="battery_live_info_full">Full (100%%)</string>
+    <string name="battery_live_info_holding_limit">Holding at %1$d%% limit</string>
+    <string name="battery_live_info_cycles">%1$d cycles</string>
+    <string name="battery_live_info_health_good">Health: Good</string>
+    <string name="battery_live_info_health_overheat">Overheating</string>
+    <string name="battery_live_info_health_cold">Cold</string>
+    <string name="battery_live_info_health_degraded">Check battery health</string>
+
+    <!-- Wireless History (Bluetooth, Wi-Fi, Hotspot) & Auto-Delete Timer -->
+    <string name="wireless_history_title">Bluetooth, Wi-Fi &amp; Hotspot history</string>
+    <string name="wireless_history_summary">View connection history and set auto-delete timer (hours, days, weeks)</string>
+    <string name="wireless_history_timer_category">Auto-delete timer</string>
+    <string name="wireless_history_auto_delete_title">Auto-delete wireless history</string>
+    <string name="wireless_history_auto_delete_summary">Automatically delete Bluetooth, Wi-Fi, and Hotspot history after the selected time</string>
+    <string name="wireless_history_delete_timer_title">Delete after</string>
+    <string name="wireless_history_auto_bt_title">Auto-delete Bluetooth history</string>
+    <string name="wireless_history_auto_bt_summary">Remove Bluetooth connection &amp; pairing logs older than the timer</string>
+    <string name="wireless_history_auto_wifi_title">Auto-delete Wi-Fi history</string>
+    <string name="wireless_history_auto_wifi_summary">Remove Wi-Fi connection logs older than the timer</string>
+    <string name="wireless_history_auto_hotspot_title">Auto-delete Hotspot history</string>
+    <string name="wireless_history_auto_hotspot_summary">Remove Hotspot session logs older than the timer</string>
+    <string name="wireless_history_forget_saved_title">Also forget saved networks &amp; paired devices</string>
+    <string name="wireless_history_forget_saved_summary">When expired or cleared, also forget inactive saved Wi-Fi networks, unpair inactive Bluetooth devices, and clear Hotspot client lists</string>
+    <string name="wireless_history_delete_now_title">Delete history now</string>
+    <string name="wireless_history_delete_now_summary">Clear Bluetooth, Wi-Fi, or Hotspot history immediately</string>
+    <string name="wireless_history_counts_summary">%1$d Bluetooth · %2$d Wi-Fi · %3$d Hotspot entries</string>
+    <string name="wireless_history_bt_category">Bluetooth history</string>
+    <string name="wireless_history_wifi_category">Wi-Fi history</string>
+    <string name="wireless_history_hotspot_category">Hotspot history</string>
+    <string name="wireless_history_empty_bt">No Bluetooth history recorded</string>
+    <string name="wireless_history_empty_wifi">No Wi-Fi history recorded</string>
+    <string name="wireless_history_empty_hotspot">No Hotspot history recorded</string>
+    <string name="wireless_history_delete_entry">Delete from history</string>
+    <string name="wireless_history_delete_and_unpair">Delete &amp; unpair</string>
+    <string name="wireless_history_delete_and_forget">Delete &amp; forget network</string>
+    <string name="wireless_history_entry_deleted">Removed</string>
+    <string name="wireless_history_clear_all">All (Bluetooth, Wi-Fi &amp; Hotspot)</string>
+    <string name="wireless_history_delete_confirm">Delete</string>
+    <string name="wireless_history_deleted_toast">Deleted %1$d history entries</string>
+
+    <string-array name="wireless_history_timer_entries">
+        <item>1 hour</item>
+        <item>3 hours</item>
+        <item>6 hours</item>
+        <item>12 hours</item>
+        <item>24 hours (1 day)</item>
+        <item>3 days</item>
+        <item>1 week (7 days)</item>
+        <item>2 weeks (14 days)</item>
+        <item>30 days</item>
+    </string-array>
+    <string-array name="wireless_history_timer_values">
+        <item>1</item>
+        <item>3</item>
+        <item>6</item>
+        <item>12</item>
+        <item>24</item>
+        <item>72</item>
+        <item>168</item>
+        <item>336</item>
+        <item>720</item>
+    </string-array>
+
+    <!-- Graphium Settings Hub, Backup, Sensors Indicator & Color-Only Theme -->
+    <string name="graphium_settings_title">Graphium</string>
+    <string name="graphium_homepage_switcher_desc">Switch between System and Graphium settings</string>
+    <string name="graphium_theme_switcher_desc">Settings color theme</string>
+    <string name="graphium_theme_mode_system">System</string>
+    <string name="graphium_theme_mode_graphium">Graphium</string>
+    <string name="graphium_settings_theme_title">Graphium Settings color palette</string>
+    <string name="graphium_settings_theme_summary">Use the Graphium Oceanic blue palette inside Settings instead of wallpaper colors</string>
+    <string name="graphium_category_privacy">Privacy</string>
+    <string name="graphium_category_security">Security</string>
+    <string name="graphium_category_interface">Display and controls</string>
+    <string name="graphium_category_battery">Battery</string>
+    <string name="graphium_category_tools">Automation &amp; backup</string>
+    <string name="graphium_firewall_title">App Firewall &amp; Privacy Hub</string>
+    <string name="graphium_firewall_summary">Per-app internet, sensors, wake lock, NFC, scopes, spoofing and exploit protection</string>
+    <string name="graphium_privacy_title">Privacy</string>
+    <string name="graphium_privacy_summary">Defaults for apps, anti-fingerprinting, sensors, clipboard</string>
+    <string name="graphium_priv_defaults_category">Defaults for apps</string>
+    <string name="graphium_priv_fingerprint_category">Anti-fingerprinting</string>
+    <string name="graphium_priv_sensors_category">Sensors and data</string>
+    <string name="graphium_privacy_indicators_category">Privacy indicators</string>
+    <string name="privacy_indicator_sensors_title">Sensors indicator</string>
+    <string name="privacy_indicator_sensors_summary">Show the heart-rate icon in the status bar while an app uses sensors that need the Sensors permission, such as the accelerometer.</string>
+    <string name="graphium_security_title">Security</string>
+    <string name="graphium_security_summary">USB-C port, auto reboot, NFC and radios, exploit protection</string>
+    <string name="graphium_sec_usb_category">USB-C port</string>
+    <string name="graphium_sec_reboot_category">Automatic reboot and radios</string>
+    <string name="graphium_sec_exploit_category">Exploit protection</string>
+    <string name="graphium_exploit_protection_summary">Hardened memory allocator, memory tagging and more</string>
+    <string name="graphium_gestures_title">Gestures</string>
+    <string name="graphium_gestures_summary">Back tap, navigation, screenshot, shake, and system gestures</string>
+    <string name="graphium_gest_back_tap_category">Back tap</string>
+    <string name="graphium_gest_navigation_category">Navigation &amp; screen</string>
+    <string name="graphium_gest_screenshot_category">Screenshot</string>
+    <string name="graphium_gest_shake_category">Shake</string>
+    <string name="graphium_gest_motion_category">Quick check &amp; motion</string>
+    <string name="graphium_gest_buttons_category">Buttons &amp; sound</string>
+    <string name="graphium_battery_page_title">Battery &amp; charging</string>
+    <string name="graphium_battery_page_summary">Live battery health, charging limits, charge to 100% once</string>
+    <string name="graphium_automation_title">Automation</string>
+    <string name="graphium_automation_summary">Rules with triggers and actions</string>
+    <string name="graphium_backup_title">Backup and restore</string>
+    <string name="graphium_backup_summary">Save or load settings, Automation rules and Dialer settings as one file</string>
+    <string name="graphium_backup_export_title">Save everything to a file</string>
+    <string name="graphium_backup_export_summary">GraphiumOS settings, Automation rules and the Dialer settings in one file</string>
+    <string name="graphium_backup_import_title">Load everything from a file</string>
+    <string name="graphium_backup_import_summary">Only what is in the file is changed. Automation rules already here are not added twice</string>
+    <string name="graphium_backup_saved">Backup saved</string>
+    <string name="graphium_backup_save_failed">Couldn\'t save the file</string>
+    <string name="graphium_backup_restored">Loaded %1$d settings, skipped %2$d</string>
+    <string name="graphium_backup_bad_file">That isn\'t a GraphiumOS settings file</string>
+
 </resources>

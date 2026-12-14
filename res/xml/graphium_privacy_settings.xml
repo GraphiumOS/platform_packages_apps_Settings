@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_privacy_screen"
+    android:title="@string/graphium_privacy_title">
+
+    <PreferenceCategory
+        android:key="graphium_priv_defaults"
+        android:title="@string/graphium_priv_defaults_category">
+        <SwitchPreferenceCompat
+            android:key="coarse_location_default"
+            android:title="@string/coarse_location_default_title"
+            android:summary="@string/coarse_location_default_summary"
+            settings:controller="com.android.settings.privacy.CoarseLocationByDefaultPrefController" />
+        <SwitchPreferenceCompat
+            android:key="spoof_battery_default"
+            android:title="@string/spoof_battery_default_title"
+            android:summary="@string/spoof_battery_default_summary"
+            settings:controller="com.android.settings.privacy.SpoofBatteryByDefaultPrefController" />
+        <SwitchPreferenceCompat
+            android:key="utc_time_zone_default"
+            android:title="@string/utc_time_zone_default_title"
+            android:summary="@string/utc_time_zone_default_summary"
+            settings:controller="com.android.settings.privacy.UtcTimeZoneByDefaultPrefController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_priv_fingerprint"
+        android:title="@string/graphium_priv_fingerprint_category">
+        <SwitchPreferenceCompat
+            android:key="hide_install_details"
+            android:title="@string/hide_install_details_title"
+            android:summary="@string/hide_install_details_summary"
+            settings:controller="com.android.settings.privacy.HideInstallDetailsPrefController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_priv_sensors"
+        android:title="@string/graphium_priv_sensors_category">
+        <SwitchPreferenceCompat
+            android:key="other_sensors_off"
+            android:title="@string/other_sensors_off_title"
+            android:summary="@string/other_sensors_off_summary"
+            settings:controller="com.android.settings.privacy.SensorsOffPrefController" />
+        <Preference
+            android:key="app_clipboard_read"
+            android:title="@string/app_clipboard_read_title"
+            android:summary="@string/app_clipboard_read_summary"
+            android:fragment="com.android.settings.applications.ClipboardAccessFragment" />
+        <Preference
+            android:key="graphium_privacy_wireless_history"
+            android:title="@string/wireless_history_title"
+            android:summary="@string/wireless_history_summary"
+            android:fragment="com.android.settings.graphium.WirelessHistoryFragment" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_privacy_indicators"
+        android:title="@string/graphium_privacy_indicators_category">
+        <SwitchPreferenceCompat
+            android:key="privacy_indicator_sensors"
+            android:title="@string/privacy_indicator_sensors_title"
+            android:summary="@string/privacy_indicator_sensors_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

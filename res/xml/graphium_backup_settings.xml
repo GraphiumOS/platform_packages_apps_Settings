@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/graphium_backup_title">
+    <Preference
+        android:key="graphium_backup_export"
+        android:title="@string/graphium_backup_export_title"
+        android:summary="@string/graphium_backup_export_summary" />
+    <Preference
+        android:key="graphium_backup_import"
+        android:title="@string/graphium_backup_import_title"
+        android:summary="@string/graphium_backup_import_summary" />
+</PreferenceScreen>

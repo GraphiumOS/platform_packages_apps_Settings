@@ -22,7 +22,7 @@ public class BatterySettingsFeatureProviderGoogleImpl extends BatterySettingsFea
 
     @Override
     public boolean isChargingOptimizationMode(@NonNull Context context, boolean isLongLife) {
-        return isLongLife && BatteryChargeLimit.isChargeLimitEnabled(context);
+        return isLongLife && BatteryChargeLimit.isOptimizationEnabled(context);
     }
 
     @Nullable

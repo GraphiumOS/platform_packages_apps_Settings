@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/whats_new_row_dismiss"
+    android:layout_width="40dp"
+    android:layout_height="40dp"
+    android:background="?android:attr/selectableItemBackgroundBorderless"
+    android:contentDescription="@string/whats_new_dismiss"
+    android:focusable="false"
+    android:padding="8dp"
+    android:scaleType="centerInside"
+    android:src="@drawable/ic_close"
+    android:tint="?android:attr/textColorSecondary" />

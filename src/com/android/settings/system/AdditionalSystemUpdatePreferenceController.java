@@ -15,8 +15,12 @@
  */
 package com.android.settings.system;
 
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.text.TextUtils;
 
+import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 public class AdditionalSystemUpdatePreferenceController extends BasePreferenceController {
@@ -29,8 +33,18 @@ public class AdditionalSystemUpdatePreferenceController extends BasePreferenceCo
 
     @Override
     public int getAvailabilityStatus() {
-        return mContext.getResources().getBoolean(
-                com.android.settings.R.bool.config_additional_system_update_setting_enable)
+        if (!mContext.getResources().getBoolean(
+                R.bool.config_additional_system_update_setting_enable)) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        final String targetPkg = mContext.getString(R.string.additional_system_update);
+        final String targetCls = mContext.getString(R.string.additional_system_update_menu);
+        if (TextUtils.isEmpty(targetPkg) || TextUtils.isEmpty(targetCls)) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        final Intent intent = new Intent(Intent.ACTION_MAIN)
+                .setComponent(new ComponentName(targetPkg, targetCls));
+        return mContext.getPackageManager().resolveActivity(intent, 0) != null
                 ? AVAILABLE
                 : UNSUPPORTED_ON_DEVICE;
     }

@@ -19,6 +19,7 @@ import android.annotation.LayoutRes;
 import android.app.ActionBar;
 import android.app.ActivityManager;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.TypedArray;
@@ -44,6 +45,7 @@ import com.android.settings.Utils;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.core.CategoryMixin.CategoryHandler;
 import com.android.settings.flags.Flags;
+import com.android.settings.graphium.GraphiumThemeManager;
 import com.android.settings.utils.ContextUtilsKt;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarDelegate;
 import com.android.settingslib.collapsingtoolbar.FloatingToolbarHandler;
@@ -90,6 +92,21 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     protected AppBarLayout mAppBarLayout;
 
     private CollapsingToolbarDelegate mToolbarDelegate;
+    private boolean mAppliedGraphiumTheme;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(GraphiumThemeManager.wrapContext(newBase));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!WizardManagerHelper.isAnySetupWizard(getIntent())
+                && mAppliedGraphiumTheme != GraphiumThemeManager.isGraphiumThemeEnabled(this)) {
+            recreate();
+        }
+    }
 
     @Override
     public CategoryMixin getCategoryMixin() {
@@ -111,6 +128,9 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                 }
                 ThemeHelper.trySetSuwTheme(this);
             }
+        } else {
+            mAppliedGraphiumTheme = GraphiumThemeManager.isGraphiumThemeEnabled(this);
+            GraphiumThemeManager.applyThemeOverlayIfEnabled(this);
         }
         super.onCreate(savedInstanceState);
         if (isFinishing()) {

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="graphium_wireless_history_screen"
+    android:title="@string/wireless_history_title">
+
+    <PreferenceCategory
+        android:key="wireless_history_timer_category"
+        android:title="@string/wireless_history_timer_category">
+
+        <SwitchPreferenceCompat
+            android:key="wireless_history_auto_delete"
+            android:title="@string/wireless_history_auto_delete_title"
+            android:summary="@string/wireless_history_auto_delete_summary" />
+
+        <ListPreference
+            android:key="wireless_history_delete_timer"
+            android:title="@string/wireless_history_delete_timer_title"
+            android:dialogTitle="@string/wireless_history_delete_timer_title"
+            android:entries="@array/wireless_history_timer_entries"
+            android:entryValues="@array/wireless_history_timer_values"
+            android:summary="%s" />
+
+        <SwitchPreferenceCompat
+            android:key="wireless_history_auto_bt"
+            android:title="@string/wireless_history_auto_bt_title"
+            android:summary="@string/wireless_history_auto_bt_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="wireless_history_auto_wifi"
+            android:title="@string/wireless_history_auto_wifi_title"
+            android:summary="@string/wireless_history_auto_wifi_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="wireless_history_auto_hotspot"
+            android:title="@string/wireless_history_auto_hotspot_title"
+            android:summary="@string/wireless_history_auto_hotspot_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="wireless_history_forget_saved"
+            android:title="@string/wireless_history_forget_saved_title"
+            android:summary="@string/wireless_history_forget_saved_summary" />
+
+        <Preference
+            android:key="wireless_history_delete_now"
+            android:title="@string/wireless_history_delete_now_title"
+            android:summary="@string/wireless_history_delete_now_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="wireless_history_bt_category"
+        android:title="@string/wireless_history_bt_category" />
+
+    <PreferenceCategory
+        android:key="wireless_history_wifi_category"
+        android:title="@string/wireless_history_wifi_category" />
+
+    <PreferenceCategory
+        android:key="wireless_history_hotspot_category"
+        android:title="@string/wireless_history_hotspot_category" />
+</PreferenceScreen>

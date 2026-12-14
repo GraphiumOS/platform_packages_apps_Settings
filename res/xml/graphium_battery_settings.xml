@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_battery_screen"
+    android:title="@string/graphium_battery_page_title">
+
+    <PreferenceCategory
+        android:key="graphium_battery_status_cat"
+        android:title="@string/graphium_category_battery">
+        <Preference
+            android:key="graphium_battery_live_info"
+            android:title="@string/battery_live_info_title"
+            settings:controller="com.android.settings.fuelgauge.BatteryLiveInfoPreferenceController" />
+        <Preference
+            android:key="graphium_charging_optimization"
+            android:title="@string/charge_mode_title"
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeModePrefController" />
+        <Preference
+            android:key="graphium_charging_optimization_skip_level"
+            android:title="@string/charge_skip_level_title"
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeSkipLevelPrefController" />
+        <Preference
+            android:key="graphium_charging_optimization_once"
+            android:title="@string/charge_full_once_title"
+            android:summary="@string/charge_full_once_summary"
+            settings:controller="com.android.settings.fuelgauge.BatteryChargeOncePrefController" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

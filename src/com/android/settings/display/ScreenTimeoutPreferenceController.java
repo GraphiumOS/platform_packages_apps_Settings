@@ -50,8 +50,10 @@ public class ScreenTimeoutPreferenceController extends BasePreferenceController 
 
     public ScreenTimeoutPreferenceController(Context context, String key) {
         super(context, key);
-        mTimeoutEntries = context.getResources().getStringArray(R.array.screen_timeout_entries);
-        mTimeoutValues = context.getResources().getStringArray(R.array.screen_timeout_values);
+        mTimeoutEntries = ScreenTimeoutSettings.withExtraTimeouts(context.getResources(),
+                R.array.screen_timeout_entries, R.array.screen_timeout_extra_entries);
+        mTimeoutValues = ScreenTimeoutSettings.withExtraTimeouts(context.getResources(),
+                R.array.screen_timeout_values, R.array.screen_timeout_extra_values);
     }
 
     @Override

@@ -25,6 +25,30 @@
         android:key="top_level_account_category"/>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-135"
+        android:key="top_level_updates_whats_new_category">
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_homepage_update_available"
+            android:key="top_level_update_available"
+            android:order="-20"
+            android:title="@string/top_level_update_available_title"
+            android:summary="@string/top_level_update_available_summary"
+            settings:highlightableMenuKey="@string/menu_key_update_available"
+            settings:controller="com.android.settings.homepage.TopLevelUpdateAvailablePreferenceController"/>
+
+        <com.android.settings.homepage.WhatsNewHomepagePreference
+            android:fragment="com.android.settings.homepage.WhatsNewFragment"
+            android:icon="@drawable/ic_homepage_whats_new"
+            android:key="top_level_whats_new"
+            android:order="-10"
+            android:title="@string/whats_new_title"
+            android:summary="@string/whats_new_entry_summary_default"
+            android:widgetLayout="@layout/preference_whats_new_dismiss_widget"
+            settings:highlightableMenuKey="@string/menu_key_whats_new"
+            settings:controller="com.android.settings.homepage.TopLevelWhatsNewPreferenceController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-130"
         android:key="top_level_device_category">
         <com.android.settings.widget.HomepagePreference

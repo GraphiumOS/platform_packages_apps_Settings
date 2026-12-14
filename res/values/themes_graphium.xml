@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 GraphiumOS
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources>
+    <!-- Color-only ThemeOverlay applying Graphium Oceanic palette to Settings -->
+    <style name="ThemeOverlay.Settings.Graphium" parent="">
+        <item name="android:colorBackground">@color/graphium_surface_container</item>
+        <item name="android:colorAccent">@color/graphium_primary</item>
+        <item name="android:colorControlActivated">@color/graphium_primary</item>
+        <item name="android:colorControlNormal">@color/graphium_on_surface_variant</item>
+        <item name="android:textColorPrimary">@color/graphium_on_surface</item>
+        <item name="android:textColorSecondary">@color/graphium_on_surface_variant</item>
+
+        <item name="colorAccent">@color/graphium_primary</item>
+        <item name="colorControlActivated">@color/graphium_primary</item>
+        <item name="colorControlNormal">@color/graphium_on_surface_variant</item>
+
+        <item name="colorPrimary">@color/graphium_primary</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/graphium_primary_inverse</item>
+
+        <item name="colorSecondary">@color/graphium_secondary</item>
+        <item name="colorOnSecondary">@color/graphium_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/graphium_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/graphium_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/graphium_tertiary</item>
+        <item name="colorOnTertiary">@color/graphium_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/graphium_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/graphium_on_tertiary_container</item>
+
+        <item name="colorError">@color/graphium_error</item>
+        <item name="colorOnError">@color/graphium_on_error</item>
+        <item name="colorErrorContainer">@color/graphium_error_container</item>
+        <item name="colorOnErrorContainer">@color/graphium_on_error_container</item>
+
+        <item name="colorSurface">@color/graphium_surface</item>
+        <item name="colorOnSurface">@color/graphium_on_surface</item>
+        <item name="colorSurfaceVariant">@color/graphium_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/graphium_on_surface_variant</item>
+        <item name="colorSurfaceBright">@color/graphium_surface_bright</item>
+        <item name="colorSurfaceDim">@color/graphium_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/graphium_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/graphium_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/graphium_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/graphium_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/graphium_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/graphium_inverse_on_surface</item>
+
+        <item name="colorOutline">@color/graphium_outline</item>
+        <item name="colorOutlineVariant">@color/graphium_outline_variant</item>
+    </style>
+</resources>

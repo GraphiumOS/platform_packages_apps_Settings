@@ -27,6 +27,7 @@ import android.animation.LayoutTransition;
 import android.app.ActivityManager;
 import android.app.settings.SettingsEnums;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -46,13 +47,16 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.graphics.Insets;
 import androidx.core.util.Consumer;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -73,6 +77,8 @@ import com.android.settings.activityembedding.EmbeddedDeepLinkUtils;
 import com.android.settings.core.CategoryMixin;
 import com.android.settings.core.FeatureFlags;
 import com.android.settings.flags.Flags;
+import com.android.settings.graphium.GraphiumSettingsFragment;
+import com.android.settings.graphium.GraphiumThemeManager;
 import com.android.settings.homepage.contextualcards.ContextualCardsFragment;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.safetycenter.SafetyCenterManagerWrapper;
@@ -108,16 +114,32 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
     static final int DEFAULT_HIGHLIGHT_MENU_KEY = R.string.menu_key_network;
     private static final long HOMEPAGE_LOADING_TIMEOUT_MS = 300;
+    private static final String SAVED_SHOWING_GRAPHIUM_TAB = "showing_graphium_tab";
 
     private TopLevelSettings mMainFragment;
+    private GraphiumSettingsFragment mGraphiumFragment;
     private View mHomepageView;
     private View mSuggestionView;
+    private View mContextualCardsView;
+    private View mMainContentView;
+    private View mGraphiumContentView;
+    private NestedScrollView mScrollableContainer;
     private CategoryMixin mCategoryMixin;
     private Set<HomepageLoadedListener> mLoadedListeners;
     private boolean mIsEmbeddingActivityEnabled;
     private boolean mIsTwoPane;
     // A regular layout shows icons on homepage, whereas a simplified layout doesn't.
     private boolean mIsRegularLayout = true;
+    private boolean mAppliedGraphiumTheme;
+    private boolean mShowingGraphiumTab;
+    private boolean mHasSuggestion;
+    private int mSavedContextualCardsVisibility = View.VISIBLE;
+    private OnBackPressedCallback mGraphiumTabBackCallback;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(GraphiumThemeManager.wrapContext(newBase));
+    }
 
     private SplitControllerCallbackAdapter mSplitControllerAdapter;
     private SplitInfoCallback mCallback;
@@ -161,7 +183,11 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         if (mAllowUpdateSuggestion) {
             Log.i(TAG, "showHomepageWithSuggestion: " + showSuggestion);
             mAllowUpdateSuggestion = false;
-            mSuggestionView.setVisibility(showSuggestion ? View.VISIBLE : View.GONE);
+            mHasSuggestion = showSuggestion;
+            if (mSuggestionView != null) {
+                mSuggestionView.setVisibility(
+                        showSuggestion && !mShowingGraphiumTab ? View.VISIBLE : View.GONE);
+            }
         }
 
         if (mHomepageView == null) {
@@ -192,6 +218,8 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         if (SettingsThemeHelper.isExpressiveTheme(this)) {
             setTheme(R.style.Theme_Settings_Home_Expressive);
         }
+        mAppliedGraphiumTheme = GraphiumThemeManager.isGraphiumThemeEnabled(this);
+        GraphiumThemeManager.applyThemeOverlayIfEnabled(this);
 
         // Ensure device is provisioned in order to access Settings home
         // TODO(b/331254029): This should later be replaced in favor of an allowlist
@@ -259,11 +287,15 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
         mIsTwoPane = ActivityEmbeddingUtils.isAlreadyEmbedded(this);
 
+        mShowingGraphiumTab = savedInstanceState != null
+                && savedInstanceState.getBoolean(SAVED_SHOWING_GRAPHIUM_TAB, false);
+
         initHomepageContainer();
         updateHomepageBackground();
         mLoadedListeners = new ArraySet<>();
 
         initSearchBarView();
+        initGraphiumHomepageSegment();
 
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
         mCategoryMixin = new CategoryMixin(this);
@@ -288,6 +320,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     highlightMenuKey);
             return fragment;
         }, R.id.main_content);
+
+        if (mShowingGraphiumTab) {
+            applyHomepageTabSelection(/* showGraphium= */ true, /* scrollToTop= */ false);
+        }
 
         // Launch the intent of the embedded deep link
         if (isEmbeddedDeepLink) {
@@ -318,6 +354,20 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             mCallback = new SplitInfoCallback(this);
             mSplitControllerAdapter.addSplitListener(this, Runnable::run, mCallback);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mAppliedGraphiumTheme != GraphiumThemeManager.isGraphiumThemeEnabled(this)) {
+            recreate();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(SAVED_SHOWING_GRAPHIUM_TAB, mShowingGraphiumTab);
     }
 
     @Override
@@ -442,6 +492,113 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         FeatureFactory.getFeatureFactory().getSearchFeatureProvider()
                 .initSearchToolbar(this /* activity */, toolbar,
                         SettingsEnums.SETTINGS_HOMEPAGE);
+    }
+
+    private void initGraphiumHomepageSegment() {
+        mContextualCardsView = findViewById(R.id.contextual_cards_content);
+        mMainContentView = findViewById(R.id.main_content);
+        mGraphiumContentView = findViewById(R.id.graphium_content);
+        mScrollableContainer = findViewById(R.id.main_content_scrollable_container);
+
+        final TextView systemSegment = findViewById(R.id.graphium_theme_segment_system);
+        final TextView graphiumSegment = findViewById(R.id.graphium_theme_segment_graphium);
+        if (systemSegment == null || graphiumSegment == null) {
+            return;
+        }
+        updateHomepageSegmentUi(systemSegment, graphiumSegment, mShowingGraphiumTab);
+
+        systemSegment.setOnClickListener(v -> onHomepageSegmentSelected(false));
+        graphiumSegment.setOnClickListener(v -> onHomepageSegmentSelected(true));
+
+        mGraphiumTabBackCallback = new OnBackPressedCallback(mShowingGraphiumTab) {
+            @Override
+            public void handleOnBackPressed() {
+                onHomepageSegmentSelected(false);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, mGraphiumTabBackCallback);
+    }
+
+    private void updateHomepageSegmentUi(
+            TextView systemSegment, TextView graphiumSegment, boolean showGraphium) {
+        final int activeTextColor = getColor(
+                com.android.settingslib.widget.theme.R.color
+                        .settingslib_materialColorOnPrimaryContainer);
+        final int inactiveTextColor = getColor(
+                com.android.settingslib.widget.theme.R.color
+                        .settingslib_materialColorOnSurfaceVariant);
+
+        systemSegment.setSelected(!showGraphium);
+        systemSegment.setBackgroundResource(showGraphium
+                ? R.drawable.bg_graphium_theme_segment_item_ripple
+                : R.drawable.bg_graphium_theme_segment_active);
+        systemSegment.setTextColor(showGraphium ? inactiveTextColor : activeTextColor);
+
+        graphiumSegment.setSelected(showGraphium);
+        graphiumSegment.setBackgroundResource(showGraphium
+                ? R.drawable.bg_graphium_theme_segment_active
+                : R.drawable.bg_graphium_theme_segment_item_ripple);
+        graphiumSegment.setTextColor(showGraphium ? activeTextColor : inactiveTextColor);
+    }
+
+    private void onHomepageSegmentSelected(boolean showGraphium) {
+        if (mShowingGraphiumTab == showGraphium) {
+            return;
+        }
+        applyHomepageTabSelection(showGraphium, /* scrollToTop= */ true);
+    }
+
+    private void applyHomepageTabSelection(boolean showGraphium, boolean scrollToTop) {
+        final boolean wasShowingGraphium = mShowingGraphiumTab;
+        mShowingGraphiumTab = showGraphium;
+
+        final TextView systemSegment = findViewById(R.id.graphium_theme_segment_system);
+        final TextView graphiumSegment = findViewById(R.id.graphium_theme_segment_graphium);
+        if (systemSegment != null && graphiumSegment != null) {
+            updateHomepageSegmentUi(systemSegment, graphiumSegment, showGraphium);
+        }
+        if (mGraphiumTabBackCallback != null) {
+            mGraphiumTabBackCallback.setEnabled(showGraphium);
+        }
+
+        if (showGraphium) {
+            if (!wasShowingGraphium && mContextualCardsView != null) {
+                mSavedContextualCardsVisibility = mContextualCardsView.getVisibility();
+            }
+            if (mGraphiumFragment == null) {
+                mGraphiumFragment = showFragment(
+                        () -> new GraphiumSettingsFragment(), R.id.graphium_content);
+            }
+            if (mSuggestionView != null) {
+                mSuggestionView.setVisibility(View.GONE);
+            }
+            if (mContextualCardsView != null) {
+                mContextualCardsView.setVisibility(View.GONE);
+            }
+            if (mMainContentView != null) {
+                mMainContentView.setVisibility(View.GONE);
+            }
+            if (mGraphiumContentView != null) {
+                mGraphiumContentView.setVisibility(View.VISIBLE);
+            }
+        } else {
+            if (mGraphiumContentView != null) {
+                mGraphiumContentView.setVisibility(View.GONE);
+            }
+            if (mMainContentView != null) {
+                mMainContentView.setVisibility(View.VISIBLE);
+            }
+            if (mSuggestionView != null) {
+                mSuggestionView.setVisibility(mHasSuggestion ? View.VISIBLE : View.GONE);
+            }
+            if (mContextualCardsView != null) {
+                mContextualCardsView.setVisibility(mSavedContextualCardsVisibility);
+            }
+        }
+
+        if (scrollToTop && mScrollableContainer != null) {
+            mScrollableContainer.scrollTo(0, 0);
+        }
     }
 
     private void updateHomepageUI() {

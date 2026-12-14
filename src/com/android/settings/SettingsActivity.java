@@ -68,6 +68,7 @@ import com.android.settings.core.SettingsBaseActivity;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.core.gateway.SettingsGateway;
 import com.android.settings.dashboard.DashboardFeatureProvider;
+import com.android.settings.graphium.GraphiumThemeManager;
 import com.android.settings.homepage.SettingsHomepageActivity;
 import com.android.settings.homepage.TopLevelSettings;
 import com.android.settings.overlay.FeatureFactory;
@@ -317,6 +318,7 @@ public class SettingsActivity extends SettingsBaseActivity
             int themeId = SettingsThemeHelper.isExpressiveTheme(this)
                     ? R.style.Theme_SubSettings_Expressive : R.style.Theme_SubSettings;
             setTheme(themeId);
+            GraphiumThemeManager.applyThemeOverlayIfEnabled(this);
         }
 
         setContentView(R.layout.settings_main_prefs);

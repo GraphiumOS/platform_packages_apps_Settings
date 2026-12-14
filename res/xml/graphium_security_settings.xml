@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/graphium_security_title">
+
+    <PreferenceCategory
+        android:key="graphium_sec_usb"
+        android:title="@string/graphium_sec_usb_category">
+        <Preference
+            android:key="usbc_port"
+            android:title="@string/usbc_port_title"
+            settings:controller="com.android.settings.security.UsbPortSecurityPrefController" />
+        <Preference
+            android:key="usbc_port_and_pogo_pins"
+            android:title="@string/usbc_port_and_pogo_pins_title"
+            settings:controller="com.android.settings.security.UsbPortSecurityPrefController" />
+        <Preference
+            android:key="usbc_port_auto_revert"
+            android:title="@string/usbc_port_auto_revert_title"
+            settings:controller="com.android.settings.security.UsbPortAutoRevertPrefController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_sec_reboot"
+        android:title="@string/graphium_sec_reboot_category">
+        <Preference
+            android:key="auto_reboot"
+            android:title="@string/auto_reboot_title"
+            settings:controller="com.android.settings.security.AutoRebootPrefController" />
+        <Preference
+            android:key="wifi_auto_off"
+            android:title="@string/wifi_auto_off_title"
+            settings:controller="com.android.settings.wifi.WifiAutoOffPrefController" />
+        <Preference
+            android:key="bluetooth_auto_off"
+            android:title="@string/bluetooth_auto_off_title"
+            settings:controller="com.android.settings.bluetooth.BluetoothAutoOffPrefController" />
+        <Preference
+            android:key="nfc_auto_off"
+            android:title="@string/nfc_auto_off_title"
+            settings:controller="com.android.settings.nfc.NfcAutoOffPrefController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_sec_exploit"
+        android:title="@string/graphium_sec_exploit_category">
+        <Preference
+            android:key="graphium_exploit_protection"
+            android:title="@string/exploit_protection_settings"
+            android:summary="@string/graphium_exploit_protection_summary"
+            android:fragment="com.android.settings.graphium.GraphiumExploitProtectionFragment" />
+    </PreferenceCategory>
+</PreferenceScreen>

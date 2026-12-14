@@ -163,10 +163,23 @@ public class ScreenTimeoutSettings extends RadioButtonPickerFragment
         }
     }
 
+    /** The screen timeout array {@code base} followed by the longer timeouts in {@code extra}. */
+    static CharSequence[] withExtraTimeouts(android.content.res.Resources res, int base,
+            int extra) {
+        final String[] first = res.getStringArray(base);
+        final String[] second = res.getStringArray(extra);
+        final CharSequence[] all = new CharSequence[first.length + second.length];
+        System.arraycopy(first, 0, all, 0, first.length);
+        System.arraycopy(second, 0, all, first.length, second.length);
+        return all;
+    }
+
     @Override
     protected List<? extends CandidateInfo> getCandidates() {
-        mInitialEntries = getResources().getStringArray(R.array.screen_timeout_entries);
-        mInitialValues = getResources().getStringArray(R.array.screen_timeout_values);
+        mInitialEntries = withExtraTimeouts(getResources(), R.array.screen_timeout_entries,
+                R.array.screen_timeout_extra_entries);
+        mInitialValues = withExtraTimeouts(getResources(), R.array.screen_timeout_values,
+                R.array.screen_timeout_extra_values);
 
         final List<CandidateInfo> candidates = new ArrayList<>();
         final long maxTimeout = getMaxScreenTimeout(getContext());

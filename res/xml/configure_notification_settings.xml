@@ -44,6 +44,15 @@
                 android:targetClass="com.android.settings.notification.history.NotificationHistoryActivity" />
         </Preference>
 
+        <ListPreference
+            android:key="notification_history_wipe"
+            android:order="2"
+            android:title="@string/notification_history_wipe_title"
+            android:entries="@array/notification_history_wipe_entries"
+            android:entryValues="@array/notification_history_wipe_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.notification.NotificationHistoryWipePreferenceController" />
+
         <Preference
             android:fragment="com.android.settings.notification.IntelligencePreferenceFragment"
             android:key="intelligence_notifications_preference"

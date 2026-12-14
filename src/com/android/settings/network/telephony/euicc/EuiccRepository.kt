@@ -87,7 +87,8 @@ constructor(
         val enabledEsimUiByDefault =
             SystemProperties.getBoolean(KEY_ENABLE_ESIM_UI_BY_DEFAULT, true)
         Log.i(TAG, "showEuiccSettings: enabledEsimUiByDefault=$enabledEsimUiByDefault")
-        return enabledEsimUiByDefault && isCurrentCountrySupported()
+        // GraphiumOS: the country doesn't matter, eSIM management is on by default.
+        return enabledEsimUiByDefault
     }
 
     /**

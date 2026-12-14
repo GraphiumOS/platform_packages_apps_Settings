@@ -17026,4 +17026,18 @@
     <string name="top_level_update_available_summary">Tap to view details and download</string>
     <string name="top_level_update_downloaded_summary">Downloaded on device \u00b7 Tap to install</string>
     <string name="top_level_update_reboot_summary">Installed \u00b7 Tap to restart now or schedule</string>
+
+    <!-- GraphiumOS Group 5 -->
+    <string name="delete_inactive_profiles_title">Delete unused users</string>
+    <string name="notification_history_wipe_title">Delete notification history</string>
+    <string name="status_bar_network_speed_title">Internet speed in status bar</string>
+    <string name="status_bar_network_speed_summary">Shows the download and upload speed in KB/s or MB/s</string>
+    <string name="hide_gesture_pill_title">Hide the gesture bar</string>
+    <string name="hide_gesture_pill_summary">Don\u2019t show the bar at the bottom of the screen. Swipe gestures still work.</string>
+    <string name="hide_clock_title">Hide the clock</string>
+    <string name="hide_clock_summary">Don\u2019t show the time in the status bar</string>
+    <string name="ignore_app_brightness_title">Don\u2019t let apps change the brightness</string>
+    <string name="ignore_app_brightness_summary">Apps can\u2019t make the screen brighter or dimmer. Use the brightness slider instead</string>
+    <string name="lockscreen_disable_quick_settings_title">Disable Quick Settings on lock screen</string>
+    <string name="lockscreen_disable_quick_settings_summary">Quick Settings can only be opened after unlocking</string>
 </resources>

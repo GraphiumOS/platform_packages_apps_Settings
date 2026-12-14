@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_display_screen"
+    android:title="@string/graphium_display_title">
+
+    <PreferenceCategory
+        android:key="graphium_extra_display"
+        android:title="@string/graphium_extra_display_category">
+        <SwitchPreferenceCompat
+            android:key="ignore_app_brightness"
+            android:title="@string/ignore_app_brightness_title"
+            android:summary="@string/ignore_app_brightness_summary"
+            settings:controller="com.android.settings.display.IgnoreAppBrightnessPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="battery_bar"
+            android:title="@string/battery_bar_title"
+            android:summary="@string/battery_bar_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="smart_pixels"
+            android:title="@string/smart_pixels_title"
+            android:summary="@string/smart_pixels_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="smart_pixels_strong"
+            android:title="@string/smart_pixels_strong_title"
+            android:summary="@string/smart_pixels_strong_summary"
+            android:dependency="smart_pixels"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_extra_navigation"
+        android:title="@string/graphium_extra_navigation_category">
+        <SwitchPreferenceCompat
+            android:key="hide_gesture_pill"
+            android:title="@string/hide_gesture_pill_title"
+            android:summary="@string/hide_gesture_pill_summary"
+            settings:controller="com.android.settings.display.HideGesturePillPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="nav_bar_compact"
+            android:title="@string/nav_bar_compact_title"
+            android:summary="@string/nav_bar_compact_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="nav_bar_invert"
+            android:title="@string/nav_bar_invert_title"
+            android:summary="@string/nav_bar_invert_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_extra_recents"
+        android:title="@string/graphium_extra_recents_category">
+        <SwitchPreferenceCompat
+            android:key="recents_kill_app"
+            android:title="@string/recents_kill_app_title"
+            android:summary="@string/recents_kill_app_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="recents_ram_usage"
+            android:title="@string/recents_ram_usage_title"
+            android:summary="@string/recents_ram_usage_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_extra_recording"
+        android:title="@string/graphium_extra_recording_category">
+        <SwitchPreferenceCompat
+            android:key="screen_record_unlimited"
+            android:title="@string/screen_record_unlimited_title"
+            android:summary="@string/screen_record_unlimited_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_extra_developer"
+        android:title="@string/graphium_extra_developer_category">
+        <SwitchPreferenceCompat
+            android:key="allow_app_downgrade"
+            android:title="@string/allow_app_downgrade_title"
+            android:summary="@string/allow_app_downgrade_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="no_storage_restrict"
+            android:title="@string/no_storage_restrict_title"
+            android:summary="@string/no_storage_restrict_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

@@ -1874,4 +1874,32 @@
         <item>com.android.systemui</item>
         <item>com.android.settings</item>
     </string-array>
+
+    <!-- GraphiumOS Group 5 -->
+    <string-array name="delete_inactive_profiles_entries">
+        <item>Never</item>
+        <item>After 7 days</item>
+        <item>After 30 days</item>
+        <item>After 90 days</item>
+        <item>After 180 days</item>
+    </string-array>
+    <string-array name="delete_inactive_profiles_values" translatable="false">
+        <item>0</item>
+        <item>7</item>
+        <item>30</item>
+        <item>90</item>
+        <item>180</item>
+    </string-array>
+    <string-array name="notification_history_wipe_entries">
+        <item>Never</item>
+        <item>In lockdown mode</item>
+        <item>After a reboot</item>
+        <item>In lockdown mode and after a reboot</item>
+    </string-array>
+    <string-array name="notification_history_wipe_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

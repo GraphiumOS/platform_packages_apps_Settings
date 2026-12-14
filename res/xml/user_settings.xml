@@ -29,6 +29,15 @@
         android:key="multiple_users_main_switch"
         android:title="@string/multiple_users_main_switch_title"/>
 
+    <ListPreference
+        android:key="delete_inactive_profiles"
+        android:order="1"
+        android:title="@string/delete_inactive_profiles_title"
+        android:entries="@array/delete_inactive_profiles_entries"
+        android:entryValues="@array/delete_inactive_profiles_values"
+        android:summary="%s"
+        settings:controller="com.android.settings.users.DeleteInactiveUsersPreferenceController" />
+
     <PreferenceCategory
         android:key="guest_category"
         android:title="@string/guest_category_title"

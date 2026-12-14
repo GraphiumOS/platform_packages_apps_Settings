@@ -50,4 +50,31 @@
             android:summary="@string/graphium_exploit_protection_summary"
             android:fragment="com.android.settings.graphium.GraphiumExploitProtectionFragment" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_sec_lock"
+        android:title="@string/graphium_sec_lock_category">
+        <SwitchPreferenceCompat
+            android:key="scramble_pin_layout_on_wrong"
+            android:title="@string/scramble_pin_on_wrong_title"
+            android:summary="@string/scramble_pin_on_wrong_summary"
+            settings:controller="com.android.settings.security.screenlock.PinRescrambleOnWrongPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="lockscreen_disable_quick_settings"
+            android:title="@string/lockscreen_disable_quick_settings_title"
+            android:summary="@string/lockscreen_disable_quick_settings_summary"
+            settings:controller="com.android.settings.display.LockscreenDisableQuickSettingsPreferenceController" />
+        <ListPreference
+            android:key="notification_history_wipe"
+            android:title="@string/notification_history_wipe_title"
+            android:entries="@array/notification_history_wipe_entries"
+            android:entryValues="@array/notification_history_wipe_values"
+            settings:controller="com.android.settings.notification.NotificationHistoryWipePreferenceController" />
+        <ListPreference
+            android:key="delete_inactive_profiles"
+            android:title="@string/delete_inactive_profiles_title"
+            android:entries="@array/delete_inactive_profiles_entries"
+            android:entryValues="@array/delete_inactive_profiles_values"
+            settings:controller="com.android.settings.users.DeleteInactiveUsersPreferenceController" />
+    </PreferenceCategory>
 </PreferenceScreen>

@@ -877,4 +877,726 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_backup_restored">Loaded %1$d settings, skipped %2$d</string>
     <string name="graphium_backup_bad_file">That isn\'t a GraphiumOS settings file</string>
 
+
+    <!-- GraphiumOS Group 5 -->
+    <string name="scramble_pin_on_wrong_title">Scramble again after a wrong PIN</string>
+    <string name="scramble_pin_on_wrong_summary">Shuffle the keypad each time a wrong PIN is entered. Works with \u201cScramble PIN input layout\u201d</string>
+    <string name="graphium_settings_summary">Scopes, lockdown, automation, and more</string>
+    <string name="graphium_category_automation">Automation</string>
+    <string name="graphium_display_title">Display, navigation &amp; tweaks</string>
+    <string name="graphium_display_summary">Gesture bar, navigation bar, Smart Pixels, recent apps, recording, developer</string>
+    <string name="graphium_sec_lock_category">Lock screen, notifications and profiles</string>
+    <string name="app_advanced_protection_title">Tell the app about Advanced Protection</string>
+    <string name="app_advanced_protection_summary">When off, the app is not told that Advanced Protection is on</string>
+    <string name="app_hide_indicator_title">Hide recording indicator</string>
+    <string name="app_hide_indicator_summary">Don\u2019t show the camera, microphone and location dot for this app</string>
+    <string-array name="status_bar_max_notif_icons_entries">
+        <item>@string/qs_columns_automatic</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="status_bar_max_notif_icons_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="heads_up_timeout_entries">
+        <item>@string/heads_up_timeout_default</item>
+        <item>2 s</item>
+        <item>3 s</item>
+        <item>5 s</item>
+        <item>8 s</item>
+        <item>10 s</item>
+        <item>15 s</item>
+    </string-array>
+    <string-array name="heads_up_timeout_values">
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
+        <item>8</item>
+        <item>10</item>
+        <item>15</item>
+    </string-array>
+    <string-array name="brightness_slider_position_entries">
+        <item>@string/brightness_slider_position_top</item>
+        <item>@string/brightness_slider_position_bottom</item>
+    </string-array>
+    <string-array name="brightness_slider_position_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="status_bar_logo_position_entries">
+        <item>@string/status_bar_logo_position_right</item>
+        <item>@string/status_bar_logo_position_left</item>
+    </string-array>
+    <string-array name="status_bar_logo_position_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="qs_header_clock_style_entries">
+        <item>@string/qs_header_clock_style_default</item>
+        <item>@string/qs_header_clock_style_bold</item>
+        <item>@string/qs_header_clock_style_light</item>
+        <item>@string/qs_header_clock_style_thin</item>
+    </string-array>
+    <string-array name="qs_header_clock_style_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="graphium_theme_style_entries">
+        <item>@string/theme_style_default</item>
+        <item>@string/theme_style_tonal_spot</item>
+        <item>@string/theme_style_vibrant</item>
+        <item>@string/theme_style_expressive</item>
+        <item>@string/theme_style_spritz</item>
+        <item>@string/theme_style_rainbow</item>
+        <item>@string/theme_style_fruit_salad</item>
+        <item>@string/theme_style_content</item>
+        <item>@string/theme_style_monochromatic</item>
+    </string-array>
+    <string-array name="graphium_theme_style_values" translatable="false">
+        <item></item>
+        <item>TONAL_SPOT</item>
+        <item>VIBRANT</item>
+        <item>EXPRESSIVE</item>
+        <item>SPRITZ</item>
+        <item>RAINBOW</item>
+        <item>FRUIT_SALAD</item>
+        <item>CONTENT</item>
+        <item>MONOCHROMATIC</item>
+    </string-array>
+    <string-array name="graphium_system_font_entries">
+        <item>@string/font_default</item>
+        <item>@string/font_serif</item>
+        <item>@string/font_condensed</item>
+        <item>@string/font_roboto_flex</item>
+        <item>@string/font_source_sans</item>
+        <item>@string/font_mono</item>
+        <item>@string/font_casual</item>
+    </string-array>
+    <string-array name="graphium_system_font_values" translatable="false">
+        <item></item>
+        <item>org.graphium.font.serif</item>
+        <item>org.graphium.font.condensed</item>
+        <item>org.graphium.font.robotoflex</item>
+        <item>org.graphium.font.sourcesans</item>
+        <item>org.graphium.font.mono</item>
+        <item>org.graphium.font.casual</item>
+    </string-array>
+    <string-array name="lockscreen_clock_font_entries">
+        <item>@string/font_default</item>
+        <item>@string/font_sans</item>
+        <item>@string/font_serif</item>
+        <item>@string/font_condensed</item>
+        <item>@string/font_mono</item>
+        <item>@string/font_roboto_flex</item>
+        <item>@string/font_casual</item>
+        <item>@string/font_cursive</item>
+    </string-array>
+    <string-array name="lockscreen_clock_font_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="screen_off_animation_entries">
+        <item>@string/screen_off_anim_default</item>
+        <item>@string/screen_off_anim_lift</item>
+        <item>@string/screen_off_anim_circle</item>
+        <item>@string/screen_off_anim_vertical</item>
+        <item>@string/screen_off_anim_horizontal</item>
+    </string-array>
+    <string-array name="screen_off_animation_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="brightness_slider_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/style_thin</item>
+        <item>@string/style_thick</item>
+    </string-array>
+    <string-array name="brightness_slider_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="notification_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/notification_style_border_accent</item>
+        <item>@string/notification_style_border_neutral</item>
+    </string-array>
+    <string-array name="notification_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="power_menu_style_entries">
+        <item>@string/power_menu_style_circle</item>
+        <item>@string/power_menu_style_rounded</item>
+        <item>@string/power_menu_style_square</item>
+    </string-array>
+    <string-array name="power_menu_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="wifi_icon_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/wifi_icon_classic</item>
+        <item>@string/wifi_icon_rounded</item>
+    </string-array>
+    <string-array name="wifi_icon_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="progress_bar_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/style_thin</item>
+        <item>@string/style_thick</item>
+        <item>@string/progress_bar_square</item>
+    </string-array>
+    <string-array name="progress_bar_style_values" translatable="false">
+        <item></item>
+        <item>org.graphium.progressbar.thin</item>
+        <item>org.graphium.progressbar.thick</item>
+        <item>org.graphium.progressbar.square</item>
+    </string-array>
+    <string-array name="fingerprint_icon_color_entries">
+        <item>@string/style_default</item>
+        <item>@string/fingerprint_icon_color_accent</item>
+        <item>@string/fingerprint_icon_color_white</item>
+    </string-array>
+    <string-array name="fingerprint_icon_color_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_filter_entries">
+        <item>@string/media_art_filter_none</item>
+        <item>@string/media_art_filter_gray</item>
+        <item>@string/media_art_filter_blur</item>
+        <item>@string/media_art_filter_gray_blur</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_filter_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_alpha_entries">
+        <item>100%</item>
+        <item>80%</item>
+        <item>60%</item>
+        <item>40%</item>
+        <item>20%</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_alpha_values" translatable="false">
+        <item>100</item>
+        <item>80</item>
+        <item>60</item>
+        <item>40</item>
+        <item>20</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_blur_entries">
+        <item>@string/media_art_blur_light</item>
+        <item>@string/media_art_blur_medium</item>
+        <item>@string/media_art_blur_strong</item>
+        <item>@string/media_art_blur_max</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_blur_values" translatable="false">
+        <item>10</item>
+        <item>25</item>
+        <item>50</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="battery_style_entries">
+        <item>@string/battery_style_icon</item>
+        <item>@string/battery_style_circle</item>
+    </string-array>
+    <string-array name="battery_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pocket_delay_entries">
+        <item>3 s</item>
+        <item>5 s</item>
+        <item>10 s</item>
+    </string-array>
+    <string-array name="pocket_delay_values" translatable="false">
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+    </string-array>
+    <string-array name="qs_panel_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/qs_panel_style_translucent</item>
+        <item>@string/qs_panel_style_outlined</item>
+    </string-array>
+    <string-array name="qs_panel_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="qs_media_style_entries">
+        <item>@string/style_default</item>
+        <item>@string/qs_media_style_compact</item>
+    </string-array>
+    <string-array name="qs_media_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="graphium_accent_color_entries">
+        <item>@string/accent_wallpaper</item>
+        <item>@string/accent_blue</item>
+        <item>@string/accent_teal</item>
+        <item>@string/accent_green</item>
+        <item>@string/accent_yellow</item>
+        <item>@string/accent_orange</item>
+        <item>@string/accent_red</item>
+        <item>@string/accent_pink</item>
+        <item>@string/accent_purple</item>
+    </string-array>
+    <string-array name="graphium_accent_color_values" translatable="false">
+        <item></item>
+        <item>FF1B6EF3</item>
+        <item>FF00897B</item>
+        <item>FF43A047</item>
+        <item>FFF9A825</item>
+        <item>FFEF6C00</item>
+        <item>FFE53935</item>
+        <item>FFD81B60</item>
+        <item>FF7E57C2</item>
+    </string-array>
+    <string-array name="quick_pull_down_mode_entries">
+        <item>@string/quick_pull_down_off</item>
+        <item>@string/quick_pull_down_right</item>
+        <item>@string/quick_pull_down_left</item>
+        <item>@string/quick_pull_down_both</item>
+    </string-array>
+    <string-array name="quick_pull_down_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="graphium_icon_pack_entries">
+        <item>@string/icon_pack_default</item>
+        <item>@string/icon_pack_pixel</item>
+    </string-array>
+    <string-array name="graphium_icon_pack_values" translatable="false">
+        <item></item>
+        <item>org.graphium.iconpack.pixel.systemui</item>
+    </string-array>
+    <string-array name="notification_row_alpha_entries">
+        <item>100%</item>
+        <item>80%</item>
+        <item>60%</item>
+        <item>40%</item>
+        <item>20%</item>
+        <item>0%</item>
+    </string-array>
+    <string-array name="notification_row_alpha_values">
+        <item>100</item>
+        <item>80</item>
+        <item>60</item>
+        <item>40</item>
+        <item>20</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="qs_label_size_entries">
+        <item>70%</item>
+        <item>80%</item>
+        <item>90%</item>
+        <item>100%</item>
+        <item>110%</item>
+        <item>120%</item>
+        <item>130%</item>
+    </string-array>
+    <string-array name="qs_label_size_values">
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+        <item>100</item>
+        <item>110</item>
+        <item>120</item>
+        <item>130</item>
+    </string-array>
+    <string-array name="qs_tile_anim_duration_entries">
+        <item>@string/qs_columns_automatic</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+        <item>300 ms</item>
+        <item>500 ms</item>
+        <item>800 ms</item>
+    </string-array>
+    <string-array name="qs_tile_anim_duration_values">
+        <item>0</item>
+        <item>100</item>
+        <item>200</item>
+        <item>300</item>
+        <item>500</item>
+        <item>800</item>
+    </string-array>
+    <string-array name="qs_tile_anim_interpolator_entries">
+        <item>@string/qs_columns_automatic</item>
+        <item>Linear</item>
+        <item>Overshoot</item>
+        <item>Decelerate</item>
+    </string-array>
+    <string-array name="qs_tile_anim_interpolator_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="clock_date_entries">
+        <item>@string/clock_date_off</item>
+        <item>@string/clock_date_weekday</item>
+        <item>@string/clock_date_month</item>
+    </string-array>
+    <string-array name="clock_date_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="clock_am_pm_style_entries">
+        <item>@string/qs_columns_automatic</item>
+        <item>@string/clock_ampm_normal</item>
+        <item>@string/clock_ampm_small</item>
+        <item>@string/clock_ampm_hidden</item>
+    </string-array>
+    <string-array name="clock_am_pm_style_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="status_bar_logo_style_entries">
+        <item>@string/logo_style_ring</item>
+        <item>@string/logo_style_dot</item>
+        <item>@string/logo_style_square</item>
+    </string-array>
+    <string-array name="status_bar_logo_style_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="qs_tile_shape_entries">
+        <item>@string/qs_tile_shape_default</item>
+        <item>@string/qs_tile_shape_square</item>
+        <item>@string/qs_tile_shape_round</item>
+    </string-array>
+    <string-array name="qs_tile_shape_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="qs_columns_entries">
+        <item>@string/qs_columns_automatic</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="qs_columns_values">
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string name="graphium_lockscreen_title">Lock screen &amp; notifications</string>
+    <string name="graphium_lockscreen_summary">Media art, pocket mode, heads-up notifications, edge light, fingerprint haptics</string>
+    <string name="graphium_extra_pocket_category">Pocket</string>
+    <string name="pocket_detection_title">Pocket detection</string>
+    <string name="pocket_detection_summary">Block touches on the lock screen while the proximity sensor is covered, for example in a pocket or bag.</string>
+    <string name="pocket_delay_title">Delay before pocket mode</string>
+    <string name="pocket_mode_always_title">Also when unlocked</string>
+    <string name="pocket_mode_always_summary">Block touches while the sensor is covered even when the phone is unlocked.</string>
+    <string name="quick_pull_down_title">Quick pull-down</string>
+    <string name="quick_pull_down_summary">Drag down from the right half of the status bar to open quick settings directly.</string>
+    <string name="status_bar_brightness_swipe_title">Brightness by swiping the status bar</string>
+    <string name="status_bar_brightness_swipe_summary">Drag a finger sideways along the status bar to change the screen brightness.</string>
+    <string name="clock_date_title">Date in the clock</string>
+    <string name="clock_date_off">No date</string>
+    <string name="clock_date_weekday">Weekday and day</string>
+    <string name="clock_date_month">Month and day</string>
+    <string name="clock_am_pm_style_title">AM/PM style</string>
+    <string name="clock_ampm_normal">Normal</string>
+    <string name="clock_ampm_small">Small</string>
+    <string name="clock_ampm_hidden">Hidden</string>
+    <string name="clock_seconds_title">Seconds in the clock</string>
+    <string name="clock_seconds_summary">Show seconds in the status bar clock.</string>
+    <string name="graphium_extra_status_bar_category">Status bar</string>
+    <string name="show_battery_percent_title">Battery percentage</string>
+    <string name="show_battery_percent_summary">Show the battery percentage next to the battery icon in the status bar.</string>
+    <string name="graphium_extra_notification_icons_category">Status bar icons</string>
+    <string name="graphium_status_icons_title">Hide status bar icons</string>
+    <string name="hide_icon_wifi_title">Hide Wi-Fi</string>
+    <string name="hide_icon_mobile_title">Hide Mobile signal</string>
+    <string name="hide_icon_airplane_title">Hide Airplane mode</string>
+    <string name="hide_icon_bluetooth_title">Hide Bluetooth</string>
+    <string name="hide_icon_alarm_clock_title">Hide Alarm</string>
+    <string name="hide_icon_volume_title">Hide Sound mode</string>
+    <string name="hide_icon_zen_title">Hide Do not disturb</string>
+    <string name="hide_icon_hotspot_title">Hide Hotspot</string>
+    <string name="hide_icon_cast_title">Hide Cast</string>
+    <string name="hide_icon_nfc_title">Hide NFC</string>
+    <string name="hide_icon_vpn_title">Hide VPN</string>
+    <string name="hide_icon_headset_title">Hide Headset</string>
+    <string name="hide_icon_rotate_title">Hide Rotation lock</string>
+    <string name="hide_icon_data_saver_title">Hide Data Saver</string>
+    <string name="hide_icon_ethernet_title">Hide Ethernet</string>
+    <string name="hide_icon_location_title">Hide Location</string>
+    <string name="hide_icon_managed_profile_title">Hide Work profile</string>
+    <string name="status_bar_max_notif_icons_title">Notification icons</string>
+    <string name="status_bar_max_notif_icons_summary">The most notification icons shown in the status bar.</string>
+    <string name="graphium_extra_qs_category">Quick settings</string>
+    <string name="qs_columns_title">Tile columns</string>
+    <string name="qs_columns_automatic">Automatic</string>
+    <string name="qs_hide_primary_label_title">Hide tile titles</string>
+    <string name="qs_hide_primary_label_summary">Also hide the title of quick settings tiles, so only the icon is left. Works together with hiding the subtitles.</string>
+    <string name="qs_hide_secondary_label_title">Hide tile subtitles</string>
+    <string name="qs_hide_secondary_label_summary">Show only the title on quick settings tiles, without the second line of text.</string>
+    <string name="graphium_extra_recents_category">Recent apps</string>
+    <string name="recents_kill_app_title">Close app in the recents menu</string>
+    <string name="recents_kill_app_summary">Add a Close app entry to the menu of an app in recents. It ends the app\'s background processes.</string>
+    <string name="recents_ram_usage_title">RAM usage in recents</string>
+    <string name="recents_ram_usage_summary">Show used and total device memory near the bottom action bar in recents.</string>
+    <string name="graphium_extra_navigation_category">Navigation</string>
+    <string name="nav_bar_compact_title">Compact navigation buttons</string>
+    <string name="nav_bar_compact_summary">Keep back, home and recent apps together in the middle of the bar. Applies to 3-button navigation.</string>
+    <string name="nav_bar_invert_title">Invert navigation buttons</string>
+    <string name="nav_bar_invert_summary">Mirror the three navigation buttons, for example recent apps on the left and back on the right. Applies to 3-button navigation.</string>
+    <string name="graphium_extra_notifications_category">Notifications</string>
+    <string name="heads_up_title">Heads-up notifications</string>
+    <string name="heads_up_summary">Let notifications slide in over the top of the screen while you use the phone.</string>
+    <string name="graphium_extra_sounds_category">Sounds</string>
+    <string name="lock_sounds_title">Lock and unlock sounds</string>
+    <string name="lock_sounds_summary">Play a sound when the screen locks and unlocks.</string>
+    <string name="graphium_extra_display_category">Display</string>
+    <string name="charging_animation_title">Charging animation</string>
+    <string name="charging_animation_summary">Show a ripple across the screen when a charger is plugged in while the screen is on.</string>
+    <string name="battery_bar_title">Battery bar</string>
+    <string name="battery_bar_summary">Draw a thin line across the top of the screen that is as wide as the battery is full: blue while charging, orange below 20%%, red below 10%%.</string>
+    <string name="heads_up_essential_only_title">Essential heads-up only</string>
+    <string name="heads_up_essential_only_summary">Only calls, alarms, messages, conversations, reminders and events slide in over the screen. Other notifications wait in the shade.</string>
+    <string name="graphium_extra_fingerprint_category">Fingerprint</string>
+    <string name="fingerprint_success_vibration_title">Vibrate when a fingerprint unlocks</string>
+    <string name="fingerprint_success_vibration_summary">A short vibration when your fingerprint is accepted.</string>
+    <string name="fingerprint_error_vibration_title">Vibrate when a fingerprint is rejected</string>
+    <string name="fingerprint_error_vibration_summary">A double vibration when your fingerprint is not recognized.</string>
+    <string name="graphium_extra_developer_category">Developer</string>
+    <string name="allow_app_downgrade_title">Allow application downgrade</string>
+    <string name="allow_app_downgrade_summary">Allow installing an older version over a newer one. The older version can read the newer version\'s data and may bring back fixed security problems. Turn it on only when you need it, then turn it off again.</string>
+    <string name="no_storage_restrict_title">No storage restrict</string>
+    <string name="no_storage_restrict_summary">Show the Android/data and Android/obb folders in the file picker. Apps you give access to these folders can read and change the data of other apps. Keep it off unless you need it.</string>
+    <string name="show_4g_for_lte_title">Show 4G instead of LTE</string>
+    <string name="show_4g_for_lte_summary">Use the 4G label for LTE connections in the status bar, whatever the carrier says.</string>
+    <string name="data_disabled_indicator_title">Mobile data off indicator</string>
+    <string name="wifi_standard_indicator_title">Wi-Fi standard indicator</string>
+    <string name="wifi_standard_indicator_summary">Show the Wi-Fi standard of the connected network, such as Wi-Fi 6 or 7, as a status bar icon.</string>
+    <string name="qs_panel_alpha_title">Shade background opacity</string>
+    <string name="status_bar_colored_icons_title">Colored notification icons</string>
+    <string name="status_bar_colored_icons_summary">Show the app icon in color for notifications in the status bar, instead of the white silhouette. Applies to new notifications.</string>
+    <string name="heads_up_timeout_title">Heads-up duration</string>
+    <string name="heads_up_timeout_default">Device default</string>
+    <string name="brightness_slider_position_title">Brightness slider position</string>
+    <string name="brightness_slider_position_top">Above the tiles</string>
+    <string name="brightness_slider_position_bottom">Below the tiles</string>
+    <string name="compact_heads_up_title">Compact heads-up</string>
+    <string name="compact_heads_up_summary">Show pop-up notifications as a single short row, without the action buttons. Pull one down to see all of it.</string>
+    <string name="graphium_extra_buttons_category">Buttons</string>
+    <string name="status_bar_logo_position_title">Logo position</string>
+    <string name="status_bar_logo_position_right">Right, with the status icons</string>
+    <string name="status_bar_logo_position_left">Left, before the clock</string>
+    <string name="qs_header_clock_style_title">Header clock style</string>
+    <string name="qs_header_clock_style_default">Default</string>
+    <string name="qs_header_clock_style_bold">Bold</string>
+    <string name="qs_header_clock_style_light">Light</string>
+    <string name="qs_header_clock_style_thin">Thin</string>
+    <string name="graphium_extra_looks_category">Looks</string>
+    <string name="graphium_theme_style_title">Wallpaper color style</string>
+    <string name="theme_style_default">Default</string>
+    <string name="theme_style_tonal_spot">Tonal spot</string>
+    <string name="theme_style_vibrant">Vibrant</string>
+    <string name="theme_style_expressive">Expressive</string>
+    <string name="theme_style_spritz">Spritz</string>
+    <string name="theme_style_rainbow">Rainbow</string>
+    <string name="theme_style_fruit_salad">Fruit salad</string>
+    <string name="theme_style_content">Content</string>
+    <string name="theme_style_monochromatic">Monochrome</string>
+    <string name="graphium_system_font_title">System font</string>
+    <string name="font_default">Default</string>
+    <string name="font_serif">Noto Serif</string>
+    <string name="font_condensed">Roboto Condensed</string>
+    <string name="font_roboto_flex">Roboto Flex</string>
+    <string name="font_source_sans">Source Sans Pro</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_casual">Coming Soon (casual)</string>
+    <string name="font_sans">Sans serif</string>
+    <string name="font_cursive">Dancing Script (cursive)</string>
+    <string name="lockscreen_clock_font_title">Lock screen clock font</string>
+    <string name="screen_off_animation_title">Screen on and off animation</string>
+    <string name="screen_off_anim_default">Default</string>
+    <string name="screen_off_anim_lift">Lift</string>
+    <string name="screen_off_anim_circle">Circle from the center</string>
+    <string name="screen_off_anim_vertical">Vertical wipe</string>
+    <string name="screen_off_anim_horizontal">Horizontal wipe</string>
+    <string name="aod_wallpaper_title">Wallpaper on the always-on display</string>
+    <string name="aod_wallpaper_summary">Show the dimmed wallpaper behind the always-on display.</string>
+    <string name="brightness_slider_style_title">Brightness slider style</string>
+    <string name="style_default">Default</string>
+    <string name="style_thin">Thin</string>
+    <string name="style_thick">Thick</string>
+    <string name="notification_style_title">Notification style</string>
+    <string name="notification_style_border_accent">Accent border</string>
+    <string name="notification_style_border_neutral">Thin border</string>
+    <string name="power_menu_style_title">Power menu buttons</string>
+    <string name="power_menu_style_circle">Circles</string>
+    <string name="power_menu_style_rounded">Rounded squares</string>
+    <string name="power_menu_style_square">Squares</string>
+    <string name="volume_panel_left_title">Volume panel on the left</string>
+    <string name="volume_panel_left_summary">Open the volume panel on the left edge of the screen instead of the right.</string>
+    <string name="nav_bar_outline_icons_title">Outline navigation icons</string>
+    <string name="nav_bar_outline_icons_summary">Use outlined back, home and recent apps icons. Applies to 3-button navigation.</string>
+    <string name="wifi_icon_style_title">Wi-Fi icon style</string>
+    <string name="wifi_icon_classic">Classic</string>
+    <string name="wifi_icon_rounded">Rounded</string>
+    <string name="signal_icon_style_title">Signal icon style</string>
+    <string name="progress_bar_style_title">Progress bar style</string>
+    <string name="progress_bar_square">Square corners</string>
+    <string name="fingerprint_icon_color_title">Fingerprint and lock icon color</string>
+    <string name="fingerprint_icon_color_accent">Accent</string>
+    <string name="fingerprint_icon_color_white">White</string>
+    <string name="fingerprint_icon_animation_title">Fingerprint icon animation</string>
+    <string name="fingerprint_icon_animation_summary">Morph the lock screen icon between the lock and the fingerprint. When off, it switches without the animation.</string>
+    <string name="graphium_extra_lockscreen_category">Lock screen</string>
+    <string name="lockscreen_media_art_title">Media cover art</string>
+    <string name="lockscreen_media_art_summary">While music plays, show its album art behind the lock screen instead of the wallpaper.</string>
+    <string name="lockscreen_media_art_filter_title">Cover art filter</string>
+    <string name="media_art_filter_none">None</string>
+    <string name="media_art_filter_gray">Grayscale</string>
+    <string name="media_art_filter_blur">Blur</string>
+    <string name="media_art_filter_gray_blur">Grayscale and blur</string>
+    <string name="lockscreen_media_art_alpha_title">Cover art fade level</string>
+    <string name="lockscreen_media_art_blur_title">Cover art blur level</string>
+    <string name="media_art_blur_light">Light</string>
+    <string name="media_art_blur_medium">Medium</string>
+    <string name="media_art_blur_strong">Strong</string>
+    <string name="media_art_blur_max">Maximum</string>
+    <string name="unlock_ripple_title">Unlock ripple</string>
+    <string name="unlock_ripple_summary">Show a ripple from the sensor when a fingerprint or face unlocks the phone.</string>
+    <string name="screen_off_udfps_title">Fingerprint unlock with the screen off</string>
+    <string name="screen_off_udfps_summary">Unlock by touching the fingerprint sensor while the screen is off.</string>
+    <string name="battery_style_title">Battery style</string>
+    <string name="battery_style_icon">Icon</string>
+    <string name="battery_style_circle">Circle</string>
+    <string name="qs_panel_style_title">Tile style</string>
+    <string name="qs_panel_style_translucent">Translucent</string>
+    <string name="qs_panel_style_outlined">Outlined</string>
+    <string name="qs_media_style_title">Media player size</string>
+    <string name="qs_media_style_compact">Compact, a single row</string>
+    <string name="landscape_split_shade_title">Split shade in landscape</string>
+    <string name="landscape_split_shade_summary">With the phone sideways, show quick settings and the notifications side by side, each half as wide. Applies at the next rotation.</string>
+    <string name="graphium_accent_color_title">Accent color</string>
+    <string name="accent_wallpaper">From the wallpaper</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_yellow">Yellow</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_pink">Pink</string>
+    <string name="accent_purple">Purple</string>
+    <string name="graphium_icon_shape_title">Icon shape and themed icons</string>
+    <string name="graphium_icon_shape_summary">Choose the app icon shape and turn on themed icons for all apps in Wallpaper &amp; style.</string>
+    <string name="quick_pull_down_mode_title">Pull-down from the status bar</string>
+    <string name="quick_pull_down_off">Notifications everywhere</string>
+    <string name="quick_pull_down_right">Left: notifications, right: quick settings</string>
+    <string name="quick_pull_down_left">Left: quick settings, right: notifications</string>
+    <string name="quick_pull_down_both">Quick settings everywhere</string>
+    <string name="graphium_icon_pack_title">System icons</string>
+    <string name="icon_pack_default">Default</string>
+    <string name="icon_pack_pixel">Pixel</string>
+    <string name="data_disabled_indicator_summary">Show a status bar icon while a SIM card is ready but mobile data is turned off.</string>
+    <string name="qs_tiles_require_unlock_title">Unlock for every tile</string>
+    <string name="qs_tiles_require_unlock_summary">On a secure lock screen, ask to unlock before any quick settings tile works, also the ones that normally work while locked.</string>
+    <string name="qs_tile_anim_duration_title">Tile animation duration</string>
+    <string name="qs_tile_anim_interpolator_title">Tile animation easing</string>
+    <string name="qs_tile_shape_title">Tile and slider corners</string>
+    <string name="qs_tile_shape_default">Default</string>
+    <string name="qs_tile_shape_square">Square</string>
+    <string name="qs_tile_shape_round">Round</string>
+    <string name="qs_label_size_title">Tile text size</string>
+    <string name="brightness_slider_haptics_title">Brightness slider haptics</string>
+    <string name="brightness_slider_haptics_summary">Vibrate lightly while the quick settings brightness slider is dragged.</string>
+    <string name="brightness_hide_auto_button_title">Hide the auto-brightness button</string>
+    <string name="brightness_hide_auto_button_summary">Show only the slider in the quick settings brightness control, without the auto-brightness button.</string>
+    <string name="brightness_percent_title">Brightness percentage</string>
+    <string name="brightness_percent_summary">Show the brightness as a percentage on the quick settings slider.</string>
+    <string name="status_bar_logo_style_title">Logo style</string>
+    <string name="logo_style_ring">Ring</string>
+    <string name="logo_style_dot">Dot</string>
+    <string name="logo_style_square">Rounded square</string>
+    <string name="status_bar_logo_title">GraphiumOS logo</string>
+    <string name="status_bar_logo_summary">Show a small GraphiumOS logo among the status bar icons.</string>
+    <string name="notification_row_alpha_title">Notification background opacity</string>
+    <string name="edge_light_title">Edge light</string>
+    <string name="edge_light_summary">Make the edges of the screen glow in the notification\'s color when a new notification arrives while the screen is on.</string>
+    <string name="smart_pixels_title">Smart Pixels</string>
+    <string name="smart_pixels_summary">For OLED screens: turn one pixel in four off and move the pattern every minute to reduce burn-in. The screen looks slightly darker and grainier.</string>
+    <string name="smart_pixels_strong_title">Stronger pattern</string>
+    <string name="smart_pixels_strong_summary">Turn every second pixel off instead of one in four. Saves more, and the screen looks darker and grainier.</string>
+    <string name="graphium_extra_recording_category">Screen recording</string>
+    <string name="screen_record_unlimited_title">Unlimited screen recording</string>
+    <string name="screen_record_unlimited_summary">Remove the maximum length and file size of screen recordings.</string>
+    <string name="graphium_lockscreen_charging_category">Charging</string>
+    <string name="lockscreen_charging_stats_title">Charging stats on the lock screen</string>
+    <string name="lockscreen_charging_stats_summary">Show the charging power, voltage, current and battery temperature below the charging line on the lock screen.</string>
+    <string name="privacy_indicator_mic_camera_title">Microphone and camera indicator</string>
+    <string name="privacy_indicator_mic_camera_summary">Show the green dot and chip while an app uses the microphone or camera. Turning this off hides a safety signal.</string>
+    <string name="privacy_indicator_location_title">Location indicator</string>
+    <string name="privacy_indicator_location_summary">Show an indicator while an app uses your location.</string>
+    <string name="privacy_indicator_screen_projection_title">Screen projection indicator</string>
+    <string name="privacy_indicator_screen_projection_summary">Show an indicator while the screen is being recorded or cast.</string>
+    <string name="display_category_status_bar_navigation">Status bar and navigation</string>
+    <string name="graphium_themes_title">Themes &amp; appearance</string>
+    <string name="graphium_themes_summary">Color palette, fonts, icon packs, styles, animations and volume panel</string>
+    <string name="graphium_themes_colors_category">Colors &amp; typography</string>
+    <string name="graphium_themes_styles_category">System UI styles</string>
+    <string name="graphium_themes_effects_category">Visual effects</string>
+    <string name="graphium_status_bar_title">Status bar &amp; Dynamic Island</string>
+    <string name="graphium_status_bar_summary">Dynamic Island, network speed, clock, battery icon, status bar icons</string>
+    <string name="graphium_status_bar_clock_category">Clock, network &amp; gestures</string>
+    <string name="graphium_quick_settings_title">Quick Settings</string>
+    <string name="graphium_quick_settings_summary">Panel style, columns, tile shape, animations and brightness slider</string>
+    <string name="graphium_qs_layout_category">Panel &amp; layout</string>
+    <string name="graphium_qs_tiles_category">Tiles &amp; animations</string>
+    <string name="graphium_qs_brightness_category">Brightness slider</string>
 </resources>

@@ -225,6 +225,8 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             com.android.settings.applications.AppClipboardReadPreference(app)
             com.android.settings.applications.AppForceCoarseLocationPreference(app)
             com.android.settings.applications.AppFingerprintingPreferences(app)
+            com.android.settings.applications.AppHideIndicatorPreference(app)
+            com.android.settings.applications.AppAdvancedProtectionPreference(app)
             com.android.settings.applications.AppAccountAccessPreference(app)
             ManageAgentAppInteractionAccessPreference(app)
             if (

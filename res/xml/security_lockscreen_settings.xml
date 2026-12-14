@@ -95,6 +95,12 @@
             android:title="@string/lockscreen_double_line_clock_setting_toggle"
             android:summary="@string/lockscreen_double_line_clock_summary"
             settings:controller="com.android.settings.display.LockscreenClockPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="lockscreen_disable_quick_settings"
+            android:title="@string/lockscreen_disable_quick_settings_title"
+            android:summary="@string/lockscreen_disable_quick_settings_summary"
+            settings:controller="com.android.settings.display.LockscreenDisableQuickSettingsPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -26,4 +26,19 @@
             settings:controller="com.android.settings.fuelgauge.BatteryChargeOncePrefController" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="graphium_lockscreen_charging"
+        android:title="@string/graphium_lockscreen_charging_category">
+        <SwitchPreferenceCompat
+            android:key="lockscreen_charging_stats"
+            android:title="@string/lockscreen_charging_stats_title"
+            android:summary="@string/lockscreen_charging_stats_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="charging_animation"
+            android:title="@string/charging_animation_title"
+            android:summary="@string/charging_animation_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
 </PreferenceScreen>

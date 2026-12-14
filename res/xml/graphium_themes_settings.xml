@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_themes_screen"
+    android:title="@string/graphium_themes_title">
+
+    <PreferenceCategory
+        android:key="graphium_themes_colors"
+        android:title="@string/graphium_themes_colors_category">
+        <SwitchPreferenceCompat
+            android:key="graphium_settings_color_palette"
+            android:title="@string/graphium_settings_theme_title"
+            android:summary="@string/graphium_settings_theme_summary"
+            settings:controller="com.android.settings.graphium.GraphiumSettingsThemePreferenceController" />
+        <ListPreference
+            android:key="graphium_theme_style"
+            android:title="@string/graphium_theme_style_title"
+            android:entries="@array/graphium_theme_style_entries"
+            android:entryValues="@array/graphium_theme_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumThemeCustomizationPreferenceController" />
+        <ListPreference
+            android:key="graphium_accent_color"
+            android:title="@string/graphium_accent_color_title"
+            android:entries="@array/graphium_accent_color_entries"
+            android:entryValues="@array/graphium_accent_color_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumThemeCustomizationPreferenceController" />
+        <ListPreference
+            android:key="graphium_system_font"
+            android:title="@string/graphium_system_font_title"
+            android:entries="@array/graphium_system_font_entries"
+            android:entryValues="@array/graphium_system_font_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumThemeCustomizationPreferenceController" />
+        <ListPreference
+            android:key="lockscreen_clock_font"
+            android:title="@string/lockscreen_clock_font_title"
+            android:entries="@array/lockscreen_clock_font_entries"
+            android:entryValues="@array/lockscreen_clock_font_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_themes_styles"
+        android:title="@string/graphium_themes_styles_category">
+        <Preference
+            android:key="graphium_icon_shape"
+            android:title="@string/graphium_icon_shape_title"
+            android:summary="@string/graphium_icon_shape_summary">
+            <intent android:action="android.intent.action.SET_WALLPAPER" />
+        </Preference>
+        <ListPreference
+            android:key="graphium_icon_pack"
+            android:title="@string/graphium_icon_pack_title"
+            android:entries="@array/graphium_icon_pack_entries"
+            android:entryValues="@array/graphium_icon_pack_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumThemeCustomizationPreferenceController" />
+        <ListPreference
+            android:key="wifi_icon_style"
+            android:title="@string/wifi_icon_style_title"
+            android:entries="@array/wifi_icon_style_entries"
+            android:entryValues="@array/wifi_icon_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="signal_icon_style"
+            android:title="@string/signal_icon_style_title"
+            android:entries="@array/wifi_icon_style_entries"
+            android:entryValues="@array/wifi_icon_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="brightness_slider_style"
+            android:title="@string/brightness_slider_style_title"
+            android:entries="@array/brightness_slider_style_entries"
+            android:entryValues="@array/brightness_slider_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="notification_style"
+            android:title="@string/notification_style_title"
+            android:entries="@array/notification_style_entries"
+            android:entryValues="@array/notification_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="power_menu_style"
+            android:title="@string/power_menu_style_title"
+            android:entries="@array/power_menu_style_entries"
+            android:entryValues="@array/power_menu_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="progress_bar_style"
+            android:title="@string/progress_bar_style_title"
+            android:entries="@array/progress_bar_style_entries"
+            android:entryValues="@array/progress_bar_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumOverlayCategoryPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="volume_panel_left"
+            android:title="@string/volume_panel_left_title"
+            android:summary="@string/volume_panel_left_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="nav_bar_outline_icons"
+            android:title="@string/nav_bar_outline_icons_title"
+            android:summary="@string/nav_bar_outline_icons_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_themes_effects"
+        android:title="@string/graphium_themes_effects_category">
+        <ListPreference
+            android:key="screen_off_animation"
+            android:title="@string/screen_off_animation_title"
+            android:entries="@array/screen_off_animation_entries"
+            android:entryValues="@array/screen_off_animation_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="aod_wallpaper"
+            android:title="@string/aod_wallpaper_title"
+            android:summary="@string/aod_wallpaper_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <ListPreference
+            android:key="fingerprint_icon_color"
+            android:title="@string/fingerprint_icon_color_title"
+            android:entries="@array/fingerprint_icon_color_entries"
+            android:entryValues="@array/fingerprint_icon_color_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="fingerprint_icon_animation"
+            android:title="@string/fingerprint_icon_animation_title"
+            android:summary="@string/fingerprint_icon_animation_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

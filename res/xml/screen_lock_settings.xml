@@ -34,6 +34,12 @@
         android:summary="@string/lock_screen_auto_pin_confirm_summary" />
 
     <SwitchPreferenceCompat
+        android:key="scramble_pin_layout_on_wrong"
+        android:title="@string/scramble_pin_on_wrong_title"
+        android:summary="@string/scramble_pin_on_wrong_summary"
+        settings:controller="com.android.settings.security.screenlock.PinRescrambleOnWrongPreferenceController" />
+
+    <SwitchPreferenceCompat
         android:key="enhancedPinPrivacy"
         android:title="@string/lockpattern_settings_enhanced_pin_privacy_title"
         android:summary="@string/lockpattern_settings_enhanced_pin_privacy_summary" />

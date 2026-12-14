@@ -50,6 +50,11 @@
             settings:keywords="@string/keywords_display_hdr_brightness"
             settings:controller="com.android.settings.display.HdrBrightnessPreferenceController"/>
 
+        <SwitchPreferenceCompat
+            android:key="ignore_app_brightness"
+            android:title="@string/ignore_app_brightness_title"
+            android:summary="@string/ignore_app_brightness_summary"
+            settings:controller="com.android.settings.display.IgnoreAppBrightnessPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -86,6 +91,30 @@
             android:summary="@string/summary_placeholder"
             android:fragment="com.android.settings.display.ScreenTimeoutSettings"
             settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_status_bar_navigation"
+        android:title="@string/display_category_status_bar_navigation"
+        android:order="-185">
+
+        <SwitchPreferenceCompat
+            android:key="status_bar_network_speed"
+            android:title="@string/status_bar_network_speed_title"
+            android:summary="@string/status_bar_network_speed_summary"
+            settings:controller="com.android.settings.display.NetworkSpeedPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="status_bar_hide_clock"
+            android:title="@string/hide_clock_title"
+            android:summary="@string/hide_clock_summary"
+            settings:controller="com.android.settings.display.HideClockPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="hide_gesture_pill"
+            android:title="@string/hide_gesture_pill_title"
+            android:summary="@string/hide_gesture_pill_summary"
+            settings:controller="com.android.settings.display.HideGesturePillPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

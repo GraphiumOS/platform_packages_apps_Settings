@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_quick_settings_screen"
+    android:title="@string/graphium_quick_settings_title">
+
+    <PreferenceCategory
+        android:key="graphium_qs_layout"
+        android:title="@string/graphium_qs_layout_category">
+        <ListPreference
+            android:key="qs_panel_style"
+            android:title="@string/qs_panel_style_title"
+            android:entries="@array/qs_panel_style_entries"
+            android:entryValues="@array/qs_panel_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="qs_columns"
+            android:title="@string/qs_columns_title"
+            android:entries="@array/qs_columns_entries"
+            android:entryValues="@array/qs_columns_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="qs_panel_alpha"
+            android:title="@string/qs_panel_alpha_title"
+            android:entries="@array/notification_row_alpha_entries"
+            android:entryValues="@array/notification_row_alpha_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="landscape_split_shade"
+            android:title="@string/landscape_split_shade_title"
+            android:summary="@string/landscape_split_shade_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <ListPreference
+            android:key="qs_header_clock_style"
+            android:title="@string/qs_header_clock_style_title"
+            android:entries="@array/qs_header_clock_style_entries"
+            android:entryValues="@array/qs_header_clock_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="qs_media_style"
+            android:title="@string/qs_media_style_title"
+            android:entries="@array/qs_media_style_entries"
+            android:entryValues="@array/qs_media_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_qs_tiles"
+        android:title="@string/graphium_qs_tiles_category">
+        <ListPreference
+            android:key="qs_tile_shape"
+            android:title="@string/qs_tile_shape_title"
+            android:entries="@array/qs_tile_shape_entries"
+            android:entryValues="@array/qs_tile_shape_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="qs_label_size"
+            android:title="@string/qs_label_size_title"
+            android:entries="@array/qs_label_size_entries"
+            android:entryValues="@array/qs_label_size_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="qs_hide_primary_label"
+            android:title="@string/qs_hide_primary_label_title"
+            android:summary="@string/qs_hide_primary_label_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="qs_hide_secondary_label"
+            android:title="@string/qs_hide_secondary_label_title"
+            android:summary="@string/qs_hide_secondary_label_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <ListPreference
+            android:key="qs_tile_anim_duration"
+            android:title="@string/qs_tile_anim_duration_title"
+            android:entries="@array/qs_tile_anim_duration_entries"
+            android:entryValues="@array/qs_tile_anim_duration_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="qs_tile_anim_interpolator"
+            android:title="@string/qs_tile_anim_interpolator_title"
+            android:entries="@array/qs_tile_anim_interpolator_entries"
+            android:entryValues="@array/qs_tile_anim_interpolator_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="qs_tiles_require_unlock"
+            android:title="@string/qs_tiles_require_unlock_title"
+            android:summary="@string/qs_tiles_require_unlock_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_qs_brightness"
+        android:title="@string/graphium_qs_brightness_category">
+        <ListPreference
+            android:key="brightness_slider_position"
+            android:title="@string/brightness_slider_position_title"
+            android:entries="@array/brightness_slider_position_entries"
+            android:entryValues="@array/brightness_slider_position_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="brightness_slider_haptics"
+            android:title="@string/brightness_slider_haptics_title"
+            android:summary="@string/brightness_slider_haptics_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="brightness_hide_auto_button"
+            android:title="@string/brightness_hide_auto_button_title"
+            android:summary="@string/brightness_hide_auto_button_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="brightness_percent"
+            android:title="@string/brightness_percent_title"
+            android:summary="@string/brightness_percent_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

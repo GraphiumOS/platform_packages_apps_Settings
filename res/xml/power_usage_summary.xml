@@ -102,6 +102,11 @@
             android:title="@string/battery_live_info_title"
             android:selectable="false"
             settings:controller="com.android.settings.fuelgauge.BatteryLiveInfoPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="lockscreen_charging_stats"
+            android:title="@string/lockscreen_charging_stats_title"
+            android:summary="@string/lockscreen_charging_stats_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

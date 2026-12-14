@@ -58,9 +58,24 @@
         android:key="graphium_privacy_indicators"
         android:title="@string/graphium_privacy_indicators_category">
         <SwitchPreferenceCompat
+            android:key="privacy_indicator_mic_camera"
+            android:title="@string/privacy_indicator_mic_camera_title"
+            android:summary="@string/privacy_indicator_mic_camera_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="privacy_indicator_location"
+            android:title="@string/privacy_indicator_location_title"
+            android:summary="@string/privacy_indicator_location_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
             android:key="privacy_indicator_sensors"
             android:title="@string/privacy_indicator_sensors_title"
             android:summary="@string/privacy_indicator_sensors_summary"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="privacy_indicator_screen_projection"
+            android:title="@string/privacy_indicator_screen_projection_title"
+            android:summary="@string/privacy_indicator_screen_projection_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

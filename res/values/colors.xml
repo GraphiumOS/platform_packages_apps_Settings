@@ -86,6 +86,7 @@
     <color name="homepage_about_background">@color/homepage_grey_bg</color>
     <color name="homepage_security_foreground">@color/homepage_cyan_fg</color>
     <color name="homepage_security_background">@color/homepage_cyan_bg</color>
+    <color name="homepage_graphium_background">@color/homepage_cyan_bg</color>
     <color name="homepage_location_foreground">@color/homepage_cyan_fg</color>
     <color name="homepage_location_background">@color/homepage_cyan_bg</color>
     <color name="homepage_accounts_foreground">@color/homepage_cyan_fg</color>

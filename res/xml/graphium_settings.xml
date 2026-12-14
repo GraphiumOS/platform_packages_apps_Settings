@@ -3,6 +3,9 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/graphium_settings_title">
 
+    <!-- Reorganized GraphiumOS Settings hub: clear categories with Expressive Homepage rows
+         and dedicated topic pages so every GraphiumOS setting is effortless to find. -->
+
     <PreferenceCategory
         android:key="graphium_category_privacy"
         android:title="@string/graphium_category_privacy">
@@ -76,22 +79,41 @@
         android:key="graphium_category_interface"
         android:title="@string/graphium_category_interface">
         <com.android.settings.widget.HomepagePreference
-            android:key="graphium_dynamic_island"
+            android:key="graphium_themes"
+            android:icon="@drawable/ic_homepage_wallpaper"
+            android:title="@string/graphium_themes_title"
+            android:summary="@string/graphium_themes_summary"
+            android:fragment="com.android.settings.graphium.GraphiumThemesSettingsFragment" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="graphium_status_bar"
+            android:icon="@drawable/ic_homepage_display"
+            android:title="@string/graphium_status_bar_title"
+            android:summary="@string/graphium_status_bar_summary"
+            android:fragment="com.android.settings.graphium.GraphiumStatusBarSettingsFragment" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="graphium_quick_settings"
+            android:icon="@drawable/ic_homepage_modes"
+            android:title="@string/graphium_quick_settings_title"
+            android:summary="@string/graphium_quick_settings_summary"
+            android:fragment="com.android.settings.graphium.GraphiumQuickSettingsFragment" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="graphium_lockscreen"
             android:icon="@drawable/ic_homepage_notification"
-            android:title="@string/graphium_dynamic_island_title"
-            android:summary="@string/graphium_dynamic_island_summary"
-            android:fragment="com.android.settings.graphium.GraphiumDynamicIslandSettingsFragment" />
+            android:title="@string/graphium_lockscreen_title"
+            android:summary="@string/graphium_lockscreen_summary"
+            android:fragment="com.android.settings.graphium.GraphiumLockScreenSettingsFragment" />
         <com.android.settings.widget.HomepagePreference
             android:key="graphium_gestures"
             android:icon="@drawable/ic_homepage_accessibility"
             android:title="@string/graphium_gestures_title"
             android:summary="@string/graphium_gestures_summary"
             android:fragment="com.android.settings.graphium.GraphiumGesturesSettingsFragment" />
-        <SwitchPreferenceCompat
-            android:key="graphium_settings_theme"
-            android:title="@string/graphium_settings_theme_title"
-            android:summary="@string/graphium_settings_theme_summary"
-            settings:controller="com.android.settings.graphium.GraphiumSettingsThemePreferenceController" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="graphium_display"
+            android:icon="@drawable/ic_homepage_system_dashboard"
+            android:title="@string/graphium_display_title"
+            android:summary="@string/graphium_display_summary"
+            android:fragment="com.android.settings.graphium.GraphiumDisplaySettingsFragment" />
     </PreferenceCategory>
 
     <PreferenceCategory

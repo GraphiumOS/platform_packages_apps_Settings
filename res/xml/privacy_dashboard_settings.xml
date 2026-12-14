@@ -161,6 +161,25 @@
         settings:controller="com.android.settings.privacy.EnableContentCaptureWithServiceSettingsPreferenceController"/>
 
     <Preference
+        android:key="app_lock_hide_lock"
+        android:title="@string/app_lock_title"
+        android:summary="@string/app_lock_summary"
+        android:fragment="com.android.settings.privacy.AppLockFragment" />
+
+    <Preference
+        android:key="app_lock_hide_hide"
+        android:title="@string/app_hide_title"
+        android:summary="@string/app_hide_screen_summary"
+        android:fragment="com.android.settings.privacy.AppHideFragment" />
+
+    <Preference
+        android:key="graphium_system_cloner"
+        android:title="@string/graphium_system_cloner_title"
+        android:summary="@string/graphium_system_cloner_summary"
+        android:fragment="com.android.settings.graphium.GraphiumSystemClonerFragment"
+        settings:controller="com.android.settings.graphium.SystemClonerEntryPreferenceController" />
+
+    <Preference
         android:key="scopes"
         android:title="@string/scopes_title"
         android:summary="@string/scopes_summary"

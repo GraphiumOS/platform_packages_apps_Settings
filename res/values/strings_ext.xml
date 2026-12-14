@@ -569,4 +569,113 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="user_duress_delete_removed_toast">Lock screen delete credential removed</string>
     <string name="user_duress_delete_failed_toast">Could not save credential</string>
 
+    <!-- Custom user avatar color picker -->
+    <string name="user_avatar_custom_color_title">Custom color</string>
+    <string name="user_avatar_color_hue">Hue</string>
+    <string name="user_avatar_color_saturation">Saturation</string>
+    <string name="user_avatar_color_brightness">Brightness</string>
+    <string name="user_avatar_apply_custom_color">Apply custom</string>
+
+    <!-- App lock and hide -->
+    <string name="app_lock_hide_title">App lock and hide</string>
+    <string name="app_lock_hide_summary">Lock apps behind your screen lock, or hide them from the launcher and from other apps</string>
+    <string name="app_lock_title">App lock</string>
+    <string name="app_lock_summary">Require your screen lock to open selected apps</string>
+    <string name="app_hide_title">Hide apps</string>
+    <string name="app_hide_confirm_title">Hide <xliff:g id="app" example="Camera">%1$s</xliff:g>?</string>
+    <string name="app_hide_confirm_message">It disappears from the launcher and from other apps. Show it again in Settings > Privacy > Hide apps.</string>
+    <string name="app_hide_confirm_button">Hide</string>
+    <string name="app_hide_done"><xliff:g id="app" example="Camera">%1$s</xliff:g> is hidden</string>
+    <string name="app_hide_screen_summary">Hide apps from the launcher and from other apps</string>
+    <string name="app_lock_category">Lock apps</string>
+    <string name="app_hide_category">Hide apps</string>
+    <string name="app_hide_summary">Hidden apps are removed from the launcher and from other apps\' package queries, and their install and uninstall are not announced. Use Open to start a hidden app.</string>
+    <string name="app_hide_open">Open</string>
+    <string name="app_lock_unsupported">App lock is not available for this app</string>
+
+    <!-- System Cloner -->
+    <string name="graphium_system_cloner_title">System Cloner</string>
+    <string name="graphium_system_cloner_summary">Create a separate, isolated system space</string>
+    <string name="graphium_system_cloner_summary_active">Active — tap to switch spaces or manage privacy</string>
+    <string name="graphium_system_cloner_summary_in_clone">Currently in Clone space</string>
+    <string name="graphium_system_cloner_auth_prompt">Confirm your screen lock to open System Cloner</string>
+    <string name="graphium_system_cloner_default_user_name">System Clone</string>
+    <string name="graphium_system_cloner_intro_title">A second isolated system on your device</string>
+    <string name="graphium_system_cloner_intro_summary">Keep separate apps, files, accounts, and home screen with its own encryption keys. Switch straight from the lock screen using a separate PIN, password, or dedicated fingerprint.</string>
+    <string name="graphium_system_cloner_create_title">Create System Clone</string>
+    <string name="graphium_system_cloner_create_summary">Set up a separate lock screen PIN or password for your second space</string>
+    <string name="graphium_system_cloner_need_main_lock_title">Set a main screen lock first</string>
+    <string name="graphium_system_cloner_need_main_lock_message">System Cloner requires a PIN, pattern, or password on your Main space before creating a Clone space.</string>
+    <string name="graphium_system_cloner_set_cred_title">Set Clone screen lock</string>
+    <string name="graphium_system_cloner_cred_requirements">Choose a PIN or password (at least 4 characters) that is different from your Main screen lock. Entering it on the lock screen opens your Clone space directly.</string>
+    <string name="graphium_system_cloner_use_password_checkbox">Use alphanumeric password instead of PIN</string>
+    <string name="graphium_system_cloner_current_cred_hint">Current Clone PIN or password</string>
+    <string name="graphium_system_cloner_new_pin_hint">New Clone PIN</string>
+    <string name="graphium_system_cloner_new_password_hint">New Clone password</string>
+    <string name="graphium_system_cloner_confirm_cred_hint">Confirm new PIN or password</string>
+    <string name="graphium_system_cloner_cred_too_short">Must be at least 4 characters</string>
+    <string name="graphium_system_cloner_cred_mismatch">Entries do not match</string>
+    <string name="graphium_system_cloner_cred_same_as_main">Clone lock must be different from your Main space screen lock</string>
+    <string name="graphium_system_cloner_creating_title">Creating System Clone</string>
+    <string name="graphium_system_cloner_creating_message">Setting up isolated storage and encryption keys…</string>
+    <string name="graphium_system_cloner_created_title">System Clone is ready</string>
+    <string name="graphium_system_cloner_created_message">Enter your Clone PIN or password on the lock screen anytime to switch spaces directly. After a reboot, unlock your Main space once first before switching to Clone.</string>
+    <string name="graphium_system_cloner_create_failed">Could not create System Clone (maximum users may be reached)</string>
+    <string name="graphium_system_cloner_cat_space">Space controls</string>
+    <string name="graphium_system_cloner_enter_clone">Enter Clone space</string>
+    <string name="graphium_system_cloner_enter_clone_summary">Switch directly to your isolated second space</string>
+    <string name="graphium_system_cloner_enter_main">Switch to Main space</string>
+    <string name="graphium_system_cloner_enter_main_summary">Return to your primary system space</string>
+    <string name="graphium_system_cloner_switch_failed">Unable to switch spaces right now</string>
+    <string name="graphium_system_cloner_clone_apps_title">Clone apps</string>
+    <string name="graphium_system_cloner_clone_apps_summary">Install existing apps into the Clone space with separate data</string>
+    <string name="graphium_system_cloner_no_apps">No user apps available to clone</string>
+    <string name="graphium_system_cloner_apps_updated">Updated %1$d app(s) in Clone space</string>
+    <string name="graphium_system_cloner_import_files_title">Transfer files to Clone space</string>
+    <string name="graphium_system_cloner_export_files_title">Transfer files to Main space</string>
+    <string name="graphium_system_cloner_transfer_files_summary">Copy or move photos and files into Downloads/SystemCloner in the other space</string>
+    <string name="graphium_system_cloner_transfer_mode_title">Transfer mode</string>
+    <string name="graphium_system_cloner_transfer_copy">Copy files (keep originals)</string>
+    <string name="graphium_system_cloner_transfer_move">Move files (delete originals after copy)</string>
+    <string name="graphium_system_cloner_transfer_in_progress">Transferring files…</string>
+    <string name="graphium_system_cloner_transfer_done">Transferred %1$d file(s) to Downloads/SystemCloner</string>
+    <string name="graphium_system_cloner_transfer_failed">Could not transfer selected files</string>
+    <string name="graphium_system_cloner_cat_auth">Lock screen &amp; biometrics</string>
+    <string name="graphium_system_cloner_change_cred_title">Change Clone PIN or password</string>
+    <string name="graphium_system_cloner_change_cred_summary">Update the lock screen credential used to open Clone space</string>
+    <string name="graphium_system_cloner_cred_updated">Clone screen lock updated</string>
+    <string name="graphium_system_cloner_cred_update_failed">Failed to update Clone screen lock — check your current credential</string>
+    <string name="graphium_system_cloner_clone_fp_title">Clone switch fingerprint</string>
+    <string name="graphium_system_cloner_return_fp_title">Return-to-Main fingerprint</string>
+    <string name="graphium_system_cloner_fp_selected">Using \"%1$s\" to switch spaces from the lock screen</string>
+    <string name="graphium_system_cloner_fp_none">Not set — tap to assign a dedicated finger</string>
+    <string name="graphium_system_cloner_fp_disable_option">None (disable fingerprint switching)</string>
+    <string name="graphium_system_cloner_fp_add_new">Enroll new finger</string>
+    <string name="graphium_system_cloner_fp_no_enrolled_title">No fingerprints enrolled</string>
+    <string name="graphium_system_cloner_fp_no_enrolled_message">Enroll a fingerprint in this space first, then assign it here for one-touch space switching.</string>
+    <string name="graphium_system_cloner_fp_open_settings">Enroll fingerprint</string>
+    <string name="graphium_system_cloner_cat_privacy">Privacy, stealth &amp; behavior</string>
+    <string name="graphium_system_cloner_hide_entry_title">Hide System Cloner in Settings</string>
+    <string name="graphium_system_cloner_hide_entry_summary">Hide from Main space Settings and Search. Dial *#*#%1$s#*#* or open from inside Clone space to access.</string>
+    <string name="graphium_system_cloner_secret_code_title">Secret dialer access code</string>
+    <string name="graphium_system_cloner_secret_code_summary">Dial *#*#%1$s#*#* in Phone to open System Cloner</string>
+    <string name="graphium_system_cloner_secret_code_dialog_msg">Enter 4 to 12 digits. Dial *#*#&lt;code&gt;#*#* in the Phone app to open System Cloner even while hidden.</string>
+    <string name="graphium_system_cloner_secret_code_invalid">Enter 4 to 12 digits</string>
+    <string name="graphium_system_cloner_stop_on_exit_title">Stop Clone on exit (Max security)</string>
+    <string name="graphium_system_cloner_stop_on_exit_summary">Shut down Clone apps and evict its encryption keys whenever you return to Main space. Requires Clone PIN/password next time.</string>
+    <string name="graphium_system_cloner_qs_tile_title">Show Quick Settings switch tile</string>
+    <string name="graphium_system_cloner_qs_tile_summary">Make the \"Switch space\" tile available in Quick Settings</string>
+    <string name="graphium_system_cloner_bridge_notif_title">Bridge notifications between spaces</string>
+    <string name="graphium_system_cloner_bridge_notif_summary">Show privacy-safe placeholder alerts when the other space gets a notification (never shows sender or text)</string>
+    <string name="graphium_system_cloner_calls_sms_title">Allow calls &amp; SMS in Clone</string>
+    <string name="graphium_system_cloner_calls_sms_summary">Allow phone calls and SMS messages while inside the Clone space</string>
+    <string name="graphium_system_cloner_cat_danger">Danger zone</string>
+    <string name="graphium_system_cloner_delete_title">Delete System Clone</string>
+    <string name="graphium_system_cloner_delete_summary">Permanently erase the Clone space, all its apps, files, and settings</string>
+    <string name="graphium_system_cloner_delete_confirm_title">Delete System Clone?</string>
+    <string name="graphium_system_cloner_delete_confirm_message">This will permanently wipe all apps, accounts, and files inside your System Clone space and remove its dedicated switch fingerprint. This cannot be undone.</string>
+    <string name="graphium_system_cloner_delete_action">Delete permanently</string>
+    <string name="graphium_system_cloner_deleted">System Clone deleted</string>
+    <string name="graphium_system_cloner_delete_failed">Could not delete System Clone</string>
+
 </resources>

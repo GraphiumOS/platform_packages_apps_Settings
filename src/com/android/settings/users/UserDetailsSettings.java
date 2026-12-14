@@ -38,6 +38,7 @@ import android.content.pm.UserInfo;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.RemoteException;
@@ -48,14 +49,19 @@ import android.text.InputType;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.android.internal.util.UserIcons;
 import com.android.internal.widget.LockPatternUtils;
 import com.android.internal.widget.LockscreenCredential;
+import com.android.settingslib.drawable.CircleFramedDrawable;
+import com.android.settingslib.widget.LayoutPreference;
+import com.google.android.material.button.MaterialButton;
 
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
@@ -105,6 +111,7 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
     private static final String KEY_APP_AND_CONTENT_ACCESS = "app_and_content_access";
     private static final String KEY_APP_COPYING = "app_copying";
     private static final String KEY_USER_DETAILS_SETTINGS_SCREEN = "user_details_settings_screen";
+    private static final String KEY_USER_HEADER = "user_details_header";
 
     private static final String KEY_APP_INSTALLS = "app_installs";
     private static final String KEY_RUN_IN_BACKGROUND = "allow_run_in_background";
@@ -150,6 +157,12 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
     TwoStatePreference mGrantAdminPref;
     Preference mAppsInstallsPref;
     private SwitchPreferenceCompat mRunInBackgroundPref;
+    private LayoutPreference mHeaderPref;
+    private ImageView mHeaderAvatar;
+    private ImageView mHeaderColorBadge;
+    private View mReorderRow;
+    private MaterialButton mBtnMoveUp;
+    private MaterialButton mBtnMoveDown;
     private Preference mDuressDeletePref;
 
     @VisibleForTesting
@@ -231,6 +244,8 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mAppsInstallsPref.setSummary(UserAppsInstallSettings.getDescription(
                 requireContext(), userRestrictions));
         mAppCopyingPref.setEnabled(!userRestrictions.isSet(UserManager.DISALLOW_INSTALL_APPS));
+        refreshHeaderAvatar();
+        setUpReorderButtons();
         updateDuressDeleteSummary();
     }
 
@@ -610,10 +625,8 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mAppCopyingPref = findPreference(KEY_APP_COPYING);
         mGrantAdminPref = findPreference(KEY_GRANT_ADMIN);
 
-        if (showSelectedUserInfoUserDetailsSettings()) {
-            initializeSelectedUserPreference();
-        } else {
-            removePreference(KEY_SELECTED_USER_CATEGORY);
+        removePreference(KEY_SELECTED_USER_CATEGORY);
+        if (!showSelectedUserInfoUserDetailsSettings()) {
             // Until showSelectedUserInfoUserDetailsSettings is launched, we need to set the
             // title of the user details settings screen to the user's name.
             findPreference(KEY_USER_DETAILS_SETTINGS_SCREEN).setTitle(mUserInfo.name);
@@ -622,6 +635,8 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
         mAppsInstallsPref = findPreference(KEY_APP_INSTALLS);
         mRunInBackgroundPref = findPreference(KEY_RUN_IN_BACKGROUND);
         mDuressDeletePref = findPreference(KEY_DURESS_DELETE_CREDENTIAL);
+        mHeaderPref = findPreference(KEY_USER_HEADER);
+        setUpHeader(context);
 
         mSwitchUserPref.setVisible(mUserCaps.mUserSwitchingUiEnabled
                 && UserHandle.myUserId() != mUserInfo.id);
@@ -762,6 +777,116 @@ public class UserDetailsSettings extends SettingsPreferenceFragment
                 return true;
             }
             return false;
+        }
+    }
+
+    /** The profiles as Multiple users lists them: the chosen order, then by serial number. */
+    private java.util.List<Integer> displayedUserIds() {
+        final java.util.List<Integer> order =
+                android.ext.settings.UserDisplayOrder.get(requireContext());
+        return mUserManager.getAliveUsers().stream()
+                .filter(UserInfo::isUiSwitchableHumanUser)
+                .filter(u -> !u.isGuest())
+                .sorted((a, b) -> {
+                    final int byOrder = Integer.compare(
+                            android.ext.settings.UserDisplayOrder.rank(order, a.id),
+                            android.ext.settings.UserDisplayOrder.rank(order, b.id));
+                    return byOrder != 0 ? byOrder
+                            : Integer.compare(a.serialNumber, b.serialNumber);
+                })
+                .map(u -> u.id)
+                .collect(java.util.stream.Collectors.toList());
+    }
+
+    /** Sets up the top user avatar header with color badge and inline move up/down buttons. */
+    private void setUpHeader(Context context) {
+        if (mHeaderPref == null) return;
+        mHeaderAvatar = mHeaderPref.findViewById(R.id.user_details_avatar);
+        mHeaderColorBadge = mHeaderPref.findViewById(R.id.user_details_color_badge);
+        final TextView tvName = mHeaderPref.findViewById(R.id.user_details_name);
+        final TextView tvRole = mHeaderPref.findViewById(R.id.user_details_role);
+        mReorderRow = mHeaderPref.findViewById(R.id.user_details_reorder_row);
+        mBtnMoveUp = mHeaderPref.findViewById(R.id.btn_user_move_up);
+        mBtnMoveDown = mHeaderPref.findViewById(R.id.btn_user_move_down);
+
+        if (tvName != null) {
+            tvName.setText(mUserInfo.name);
+        }
+        if (tvRole != null) {
+            if (mUserInfo.isGuest()) {
+                tvRole.setText(com.android.internal.R.string.guest_name);
+                tvRole.setVisibility(View.VISIBLE);
+            } else if (mUserInfo.isAdmin()) {
+                tvRole.setText(R.string.user_admin);
+                tvRole.setVisibility(View.VISIBLE);
+            } else {
+                tvRole.setVisibility(View.GONE);
+            }
+        }
+
+        final boolean canChangeColor = !mUserInfo.isGuest()
+                && (mUserManager.isAdminUser() || mUserInfo.id == UserHandle.myUserId());
+        if (mHeaderColorBadge != null) {
+            if (canChangeColor) {
+                final GradientDrawable bg = new GradientDrawable();
+                bg.setShape(GradientDrawable.OVAL);
+                bg.setColor(context.getColor(
+                        com.android.settingslib.widget.theme.R.color.settingslib_materialColorPrimary));
+                mHeaderColorBadge.setBackground(bg);
+                mHeaderColorBadge.setVisibility(View.VISIBLE);
+                final View.OnClickListener openColor = v -> UserAvatarColorPicker.show(
+                        requireActivity(), mUserManager, mUserInfo.id, this::refreshHeaderAvatar);
+                mHeaderColorBadge.setOnClickListener(openColor);
+                if (mHeaderAvatar != null) mHeaderAvatar.setOnClickListener(openColor);
+            } else {
+                mHeaderColorBadge.setVisibility(View.GONE);
+            }
+        }
+
+        if (mBtnMoveUp != null) {
+            mBtnMoveUp.setOnClickListener(v -> {
+                android.ext.settings.UserDisplayOrder.move(
+                        requireContext(), displayedUserIds(), mUserInfo.id, -1);
+                setUpReorderButtons();
+            });
+        }
+        if (mBtnMoveDown != null) {
+            mBtnMoveDown.setOnClickListener(v -> {
+                android.ext.settings.UserDisplayOrder.move(
+                        requireContext(), displayedUserIds(), mUserInfo.id, 1);
+                setUpReorderButtons();
+            });
+        }
+
+        refreshHeaderAvatar();
+        setUpReorderButtons();
+    }
+
+    private void refreshHeaderAvatar() {
+        if (mHeaderAvatar == null || mUserInfo == null) return;
+        final Context ctx = getContext();
+        if (ctx == null) return;
+        final Bitmap icon = mUserManager.getUserIcon(mUserInfo.id);
+        if (icon != null) {
+            mHeaderAvatar.setImageDrawable(CircleFramedDrawable.getInstance(ctx, icon));
+        } else {
+            mHeaderAvatar.setImageDrawable(
+                    UserIcons.getDefaultUserIcon(ctx.getResources(), mUserInfo.id, false));
+        }
+    }
+
+    /** Inline "Move up" and "Move down" buttons below the avatar, before main settings. */
+    private void setUpReorderButtons() {
+        if (mReorderRow == null) return;
+        final java.util.List<Integer> ids = displayedUserIds();
+        final int index = ids.indexOf(mUserInfo.id);
+        final boolean show = mUserManager.isAdminUser() && index >= 0 && ids.size() > 1;
+        mReorderRow.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (mBtnMoveUp != null) {
+            mBtnMoveUp.setEnabled(index > 0);
+        }
+        if (mBtnMoveDown != null) {
+            mBtnMoveDown.setEnabled(index >= 0 && index < ids.size() - 1);
         }
     }
 

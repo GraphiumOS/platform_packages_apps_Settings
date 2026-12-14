@@ -19,6 +19,11 @@
         android:key="user_details_settings_screen"
         android:title="@string/user_details_settings_title">
 
+   <com.android.settingslib.widget.LayoutPreference
+           android:key="user_details_header"
+           android:layout="@layout/user_details_header"
+           android:selectable="false" />
+
    <PreferenceCategory
         android:key="selected_user_category">
            <com.android.settings.users.UserPreference

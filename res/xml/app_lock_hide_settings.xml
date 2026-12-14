@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/app_lock_hide_title">
+
+    <!-- Filled by AppLockHidePrefController. -->
+    <PreferenceCategory
+        android:key="app_lock_hide_container" />
+
+</PreferenceScreen>

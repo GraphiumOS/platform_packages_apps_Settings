@@ -911,6 +911,16 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    /** Hide apps page, started by the launcher's Hide app shortcut. */
+    public static class AppHideActivity extends SettingsActivity {
+        /* empty */
+    }
+
+    /** System Cloner, opened via QS tile or secret dialer code. */
+    public static class SystemClonerActivity extends SettingsActivity {
+        /* empty */
+    }
+
     /** Activity to manage 2-/3-button navigation configuration. */
     public static class ButtonNavigationSettingsActivity extends SettingsActivity {
         /* empty */

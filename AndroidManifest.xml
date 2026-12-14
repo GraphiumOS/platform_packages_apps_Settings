@@ -25,6 +25,7 @@
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.LOCK_APPS" />
     <uses-permission android:name="android.permission.PERSONAL_CONTEXT_WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.ACCESS_PRIVATE_COMPUTE_AUDIT_DATA" />
     <uses-permission android:name="android.permission.MODIFY_PRIVATE_COMPUTE_AUDIT_STATE" />
@@ -2621,6 +2622,32 @@
                 android:value="true" />
         </activity>
 
+        <!-- Hides one app from the launcher's long-press menu, without opening Settings. -->
+        <activity android:name=".privacy.AppHideToggleActivity"
+                  android:theme="@android:style/Theme.Translucent.NoTitleBar"
+                  android:excludeFromRecents="true"
+                  android:noHistory="true"
+                  android:exported="true"
+                  android:permission="android.permission.MANAGE_ACTIVITY_TASKS" />
+
+        <activity android:name="Settings$AppHideActivity"
+                  android:label="@string/app_hide_title"
+                  android:exported="true">
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.android.settings.privacy.AppHideFragment" />
+        </activity>
+
+        <activity android:name="Settings$SystemClonerActivity"
+                  android:label="@string/graphium_system_cloner_title"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.SYSTEM_CLONER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.android.settings.graphium.GraphiumSystemClonerFragment" />
+        </activity>
+
         <activity android:name="Settings$PrivacyDashboardActivity"
                   android:label="@string/privacy_dashboard_title"
                   android:exported="true"
@@ -4030,6 +4057,14 @@
                  <data android:scheme="android_secret_code" android:host="4636" />
             </intent-filter>
        </receiver>
+
+        <receiver android:name=".graphium.SystemClonerSecretCodeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telephony.action.SECRET_CODE" />
+                <data android:scheme="android_secret_code" />
+            </intent-filter>
+        </receiver>
 
         <!-- Standard picker for widgets -->
         <activity android:name="AppWidgetPickActivity"

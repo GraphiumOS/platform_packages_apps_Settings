@@ -313,6 +313,9 @@ public class UserSettings extends SettingsPreferenceFragment
     @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+        // Long press a profile and drop it on another to change the order of profiles.
+        new androidx.recyclerview.widget.ItemTouchHelper(new ProfileDragCallback())
+                .attachToRecyclerView(getListView());
         // Assume we are in a SettingsActivity. This is only safe because we currently use
         // SettingsActivity as base for all preference fragments.
         boolean openUserEditDialog = getIntent().getBooleanExtra(
@@ -1355,6 +1358,94 @@ public class UserSettings extends SettingsPreferenceFragment
         }
     }
 
+    /**
+     * Drag and drop of a profile in the list. The list cannot move rows while dragging, so the
+     * row that was dropped on is remembered and the order is saved when the drag ends.
+     */
+    private class ProfileDragCallback extends androidx.recyclerview.widget.ItemTouchHelper.Callback {
+        private int mDragFromPosition = -1;
+        private int mDropOnPosition = -1;
+
+        /** The user id of each profile row, by its position in the list. */
+        private android.util.SparseIntArray profileRows(
+                androidx.recyclerview.widget.RecyclerView recyclerView) {
+            final android.util.SparseIntArray rows = new android.util.SparseIntArray();
+            if (!(recyclerView.getAdapter()
+                    instanceof androidx.preference.PreferenceGroup.PreferencePositionCallback)) {
+                return rows;
+            }
+            final androidx.preference.PreferenceGroup.PreferencePositionCallback callback =
+                    (androidx.preference.PreferenceGroup.PreferencePositionCallback)
+                            recyclerView.getAdapter();
+            for (int i = 0; i < mUserListCategory.getPreferenceCount(); i++) {
+                final Preference pref = mUserListCategory.getPreference(i);
+                if (pref instanceof UserPreference
+                        && ((UserPreference) pref).getUserId() != UserPreference.USERID_UNKNOWN) {
+                    final int position = callback.getPreferenceAdapterPosition(pref);
+                    if (position >= 0) {
+                        rows.put(position, ((UserPreference) pref).getUserId());
+                    }
+                }
+            }
+            return rows;
+        }
+
+        @Override
+        public int getMovementFlags(androidx.recyclerview.widget.RecyclerView recyclerView,
+                androidx.recyclerview.widget.RecyclerView.ViewHolder viewHolder) {
+            final boolean draggable = isCurrentUserAdmin()
+                    && profileRows(recyclerView).indexOfKey(
+                            viewHolder.getBindingAdapterPosition()) >= 0;
+            return draggable ? makeMovementFlags(
+                    androidx.recyclerview.widget.ItemTouchHelper.UP
+                            | androidx.recyclerview.widget.ItemTouchHelper.DOWN, 0) : 0;
+        }
+
+        @Override
+        public boolean onMove(androidx.recyclerview.widget.RecyclerView recyclerView,
+                androidx.recyclerview.widget.RecyclerView.ViewHolder viewHolder,
+                androidx.recyclerview.widget.RecyclerView.ViewHolder target) {
+            final android.util.SparseIntArray rows = profileRows(recyclerView);
+            if (rows.indexOfKey(target.getBindingAdapterPosition()) >= 0) {
+                mDragFromPosition = viewHolder.getBindingAdapterPosition();
+                mDropOnPosition = target.getBindingAdapterPosition();
+            }
+            return false;
+        }
+
+        @Override
+        public void onSwiped(androidx.recyclerview.widget.RecyclerView.ViewHolder viewHolder,
+                int direction) {
+        }
+
+        @Override
+        public void clearView(androidx.recyclerview.widget.RecyclerView recyclerView,
+                androidx.recyclerview.widget.RecyclerView.ViewHolder viewHolder) {
+            super.clearView(recyclerView, viewHolder);
+            final int from = mDragFromPosition;
+            final int to = mDropOnPosition;
+            mDragFromPosition = -1;
+            mDropOnPosition = -1;
+            if (from < 0 || to < 0 || from == to) {
+                return;
+            }
+            final android.util.SparseIntArray rows = profileRows(recyclerView);
+            final java.util.List<Integer> ids = new ArrayList<>();
+            for (int i = 0; i < rows.size(); i++) {
+                ids.add(rows.valueAt(i)); // keyAt() is in ascending order: the list order
+            }
+            final int fromIndex = ids.indexOf(rows.get(from, -1));
+            final int toIndex = ids.indexOf(rows.get(to, -1));
+            if (fromIndex < 0 || toIndex < 0) {
+                return;
+            }
+            final int moved = ids.remove(fromIndex);
+            ids.add(toIndex, moved);
+            android.ext.settings.UserDisplayOrder.save(getContext(), ids);
+            updateUserList();
+        }
+    }
+
     @VisibleForTesting
     void updateUserList() {
         final Context context = getActivity();
@@ -1451,8 +1542,15 @@ public class UserSettings extends SettingsPreferenceFragment
             userPreferences.add(pref);
         }
 
-        // Sort list of users by serialNum
-        Collections.sort(userPreferences, UserPreference.SERIAL_NUMBER_COMPARATOR);
+        // Sort list of users by the order chosen in "Move up" / "Move down" of a profile's
+        // details, then by serialNum
+        final List<Integer> displayOrder = android.ext.settings.UserDisplayOrder.get(context);
+        Collections.sort(userPreferences, (a, b) -> {
+            final int byOrder = Integer.compare(
+                    android.ext.settings.UserDisplayOrder.rank(displayOrder, a.getUserId()),
+                    android.ext.settings.UserDisplayOrder.rank(displayOrder, b.getUserId()));
+            return byOrder != 0 ? byOrder : UserPreference.SERIAL_NUMBER_COMPARATOR.compare(a, b);
+        });
 
         getActivity().invalidateOptionsMenu();
 

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_dynamic_island_screen"
+    android:title="@string/graphium_dynamic_island_title">
+
+    <SwitchPreference
+        android:key="dynamic_island_enabled"
+        android:title="@string/graphium_dynamic_island_main_title"
+        android:summary="@string/graphium_dynamic_island_main_summary"
+        settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+
+    <PreferenceCategory
+        android:key="graphium_dynamic_island_sources"
+        android:title="@string/graphium_dynamic_island_sources_category">
+        <SwitchPreference
+            android:key="dynamic_island_calls"
+            android:title="@string/graphium_dynamic_island_calls_title"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_media"
+            android:title="@string/graphium_dynamic_island_media_title"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_timer_alarm"
+            android:title="@string/graphium_dynamic_island_timer_alarm_title"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_charging"
+            android:title="@string/graphium_dynamic_island_charging_title"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_privacy_recording"
+            android:title="@string/graphium_dynamic_island_privacy_recording_title"
+            android:summary="@string/graphium_dynamic_island_privacy_recording_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_notifications"
+            android:title="@string/graphium_dynamic_island_notifications_title"
+            android:summary="@string/graphium_dynamic_island_notifications_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_connectivity"
+            android:title="@string/graphium_dynamic_island_connectivity_title"
+            android:summary="@string/graphium_dynamic_island_connectivity_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="graphium_dynamic_island_connectivity_items"
+        android:title="@string/graphium_dynamic_island_connectivity_category">
+        <SwitchPreference
+            android:key="dynamic_island_hotspot"
+            android:title="@string/graphium_dynamic_island_hotspot_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_vpn"
+            android:title="@string/graphium_dynamic_island_vpn_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_bluetooth"
+            android:title="@string/graphium_dynamic_island_bluetooth_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_wifi"
+            android:title="@string/graphium_dynamic_island_wifi_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_flashlight"
+            android:title="@string/graphium_dynamic_island_flashlight_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_dnd"
+            android:title="@string/graphium_dynamic_island_dnd_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_low_battery"
+            android:title="@string/graphium_dynamic_island_low_battery_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_ringer"
+            android:title="@string/graphium_dynamic_island_ringer_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_airplane"
+            android:title="@string/graphium_dynamic_island_airplane_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_battery_saver"
+            android:title="@string/graphium_dynamic_island_battery_saver_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_nfc"
+            android:title="@string/graphium_dynamic_island_nfc_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="graphium_dynamic_island_graphium_items"
+        android:title="@string/graphium_dynamic_island_graphium_category">
+        <SwitchPreference
+            android:key="dynamic_island_recorder"
+            android:title="@string/graphium_dynamic_island_recorder_title"
+            android:summary="@string/graphium_dynamic_island_recorder_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_updates"
+            android:title="@string/graphium_dynamic_island_updates_title"
+            android:summary="@string/graphium_dynamic_island_updates_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_automation"
+            android:title="@string/graphium_dynamic_island_automation_title"
+            android:summary="@string/graphium_dynamic_island_automation_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_firewall"
+            android:title="@string/graphium_dynamic_island_firewall_title"
+            android:summary="@string/graphium_dynamic_island_firewall_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="graphium_dynamic_island_appearance"
+        android:title="@string/graphium_dynamic_island_appearance_category">
+        <Preference
+            android:key="dynamic_island_preview"
+            android:title="@string/graphium_dynamic_island_preview_title"
+            android:summary="@string/graphium_dynamic_island_preview_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:controller="com.android.settings.graphium.DynamicIslandActionPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_transient_sec"
+            android:title="@string/graphium_dynamic_island_transient_sec_title"
+            android:summary="@string/graphium_dynamic_island_transient_sec_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_transient_sec_low"
+            settings:textEnd="@string/graphium_dynamic_island_transient_sec_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_animation"
+            android:title="@string/graphium_dynamic_island_animation_title"
+            android:summary="@string/graphium_dynamic_island_animation_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_animation_low"
+            settings:textEnd="@string/graphium_dynamic_island_animation_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_width"
+            android:title="@string/graphium_dynamic_island_width_title"
+            android:summary="@string/graphium_dynamic_island_width_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_width_low"
+            settings:textEnd="@string/graphium_dynamic_island_width_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_height"
+            android:title="@string/graphium_dynamic_island_height_title"
+            android:summary="@string/graphium_dynamic_island_height_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_height_low"
+            settings:textEnd="@string/graphium_dynamic_island_height_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_offset_x"
+            android:title="@string/graphium_dynamic_island_offset_x_title"
+            android:summary="@string/graphium_dynamic_island_offset_x_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_offset_x_low"
+            settings:textEnd="@string/graphium_dynamic_island_offset_x_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="dynamic_island_offset_y"
+            android:title="@string/graphium_dynamic_island_offset_y_title"
+            android:summary="@string/graphium_dynamic_island_offset_y_summary"
+            android:dependency="dynamic_island_enabled"
+            settings:textStart="@string/graphium_dynamic_island_offset_y_low"
+            settings:textEnd="@string/graphium_dynamic_island_offset_y_high"
+            settings:controller="com.android.settings.graphium.DynamicIslandSliderPreferenceController" />
+        <Preference
+            android:key="dynamic_island_reset"
+            android:title="@string/graphium_dynamic_island_reset_title"
+            android:summary="@string/graphium_dynamic_island_reset_summary"
+            settings:controller="com.android.settings.graphium.DynamicIslandActionPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

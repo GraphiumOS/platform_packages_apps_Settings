@@ -273,6 +273,7 @@ public class SettingsGateway {
         com.android.settings.privacy.AppLockFragment.class.getName(),
         com.android.settings.privacy.AppHideFragment.class.getName(),
         com.android.settings.graphium.GraphiumSystemClonerFragment.class.getName(),
+        com.android.settings.graphium.GraphiumDynamicIslandSettingsFragment.class.getName(),
         com.android.settings.safetycenter.ExploitProtectionFragment.class.getName(),
         ControlAutoSimPinManagementFragment.class.getName(),
         ProtectSimPrimaryScreenFragment.class.getName(),

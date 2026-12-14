@@ -243,5 +243,12 @@
             android:summary="@string/notification_assistant_summary"
             settings:controller="com.android.settings.notification.NotificationAssistantPreferenceController"/>
 
+        <Preference
+            android:key="graphium_dynamic_island"
+            android:order="30"
+            android:title="@string/graphium_dynamic_island_title"
+            android:summary="@string/graphium_dynamic_island_summary"
+            android:fragment="com.android.settings.graphium.GraphiumDynamicIslandSettingsFragment" />
+
     </PreferenceCategory>
 </PreferenceScreen>

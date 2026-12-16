@@ -1621,4 +1621,6 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_system_cloner_pattern_too_short">Connect at least 4 dots</string>
     <string name="graphium_system_cloner_pattern_mismatch">Patterns do not match</string>
     <string name="graphium_system_cloner_lock_type_warning">Your Main lock screen can\'t enter this kind of lock. A numeric PIN works on PIN and password lock screens; a pattern only works on a pattern lock screen.</string>
+    <string name="graphium_dynamic_island_lockdown_title">Lockdown mode</string>
+    <string name="hide_icon_lockdown_title">Hide Lockdown mode</string>
 </resources>

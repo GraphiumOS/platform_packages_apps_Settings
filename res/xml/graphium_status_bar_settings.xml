@@ -185,6 +185,10 @@
             android:title="@string/hide_icon_ethernet_title"
             settings:controller="com.android.settings.graphium.GraphiumHiddenIconPreferenceController" />
         <SwitchPreferenceCompat
+            android:key="hide_icon_lockdown"
+            android:title="@string/hide_icon_lockdown_title"
+            settings:controller="com.android.settings.graphium.GraphiumHiddenIconPreferenceController" />
+        <SwitchPreferenceCompat
             android:key="hide_icon_location"
             android:title="@string/hide_icon_location_title"
             settings:controller="com.android.settings.graphium.GraphiumHiddenIconPreferenceController" />

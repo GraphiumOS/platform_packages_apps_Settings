@@ -110,6 +110,11 @@
             android:title="@string/graphium_dynamic_island_nfc_title"
             android:dependency="dynamic_island_connectivity"
             settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
+        <SwitchPreference
+            android:key="dynamic_island_lockdown"
+            android:title="@string/graphium_dynamic_island_lockdown_title"
+            android:dependency="dynamic_island_connectivity"
+            settings:controller="com.android.settings.graphium.DynamicIslandTogglePreferenceController" />
     </PreferenceCategory>
     <PreferenceCategory
         android:key="graphium_dynamic_island_graphium_items"

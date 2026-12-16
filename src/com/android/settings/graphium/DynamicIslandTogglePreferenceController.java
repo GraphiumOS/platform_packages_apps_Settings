@@ -40,6 +40,7 @@ public class DynamicIslandTogglePreferenceController extends TogglePreferenceCon
             case "dynamic_island_airplane": return ExtSettings.DYNAMIC_ISLAND_AIRPLANE;
             case "dynamic_island_battery_saver": return ExtSettings.DYNAMIC_ISLAND_BATTERY_SAVER;
             case "dynamic_island_nfc": return ExtSettings.DYNAMIC_ISLAND_NFC;
+            case "dynamic_island_lockdown": return ExtSettings.DYNAMIC_ISLAND_LOCKDOWN;
             case "dynamic_island_recorder": return ExtSettings.DYNAMIC_ISLAND_RECORDER;
             case "dynamic_island_updates": return ExtSettings.DYNAMIC_ISLAND_UPDATES;
             case "dynamic_island_automation": return ExtSettings.DYNAMIC_ISLAND_AUTOMATION;

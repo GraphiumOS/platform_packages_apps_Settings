@@ -103,13 +103,6 @@
             android:entryValues="@array/heads_up_timeout_values"
             android:summary="%s"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
-        <ListPreference
-            android:key="notification_row_alpha"
-            android:title="@string/notification_row_alpha_title"
-            android:entries="@array/notification_row_alpha_entries"
-            android:entryValues="@array/notification_row_alpha_values"
-            android:summary="%s"
-            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
         <SwitchPreferenceCompat
             android:key="edge_light"
             android:title="@string/edge_light_title"

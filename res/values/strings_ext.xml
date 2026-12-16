@@ -1627,4 +1627,18 @@ For compatibility, this app can still see clipboard metadata, such as whether an
         <item quantity="one">%d entry</item>
         <item quantity="other">%d entries</item>
     </plurals>
+    <string name="graphium_themes_notifications_title">Notifications</string>
+    <string name="notification_row_alpha_summary">Lower it to make notification cards see-through</string>
+    <string name="notification_border_width_title">Border thickness</string>
+    <string name="notification_border_width_summary">For the accent and thin border styles</string>
+    <string name="notification_border_alpha_title">Border opacity</string>
+    <string name="notification_border_alpha_summary">For the accent and thin border styles</string>
+    <string name="notification_tint_title">Accent tint</string>
+    <string name="notification_tint_summary">Colour notification cards with your accent colour</string>
+    <string name="notification_look_clear">Clear</string>
+    <string name="notification_look_solid">Solid</string>
+    <string name="notification_look_auto">Auto</string>
+    <string name="notification_look_thick">Thick</string>
+    <string name="notification_look_off">Off</string>
+    <string name="notification_look_strong">Strong</string>
 </resources>

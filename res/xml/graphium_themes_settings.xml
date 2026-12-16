@@ -80,13 +80,6 @@
             android:summary="%s"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
         <ListPreference
-            android:key="notification_style"
-            android:title="@string/notification_style_title"
-            android:entries="@array/notification_style_entries"
-            android:entryValues="@array/notification_style_values"
-            android:summary="%s"
-            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
-        <ListPreference
             android:key="power_menu_style"
             android:title="@string/power_menu_style_title"
             android:entries="@array/power_menu_style_entries"
@@ -139,6 +132,46 @@
             android:title="@string/fingerprint_icon_animation_title"
             android:summary="@string/fingerprint_icon_animation_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="graphium_themes_notifications"
+        android:title="@string/graphium_themes_notifications_title">
+        <ListPreference
+            android:key="notification_style"
+            android:title="@string/notification_style_title"
+            android:entries="@array/notification_style_entries"
+            android:entryValues="@array/notification_style_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="notification_row_alpha"
+            android:title="@string/notification_row_alpha_title"
+            android:summary="@string/notification_row_alpha_summary"
+            settings:textStart="@string/notification_look_clear"
+            settings:textEnd="@string/notification_look_solid"
+            settings:controller="com.android.settings.graphium.GraphiumNotificationSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="notification_border_width"
+            android:title="@string/notification_border_width_title"
+            android:summary="@string/notification_border_width_summary"
+            settings:textStart="@string/notification_look_auto"
+            settings:textEnd="@string/notification_look_thick"
+            settings:controller="com.android.settings.graphium.GraphiumNotificationSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="notification_border_alpha"
+            android:title="@string/notification_border_alpha_title"
+            android:summary="@string/notification_border_alpha_summary"
+            settings:textStart="@string/notification_look_auto"
+            settings:textEnd="@string/notification_look_solid"
+            settings:controller="com.android.settings.graphium.GraphiumNotificationSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="notification_tint"
+            android:title="@string/notification_tint_title"
+            android:summary="@string/notification_tint_summary"
+            settings:textStart="@string/notification_look_off"
+            settings:textEnd="@string/notification_look_strong"
+            settings:controller="com.android.settings.graphium.GraphiumNotificationSliderPreferenceController" />
     </PreferenceCategory>
 
 </PreferenceScreen>

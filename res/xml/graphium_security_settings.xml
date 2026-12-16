@@ -69,12 +69,14 @@
             android:title="@string/notification_history_wipe_title"
             android:entries="@array/notification_history_wipe_entries"
             android:entryValues="@array/notification_history_wipe_values"
+            android:summary="%s"
             settings:controller="com.android.settings.notification.NotificationHistoryWipePreferenceController" />
         <ListPreference
             android:key="delete_inactive_profiles"
             android:title="@string/delete_inactive_profiles_title"
             android:entries="@array/delete_inactive_profiles_entries"
             android:entryValues="@array/delete_inactive_profiles_values"
+            android:summary="%s"
             settings:controller="com.android.settings.users.DeleteInactiveUsersPreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

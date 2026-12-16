@@ -63,6 +63,11 @@ object SystemClonerHelper {
         return id
     }
 
+    /** The clone is only shown by System Cloner, and to itself. */
+    @JvmStatic
+    fun isHiddenFromUserLists(info: UserInfo): Boolean =
+        info.isSystemClone && info.id != UserHandle.myUserId()
+
     @JvmStatic
     fun hasCloneSpace(context: Context): Boolean = getCloneUserId(context) > UserHandle.USER_SYSTEM
 

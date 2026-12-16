@@ -1974,7 +1974,8 @@ public class UserSettings extends SettingsPreferenceFragment
     int getRealUsersCount() {
         return (int) mUserManager.getUsers()
                 .stream()
-                .filter(user -> !user.isGuest() && !user.isProfile())
+                .filter(user -> !user.isGuest() && !user.isProfile()
+                        && !com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(user))
                 .count();
     }
 

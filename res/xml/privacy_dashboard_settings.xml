@@ -173,13 +173,6 @@
         android:fragment="com.android.settings.privacy.AppHideFragment" />
 
     <Preference
-        android:key="graphium_system_cloner"
-        android:title="@string/graphium_system_cloner_title"
-        android:summary="@string/graphium_system_cloner_summary"
-        android:fragment="com.android.settings.graphium.GraphiumSystemClonerFragment"
-        settings:controller="com.android.settings.graphium.SystemClonerEntryPreferenceController" />
-
-    <Preference
         android:key="scopes"
         android:title="@string/scopes_title"
         android:summary="@string/scopes_summary"

@@ -54,7 +54,9 @@ public class DoubleTapPowerUserTargetPreferenceController extends BasePreference
         UserManager um = mContext.getSystemService(UserManager.class);
         if (um == null) return out;
         for (UserInfo u : um.getAliveUsers()) {
-            if (u.isFull()) out.add(u);
+            if (u.isFull() && !com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(u)) {
+                out.add(u);
+            }
         }
         return out;
     }

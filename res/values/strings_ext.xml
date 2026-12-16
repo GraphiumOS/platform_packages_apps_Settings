@@ -607,7 +607,7 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_system_cloner_need_main_lock_title">Set a main screen lock first</string>
     <string name="graphium_system_cloner_need_main_lock_message">System Cloner requires a PIN, pattern, or password on your Main space before creating a Clone space.</string>
     <string name="graphium_system_cloner_set_cred_title">Set Clone screen lock</string>
-    <string name="graphium_system_cloner_cred_requirements">Choose a PIN or password (at least 4 characters) that is different from your Main screen lock. Entering it on the lock screen opens your Clone space directly.</string>
+    <string name="graphium_system_cloner_cred_requirements">Choose a PIN, password or pattern that is different from your Main screen lock. Entering it on a lock screen opens your Clone space directly.</string>
     <string name="graphium_system_cloner_use_password_checkbox">Use alphanumeric password instead of PIN</string>
     <string name="graphium_system_cloner_current_cred_hint">Current Clone PIN or password</string>
     <string name="graphium_system_cloner_new_pin_hint">New Clone PIN</string>
@@ -619,7 +619,7 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_system_cloner_creating_title">Creating System Clone</string>
     <string name="graphium_system_cloner_creating_message">Setting up isolated storage and encryption keys…</string>
     <string name="graphium_system_cloner_created_title">System Clone is ready</string>
-    <string name="graphium_system_cloner_created_message">Enter your Clone PIN or password on the lock screen anytime to switch spaces directly. After a reboot, unlock your Main space once first before switching to Clone.</string>
+    <string name="graphium_system_cloner_created_message">Enter your Clone screen lock on a lock screen anytime to switch spaces directly. After a reboot, unlock your Main space once first before switching to Clone.</string>
     <string name="graphium_system_cloner_create_failed">Could not create System Clone (maximum users may be reached)</string>
     <string name="graphium_system_cloner_cat_space">Space controls</string>
     <string name="graphium_system_cloner_enter_clone">Enter Clone space</string>
@@ -641,7 +641,7 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_system_cloner_transfer_done">Transferred %1$d file(s) to Downloads/SystemCloner</string>
     <string name="graphium_system_cloner_transfer_failed">Could not transfer selected files</string>
     <string name="graphium_system_cloner_cat_auth">Lock screen &amp; biometrics</string>
-    <string name="graphium_system_cloner_change_cred_title">Change Clone PIN or password</string>
+    <string name="graphium_system_cloner_change_cred_title">Change Clone screen lock</string>
     <string name="graphium_system_cloner_change_cred_summary">Update the lock screen credential used to open Clone space</string>
     <string name="graphium_system_cloner_cred_updated">Clone screen lock updated</string>
     <string name="graphium_system_cloner_cred_update_failed">Failed to update Clone screen lock — check your current credential</string>
@@ -1614,4 +1614,11 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="font_condensed_light">Condensed light</string>
     <string name="font_smallcaps">Small caps</string>
     <string name="font_serif_mono">Serif mono</string>
+    <string name="graphium_system_cloner_use_pattern">Use pattern</string>
+    <string name="graphium_system_cloner_draw_current">Draw your current Clone pattern</string>
+    <string name="graphium_system_cloner_draw_new">Draw a new pattern (4 dots or more)</string>
+    <string name="graphium_system_cloner_draw_again">Draw the pattern again</string>
+    <string name="graphium_system_cloner_pattern_too_short">Connect at least 4 dots</string>
+    <string name="graphium_system_cloner_pattern_mismatch">Patterns do not match</string>
+    <string name="graphium_system_cloner_lock_type_warning">Your Main lock screen can\'t enter this kind of lock. A numeric PIN works on PIN and password lock screens; a pattern only works on a pattern lock screen.</string>
 </resources>

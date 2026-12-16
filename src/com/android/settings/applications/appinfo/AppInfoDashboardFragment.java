@@ -615,7 +615,8 @@ public class AppInfoDashboardFragment extends DashboardFragment
             showIt = false;
         } else if (!mUserManager.isAdminUser()) {
             showIt = false;
-        } else if (mUserManager.getUsers().size() < 2) {
+        } else if (mUserManager.getUsers().stream()
+                .filter(u -> !com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(u)).count() < 2) {
             showIt = false;
         } else if (getNumberOfUserWithPackageInstalled(mPackageName) < 2
                 && (appEntry.info.flags & ApplicationInfo.FLAG_INSTALLED) != 0) {
@@ -738,6 +739,9 @@ public class AppInfoDashboardFragment extends DashboardFragment
         int count = 0;
 
         for (final UserInfo userInfo : userInfos) {
+            if (com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(userInfo)) {
+                continue;
+            }
             try {
                 // Use this API to check whether user has this package
                 final ApplicationInfo info = mPm.getApplicationInfoAsUser(

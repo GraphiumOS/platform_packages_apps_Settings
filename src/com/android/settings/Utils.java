@@ -434,7 +434,9 @@ public final class Utils extends com.android.settingslib.Utils {
 
     public static boolean hasMultipleUsers(Context context) {
         return context.getSystemService(UserManager.class)
-                .getUsers().size() > 1;
+                .getUsers().stream()
+                .filter(u -> !com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(u))
+                .count() > 1;
     }
 
     /**

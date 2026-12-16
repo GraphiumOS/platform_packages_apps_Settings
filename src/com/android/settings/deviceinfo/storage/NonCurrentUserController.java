@@ -73,7 +73,8 @@ public class NonCurrentUserController extends AbstractPreferenceController imple
         List<NonCurrentUserController> controllers = new ArrayList<>();
         List<UserInfo> infos = userManager.getUsers();
         for (UserInfo info : infos) {
-            if (info.id == currentUserId || !info.isFull()) {
+            if (info.id == currentUserId || !info.isFull()
+                    || com.android.settings.graphium.SystemClonerHelper.isHiddenFromUserLists(info)) {
                 continue;
             }
             int[] profiles = userManager.getProfileIds(info.id, false /* enabledOnly */);

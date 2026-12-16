@@ -30,8 +30,10 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputType
+import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +41,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.widget.LockPatternUtils
+import com.android.internal.widget.LockPatternView
 import com.android.internal.widget.LockscreenCredential
 import com.android.settings.R
 import com.android.settings.dashboard.DashboardFragment
@@ -48,7 +51,7 @@ import java.util.concurrent.Executors
 
 /**
  * GraphiumOS System Cloner management and setup screen. Protected behind the current space's
- * screen lock on entry. Accessible from Settings > Privacy, from inside the Clone space, or via
+ * screen lock on entry. Accessible from Graphium settings, from inside the Clone space, or via
  * the customizable secret dialer code (*#*#<code>#*#*) when hidden.
  */
 @SearchIndexable
@@ -461,6 +464,39 @@ class GraphiumSystemClonerFragment : DashboardFragment() {
         onConfirmed: (currentCred: LockscreenCredential?, newCred: LockscreenCredential) -> Unit,
     ) {
         val ctx = requireContext()
+        val oldType =
+            if (requireCurrentCloneCred) {
+                LockPatternUtils(ctx)
+                    .getCredentialTypeForUser(SystemClonerHelper.getCloneUserId(ctx))
+            } else {
+                null
+            }
+        if (oldType == LockPatternUtils.CREDENTIAL_TYPE_PATTERN) {
+            showPatternDialog(titleRes, R.string.graphium_system_cloner_draw_current) { cells ->
+                showTypedCredentialDialog(
+                    titleRes,
+                    null,
+                    LockscreenCredential.createPattern(cells),
+                    onConfirmed,
+                )
+            }
+        } else {
+            showTypedCredentialDialog(titleRes, oldType, null, onConfirmed)
+        }
+    }
+
+    /**
+     * Asks for a new PIN or password, with a button to draw a pattern instead. [oldTypedType] is
+     * set if the current PIN or password must be typed too; [drawnCurrent] is the current
+     * pattern, if it was already drawn.
+     */
+    private fun showTypedCredentialDialog(
+        titleRes: Int,
+        oldTypedType: Int?,
+        drawnCurrent: LockscreenCredential?,
+        onConfirmed: (currentCred: LockscreenCredential?, newCred: LockscreenCredential) -> Unit,
+    ) {
+        val ctx = requireContext()
         val pad = (20 * resources.displayMetrics.density).toInt()
         val container =
             LinearLayout(ctx).apply {
@@ -469,7 +505,7 @@ class GraphiumSystemClonerFragment : DashboardFragment() {
             }
 
         val currentInput =
-            if (requireCurrentCloneCred) {
+            if (oldTypedType != null) {
                 EditText(ctx).apply {
                     hint = getString(R.string.graphium_system_cloner_current_cred_hint)
                     inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
@@ -522,9 +558,36 @@ class GraphiumSystemClonerFragment : DashboardFragment() {
                 .setView(container)
                 .setPositiveButton(android.R.string.ok, null)
                 .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton(R.string.graphium_system_cloner_use_pattern, null)
                 .create()
 
+        /** The current credential, or null with a message if it still has to be typed. */
+        fun readCurrent(): Pair<Boolean, LockscreenCredential?> {
+            if (currentInput == null) return true to drawnCurrent?.duplicate()
+            val text = currentInput.text.toString()
+            if (text.isEmpty()) {
+                Toast.makeText(
+                    ctx,
+                    R.string.graphium_system_cloner_current_cred_hint,
+                    Toast.LENGTH_SHORT,
+                ).show()
+                return false to null
+            }
+            return true to
+                if (oldTypedType == LockPatternUtils.CREDENTIAL_TYPE_PIN) {
+                    LockscreenCredential.createPin(text)
+                } else {
+                    LockscreenCredential.createPassword(text)
+                }
+        }
+
         dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                val (ok, current) = readCurrent()
+                if (!ok) return@setOnClickListener
+                dialog.dismiss()
+                drawNewPattern(titleRes, current, onConfirmed)
+            }
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val first = firstInput.text.toString()
                 val second = confirmInput.text.toString()
@@ -544,54 +607,138 @@ class GraphiumSystemClonerFragment : DashboardFragment() {
                     ).show()
                     return@setOnClickListener
                 }
+                val (ok, current) = readCurrent()
+                if (!ok) return@setOnClickListener
                 val newCred =
                     if (usePasswordCheck.isChecked) {
                         LockscreenCredential.createPassword(first)
                     } else {
                         LockscreenCredential.createPin(first)
                     }
-                val currentCred =
-                    currentInput?.text?.toString()?.let { oldText ->
-                        val cloneId = SystemClonerHelper.getCloneUserId(ctx)
-                        val oldType = LockPatternUtils(ctx).getCredentialTypeForUser(cloneId)
-                        if (oldType == LockPatternUtils.CREDENTIAL_TYPE_PIN) {
-                            LockscreenCredential.createPin(oldText)
-                        } else {
-                            LockscreenCredential.createPassword(oldText)
-                        }
-                    }
-                val appCtx = ctx.applicationContext
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
-                executor.execute {
-                    val cloneTarget =
-                        SystemClonerHelper.getCloneUserId(appCtx)
-                            .takeIf { it > UserHandle.USER_SYSTEM } ?: 10
-                    val sameAsMain =
-                        SystemClonerHelper.matchesOtherSpaceCredential(appCtx, newCred, cloneTarget)
-                    mainHandler.post {
-                        if (!isAdded) {
-                            newCred.zeroize()
-                            currentCred?.zeroize()
-                            return@post
-                        }
-                        if (sameAsMain) {
-                            newCred.zeroize()
-                            currentCred?.zeroize()
-                            dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = true
-                            Toast.makeText(
-                                requireContext(),
-                                R.string.graphium_system_cloner_cred_same_as_main,
-                                Toast.LENGTH_LONG,
-                            ).show()
-                        } else {
-                            dialog.dismiss()
-                            onConfirmed(currentCred, newCred)
-                        }
-                    }
-                }
+                dialog.dismiss()
+                submitCredential(current, newCred, onConfirmed)
             }
         }
         dialog.show()
+    }
+
+    /** Draws the new pattern twice. */
+    private fun drawNewPattern(
+        titleRes: Int,
+        current: LockscreenCredential?,
+        onConfirmed: (currentCred: LockscreenCredential?, newCred: LockscreenCredential) -> Unit,
+    ) {
+        showPatternDialog(titleRes, R.string.graphium_system_cloner_draw_new) { first ->
+            showPatternDialog(titleRes, R.string.graphium_system_cloner_draw_again) { second ->
+                if (first == second) {
+                    submitCredential(
+                        current,
+                        LockscreenCredential.createPattern(first),
+                        onConfirmed,
+                    )
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        R.string.graphium_system_cloner_pattern_mismatch,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    drawNewPattern(titleRes, current, onConfirmed)
+                }
+            }
+        }
+    }
+
+    /** A dialog that closes and calls [onDrawn] once a pattern of 4 dots or more is drawn. */
+    private fun showPatternDialog(
+        titleRes: Int,
+        messageRes: Int,
+        onDrawn: (List<LockPatternView.Cell>) -> Unit,
+    ) {
+        val ctx = requireContext()
+        val size = (280 * resources.displayMetrics.density).toInt()
+        val patternView = LockPatternView(ctx)
+        val container =
+            FrameLayout(ctx).apply {
+                addView(patternView, FrameLayout.LayoutParams(size, size, Gravity.CENTER))
+            }
+        val dialog =
+            AlertDialog.Builder(ctx)
+                .setTitle(titleRes)
+                .setMessage(messageRes)
+                .setView(container)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create()
+        patternView.setOnPatternListener(
+            object : LockPatternView.OnPatternListener {
+                override fun onPatternStart() {}
+
+                override fun onPatternCleared() {}
+
+                override fun onPatternCellAdded(pattern: MutableList<LockPatternView.Cell>) {}
+
+                override fun onPatternDetected(pattern: MutableList<LockPatternView.Cell>) {
+                    if (pattern.size < LockPatternUtils.MIN_LOCK_PATTERN_SIZE) {
+                        Toast.makeText(
+                            ctx,
+                            R.string.graphium_system_cloner_pattern_too_short,
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                        patternView.clearPattern()
+                        return
+                    }
+                    val drawn = ArrayList(pattern)
+                    dialog.dismiss()
+                    onDrawn(drawn)
+                }
+            }
+        )
+        dialog.show()
+    }
+
+    /** Refuses the owner's own lock, and warns if the owner's lock screen can't take this one. */
+    private fun submitCredential(
+        currentCred: LockscreenCredential?,
+        newCred: LockscreenCredential,
+        onConfirmed: (currentCred: LockscreenCredential?, newCred: LockscreenCredential) -> Unit,
+    ) {
+        val appCtx = requireContext().applicationContext
+        executor.execute {
+            val cloneTarget =
+                SystemClonerHelper.getCloneUserId(appCtx)
+                    .takeIf { it > UserHandle.USER_SYSTEM } ?: 10
+            val sameAsMain =
+                SystemClonerHelper.matchesOtherSpaceCredential(appCtx, newCred, cloneTarget)
+            val mainType =
+                LockPatternUtils(appCtx).getCredentialTypeForUser(UserHandle.USER_SYSTEM)
+            val typeable =
+                when (mainType) {
+                    LockPatternUtils.CREDENTIAL_TYPE_PIN -> newCred.isPin
+                    LockPatternUtils.CREDENTIAL_TYPE_PASSWORD -> newCred.isPin || newCred.isPassword
+                    LockPatternUtils.CREDENTIAL_TYPE_PATTERN -> newCred.isPattern
+                    else -> true
+                }
+            mainHandler.post {
+                if (!isAdded || sameAsMain) {
+                    newCred.zeroize()
+                    currentCred?.zeroize()
+                    if (isAdded) {
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.graphium_system_cloner_cred_same_as_main,
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                    return@post
+                }
+                if (!typeable) {
+                    AlertDialog.Builder(requireContext())
+                        .setMessage(R.string.graphium_system_cloner_lock_type_warning)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show()
+                }
+                onConfirmed(currentCred, newCred)
+            }
+        }
     }
 
     private fun showFingerprintPickerDialog() {

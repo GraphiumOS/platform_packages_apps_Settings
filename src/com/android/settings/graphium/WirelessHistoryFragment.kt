@@ -38,6 +38,9 @@ class WirelessHistoryFragment : DashboardFragment() {
     private var wifiCategory: PreferenceCategory? = null
     private var hotspotCategory: PreferenceCategory? = null
 
+    /** Keys of the history cards that are open. All start closed. */
+    private val expandedCards = HashSet<String>()
+
     override fun getPreferenceScreenResId() = R.xml.graphium_wireless_history_settings
 
     override fun getMetricsCategory() = SettingsEnums.PAGE_UNKNOWN
@@ -46,6 +49,7 @@ class WirelessHistoryFragment : DashboardFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
+        savedInstanceState?.getStringArrayList(STATE_EXPANDED)?.let { expandedCards.addAll(it) }
 
         autoDeleteSwitch = findPreference(KEY_AUTO_DELETE)
         timerList = findPreference(KEY_DELETE_TIMER)
@@ -106,6 +110,11 @@ class WirelessHistoryFragment : DashboardFragment() {
             showDeleteNowDialog()
             true
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList(STATE_EXPANDED, ArrayList(expandedCards))
     }
 
     override fun onResume() {
@@ -181,7 +190,25 @@ class WirelessHistoryFragment : DashboardFragment() {
     ) {
         if (category == null) return
         category.removeAll()
-        category.title = "$baseTitle (${entries.size})"
+        // The first row is the card's header; tapping it opens or closes the list below it.
+        val key = category.key
+        val expanded = key in expandedCards
+        category.addPreference(Preference(ctx).apply {
+            title = baseTitle
+            summary = resources.getQuantityString(
+                R.plurals.wireless_history_card_summary, entries.size, entries.size)
+            setIcon(
+                if (expanded) R.drawable.ic_settings_expand_less
+                else R.drawable.ic_settings_expand_more
+            )
+            isPersistent = false
+            setOnPreferenceClickListener {
+                if (!expandedCards.remove(key)) expandedCards.add(key)
+                refreshAll()
+                true
+            }
+        })
+        if (!expanded) return
         if (entries.isEmpty()) {
             category.addPreference(Preference(ctx).apply {
                 title = getString(emptyRes)
@@ -323,6 +350,7 @@ class WirelessHistoryFragment : DashboardFragment() {
         private const val KEY_AUTO_HOTSPOT = "wireless_history_auto_hotspot"
         private const val KEY_FORGET_SAVED = "wireless_history_forget_saved"
         private const val KEY_DELETE_NOW = "wireless_history_delete_now"
+        private const val STATE_EXPANDED = "expanded_history_cards"
         private const val KEY_CAT_BT = "wireless_history_bt_category"
         private const val KEY_CAT_WIFI = "wireless_history_wifi_category"
         private const val KEY_CAT_HOTSPOT = "wireless_history_hotspot_category"

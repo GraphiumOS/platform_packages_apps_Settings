@@ -12,14 +12,6 @@
             android:title="@string/wireless_history_auto_delete_title"
             android:summary="@string/wireless_history_auto_delete_summary" />
 
-        <ListPreference
-            android:key="wireless_history_delete_timer"
-            android:title="@string/wireless_history_delete_timer_title"
-            android:dialogTitle="@string/wireless_history_delete_timer_title"
-            android:entries="@array/wireless_history_timer_entries"
-            android:entryValues="@array/wireless_history_timer_values"
-            android:summary="%s" />
-
         <SwitchPreferenceCompat
             android:key="wireless_history_auto_bt"
             android:title="@string/wireless_history_auto_bt_title"
@@ -40,21 +32,26 @@
             android:title="@string/wireless_history_forget_saved_title"
             android:summary="@string/wireless_history_forget_saved_summary" />
 
+        <ListPreference
+            android:key="wireless_history_delete_timer"
+            android:title="@string/wireless_history_delete_timer_title"
+            android:dialogTitle="@string/wireless_history_delete_timer_title"
+            android:entries="@array/wireless_history_timer_entries"
+            android:entryValues="@array/wireless_history_timer_values"
+            android:summary="%s" />
+
         <Preference
             android:key="wireless_history_delete_now"
             android:title="@string/wireless_history_delete_now_title"
             android:summary="@string/wireless_history_delete_now_summary" />
     </PreferenceCategory>
 
-    <PreferenceCategory
-        android:key="wireless_history_bt_category"
-        android:title="@string/wireless_history_bt_category" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="wireless_history_bt_category" />
 
-    <PreferenceCategory
-        android:key="wireless_history_wifi_category"
-        android:title="@string/wireless_history_wifi_category" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="wireless_history_wifi_category" />
 
-    <PreferenceCategory
-        android:key="wireless_history_hotspot_category"
-        android:title="@string/wireless_history_hotspot_category" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="wireless_history_hotspot_category" />
 </PreferenceScreen>

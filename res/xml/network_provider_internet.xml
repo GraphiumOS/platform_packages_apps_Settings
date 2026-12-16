@@ -89,7 +89,7 @@
         android:key="network_wireless_history"
         android:title="@string/wireless_history_title"
         android:summary="@string/wireless_history_summary"
-        android:order="7" />
+        android:order="16" />
 
     <com.android.settings.datausage.DataSaverPreference
         android:key="restrict_background_parent_entry"

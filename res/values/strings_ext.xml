@@ -772,17 +772,17 @@ For compatibility, this app can still see clipboard metadata, such as whether an
 
     <!-- Wireless History (Bluetooth, Wi-Fi, Hotspot) & Auto-Delete Timer -->
     <string name="wireless_history_title">Bluetooth, Wi-Fi &amp; Hotspot history</string>
-    <string name="wireless_history_summary">View connection history and set auto-delete timer (hours, days, weeks)</string>
-    <string name="wireless_history_timer_category">Auto-delete timer</string>
+    <string name="wireless_history_summary">View connection history and set auto-delete</string>
+    <string name="wireless_history_timer_category">Auto-delete</string>
     <string name="wireless_history_auto_delete_title">Auto-delete wireless history</string>
     <string name="wireless_history_auto_delete_summary">Automatically delete Bluetooth, Wi-Fi, and Hotspot history after the selected time</string>
     <string name="wireless_history_delete_timer_title">Delete after</string>
     <string name="wireless_history_auto_bt_title">Auto-delete Bluetooth history</string>
-    <string name="wireless_history_auto_bt_summary">Remove Bluetooth connection &amp; pairing logs older than the timer</string>
+    <string name="wireless_history_auto_bt_summary">Remove Bluetooth connection &amp; pairing logs older than the selected time</string>
     <string name="wireless_history_auto_wifi_title">Auto-delete Wi-Fi history</string>
-    <string name="wireless_history_auto_wifi_summary">Remove Wi-Fi connection logs older than the timer</string>
+    <string name="wireless_history_auto_wifi_summary">Remove Wi-Fi connection logs older than the selected time</string>
     <string name="wireless_history_auto_hotspot_title">Auto-delete Hotspot history</string>
-    <string name="wireless_history_auto_hotspot_summary">Remove Hotspot session logs older than the timer</string>
+    <string name="wireless_history_auto_hotspot_summary">Remove Hotspot session logs older than the selected time</string>
     <string name="wireless_history_forget_saved_title">Also forget saved networks &amp; paired devices</string>
     <string name="wireless_history_forget_saved_summary">When expired or cleared, also forget inactive saved Wi-Fi networks, unpair inactive Bluetooth devices, and clear Hotspot client lists</string>
     <string name="wireless_history_delete_now_title">Delete history now</string>
@@ -807,10 +807,10 @@ For compatibility, this app can still see clipboard metadata, such as whether an
         <item>3 hours</item>
         <item>6 hours</item>
         <item>12 hours</item>
-        <item>24 hours (1 day)</item>
+        <item>24 hours</item>
         <item>3 days</item>
-        <item>1 week (7 days)</item>
-        <item>2 weeks (14 days)</item>
+        <item>1 week</item>
+        <item>2 weeks</item>
         <item>30 days</item>
     </string-array>
     <string-array name="wireless_history_timer_values">
@@ -1623,4 +1623,8 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_system_cloner_lock_type_warning">Your Main lock screen can\'t enter this kind of lock. A numeric PIN works on PIN and password lock screens; a pattern only works on a pattern lock screen.</string>
     <string name="graphium_dynamic_island_lockdown_title">Lockdown mode</string>
     <string name="hide_icon_lockdown_title">Hide Lockdown mode</string>
+    <plurals name="wireless_history_card_summary">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
 </resources>

@@ -30,6 +30,9 @@ open class AppLockHideFragment : DashboardFragment() {
     protected open val showLock = true
     protected open val showHide = true
 
+    /** Names the page and the screen lock prompt after what the page shows. */
+    protected open val titleRes = R.string.app_lock_hide_title
+
     private var authenticated = false
 
     private val confirm = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -43,10 +46,12 @@ open class AppLockHideFragment : DashboardFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        preferenceScreen?.setTitle(titleRes)
+        requireActivity().setTitle(titleRes)
         val km = requireContext().getSystemService(KeyguardManager::class.java)
         if (km.isDeviceSecure) {
             val intent = km.createConfirmDeviceCredentialIntent(
-                getString(R.string.app_lock_hide_title), null)
+                getString(titleRes), null)
             if (intent != null) {
                 confirm.launch(intent)
                 return
@@ -194,6 +199,7 @@ class AppLockHidePrefController(
 /** Only the App lock switches. */
 class AppLockFragment : AppLockHideFragment() {
     override val showHide = false
+    override val titleRes = R.string.app_lock_title
     override fun getLogTag() = "AppLock"
 
     companion object {
@@ -205,6 +211,7 @@ class AppLockFragment : AppLockHideFragment() {
 /** Only the Hide app switches. */
 class AppHideFragment : AppLockHideFragment() {
     override val showLock = false
+    override val titleRes = R.string.app_hide_title
     override fun getLogTag() = "AppHide"
 
     companion object {

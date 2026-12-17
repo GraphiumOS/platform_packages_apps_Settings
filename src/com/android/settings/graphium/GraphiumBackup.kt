@@ -97,6 +97,8 @@ object GraphiumBackup {
         Settings.Secure.POCKET_DELAY,
         Settings.Secure.PRIVACY_INDICATOR_SENSORS,
         Settings.Secure.QS_PANEL_STYLE,
+        Settings.Secure.QS_GLASS_TRANSPARENCY,
+        Settings.Secure.QS_GLASS_BLUR,
         Settings.Secure.QUICK_PULL_DOWN_MODE,
         Settings.Secure.QS_MEDIA_STYLE,
         Settings.Secure.LANDSCAPE_SPLIT_SHADE,

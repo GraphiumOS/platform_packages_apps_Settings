@@ -14,6 +14,16 @@
             android:entryValues="@array/qs_panel_style_values"
             android:summary="%s"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="qs_glass_transparency"
+            android:title="@string/qs_glass_transparency_title"
+            android:summary="@string/qs_glass_transparency_summary"
+            settings:controller="com.android.settings.graphium.GraphiumQsGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference
+            android:key="qs_glass_blur"
+            android:title="@string/qs_glass_blur_title"
+            android:summary="@string/qs_glass_blur_summary"
+            settings:controller="com.android.settings.graphium.GraphiumQsGlassSliderPreferenceController" />
         <ListPreference
             android:key="qs_columns"
             android:title="@string/qs_columns_title"
@@ -94,33 +104,6 @@
             android:key="qs_tiles_require_unlock"
             android:title="@string/qs_tiles_require_unlock_title"
             android:summary="@string/qs_tiles_require_unlock_summary"
-            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="graphium_qs_brightness"
-        android:title="@string/graphium_qs_brightness_category">
-        <ListPreference
-            android:key="brightness_slider_position"
-            android:title="@string/brightness_slider_position_title"
-            android:entries="@array/brightness_slider_position_entries"
-            android:entryValues="@array/brightness_slider_position_values"
-            android:summary="%s"
-            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
-        <SwitchPreferenceCompat
-            android:key="brightness_slider_haptics"
-            android:title="@string/brightness_slider_haptics_title"
-            android:summary="@string/brightness_slider_haptics_summary"
-            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
-        <SwitchPreferenceCompat
-            android:key="brightness_hide_auto_button"
-            android:title="@string/brightness_hide_auto_button_title"
-            android:summary="@string/brightness_hide_auto_button_summary"
-            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
-        <SwitchPreferenceCompat
-            android:key="brightness_percent"
-            android:title="@string/brightness_percent_title"
-            android:summary="@string/brightness_percent_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
     </PreferenceCategory>
 

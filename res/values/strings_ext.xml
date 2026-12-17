@@ -1607,6 +1607,10 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="graphium_quick_settings_title">Quick Settings</string>
     <string name="graphium_quick_settings_summary">Panel style, columns, tile shape, animations and brightness slider</string>
     <string name="graphium_qs_layout_category">Panel &amp; layout</string>
+    <string name="qs_glass_transparency_title">Background transparency</string>
+    <string name="qs_glass_transparency_summary">How much of the screen shows through quick settings</string>
+    <string name="qs_glass_blur_title">Background blur</string>
+    <string name="qs_glass_blur_summary">How blurred the screen behind quick settings is</string>
     <string name="graphium_qs_tiles_category">Tiles &amp; animations</string>
     <string name="graphium_qs_brightness_category">Brightness slider</string>
     <string name="font_thin">Thin</string>

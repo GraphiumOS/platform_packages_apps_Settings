@@ -1171,12 +1171,14 @@ For compatibility, this app can still see clipboard metadata, such as whether an
         <item>2</item>
     </string-array>
     <string-array name="qs_media_style_entries">
-        <item>@string/style_default</item>
+        <item>@string/qs_media_style_full</item>
         <item>@string/qs_media_style_compact</item>
+        <item>@string/qs_media_style_hidden</item>
     </string-array>
     <string-array name="qs_media_style_values" translatable="false">
         <item>0</item>
         <item>1</item>
+        <item>2</item>
     </string-array>
     <string-array name="graphium_accent_color_entries">
         <item>@string/accent_wallpaper</item>
@@ -1531,7 +1533,9 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="qs_panel_style_translucent">Translucent</string>
     <string name="qs_panel_style_outlined">Outlined</string>
     <string name="qs_media_style_title">Media player size</string>
+    <string name="qs_media_style_full">A tile of 2 x 2, with the other tiles</string>
     <string name="qs_media_style_compact">Compact, a single row</string>
+    <string name="qs_media_style_hidden">Hidden</string>
     <string name="landscape_split_shade_title">Split shade in landscape</string>
     <string name="landscape_split_shade_summary">With the phone sideways, show quick settings and the notifications side by side, each half as wide. Applies at the next rotation.</string>
     <string name="graphium_accent_color_title">Accent color</string>

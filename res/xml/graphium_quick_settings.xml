@@ -50,13 +50,6 @@
             android:entryValues="@array/qs_header_clock_style_values"
             android:summary="%s"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
-        <ListPreference
-            android:key="qs_media_style"
-            android:title="@string/qs_media_style_title"
-            android:entries="@array/qs_media_style_entries"
-            android:entryValues="@array/qs_media_style_values"
-            android:summary="%s"
-            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

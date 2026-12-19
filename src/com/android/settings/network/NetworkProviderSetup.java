@@ -89,7 +89,7 @@ public class NetworkProviderSetup extends NetworkProviderSettings {
     @Override
     void changeNextButtonState(boolean enabled) {
         nextButton.setEnabled(enabled);
-        skipButton.setVisibility(enabled ? View.GONE : View.VISIBLE);
+        skipButton.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -112,6 +112,12 @@ public class NetworkProviderSetup extends NetworkProviderSettings {
         maybeSetVisible(mDataUsagePreference, false);
         maybeSetVisible(mAirplaneModeMsgPreference, false);
         maybeSetVisible(mResetInternetPreference, false);
+        for (int i = 0; i < getPreferenceScreen().getPreferenceCount(); i++) {
+            Preference pref = getPreferenceScreen().getPreference(i);
+            if (pref instanceof androidx.preference.PreferenceCategory) {
+                pref.setTitle(null);
+            }
+        }
         if (isSetupWizardModeWifi) {
             maybeSetVisible(findPreference(PREF_KEY_CONNECTED_ETHERNET_NETWORK), false);
             maybeSetVisible(findPreference(PREF_KEY_PROVIDER_MOBILE_NETWORK), false);

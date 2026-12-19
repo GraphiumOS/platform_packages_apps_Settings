@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="graphium_suw_background">#F4F6FF</color>
+    <color name="graphium_suw_surface">#F4F6FF</color>
+    <color name="graphium_suw_surface_container">#E4E8FA</color>
+    <color name="graphium_suw_surface_container_high">#DBE0F5</color>
+    <color name="graphium_suw_primary">#365FD1</color>
+    <color name="graphium_suw_on_primary">#FFFFFF</color>
+    <color name="graphium_suw_primary_container">#D8E2FF</color>
+    <color name="graphium_suw_on_primary_container">#0F2563</color>
+    <color name="graphium_suw_text_primary">#121426</color>
+    <color name="graphium_suw_text_secondary">#4C516D</color>
+</resources>

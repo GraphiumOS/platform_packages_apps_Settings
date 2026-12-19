@@ -2908,7 +2908,7 @@
         <activity android:name=".accessibility.setupwizard.AccessibilitySetupWizardActivity"
             android:icon="@drawable/ic_accessibility_suggestion"
             android:label="@string/vision_settings_title"
-            android:theme="@style/SudThemeGlif.DayNight"
+            android:theme="@style/GlifV4Theme.DayNight"
             android:exported="true"
             android:featureFlag="com.android.settings.accessibility.enable_setuplib_in_a11y_setup_page">
             <intent-filter android:priority="1">
@@ -2920,7 +2920,7 @@
         <activity android:name=".accessibility.setupwizard.TextReadingSetupWizardActivity"
             android:icon="@drawable/ic_font_download"
             android:label="@string/accessibility_text_reading_options_title"
-            android:theme="@style/SudThemeGlif.DayNight"
+            android:theme="@style/GlifV4Theme.DayNight"
             android:exported="true"
             android:featureFlag="com.android.settings.accessibility.enable_setuplib_in_a11y_setup_page">
             <intent-filter>

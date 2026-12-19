@@ -133,10 +133,29 @@
         <item name="*android:lockPatternStyle">@style/LockPatternStyle</item>
     </style>
 
-    <style name="GlifV4Theme" parent="SudThemeGlifV4.DayNight">
+    <style name="GlifV4Theme" parent="SudThemeGlifExpressive.DayNight">
         <!-- For all AndroidX Alert Dialogs -->
-        <item name="alertDialogTheme">@style/GlifV2ThemeAlertDialog</item>
-        <item name="android:windowBackground">@color/materialColorSurfaceContainer</item>
+        <item name="alertDialogTheme">@style/Theme.Expressive.Dialog.Alert.DayNight</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Expressive.Dialog.Alert.DayNight</item>
+        <item name="android:windowBackground">@color/graphium_suw_background</item>
+        <item name="android:colorBackground">@color/graphium_suw_background</item>
+        <item name="colorSurface">@color/graphium_suw_surface</item>
+        <item name="colorSurfaceContainer">@color/graphium_suw_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_suw_surface_container_high</item>
+        <item name="colorPrimary">@color/graphium_suw_primary</item>
+        <item name="colorOnPrimary">@color/graphium_suw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_suw_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_suw_on_primary_container</item>
+        <item name="android:textColorPrimary">@color/graphium_suw_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_suw_text_secondary</item>
+        <item name="sudColorPrimary">@color/graphium_suw_primary</item>
+        <item name="sudFooterBackgroundColor">@color/graphium_suw_background</item>
+        <item name="sucFooterBarPrimaryFooterBackground">@color/graphium_suw_primary</item>
+        <item name="sucFooterBarPrimaryFooterButtonEnabledTextColor">@color/graphium_suw_on_primary</item>
+        <item name="sucFooterBarSecondaryFooterButtonEnabledTextColor">@color/graphium_suw_primary</item>
+        <item name="sudItemBackgroundColor">@color/graphium_suw_surface_container_high</item>
+        <item name="sudNonActionableItemBackgroundColor">@color/graphium_suw_surface_container</item>
+        <item name="sudItemIconDefaultTint">@color/graphium_suw_primary</item>
         <item name="*android:preferencePanelStyle">@*android:style/PreferencePanel.Dialog</item>
         <item name="fingerprint_layout_theme">@style/FingerprintLayoutTheme</item>
         <item name="face_layout_theme">@style/FaceLayoutTheme</item>
@@ -145,18 +164,38 @@
         <item name="wifi_signal_color">@color/setup_wizard_wifi_color_dark</item>
         <item name="wifi_signal">@drawable/wifi_signal</item>
         <item name="wifi_friction">@drawable/wifi_friction</item>
-        <item name="preferenceBackgroundColor">@color/materialColorSurfaceContainer</item>
+        <item name="preferenceBackgroundColor">@color/graphium_suw_surface_container</item>
         <item name="preferenceTheme">@style/PreferenceTheme.SetupWizard</item>
 
         <!-- LockPatternView colors -->
         <item name="*android:lockPatternStyle">@style/LockPatternStyle</item>
-        <item name="sudUseBottomProgressBar">true</item>
+        <item name="sudUseBottomProgressBar">false</item>
+        <item name="sudShowFloatingBackButton">false</item>
     </style>
 
-    <style name="GlifV4Theme.Light" parent="SudThemeGlifV4.Light">
+    <style name="GlifV4Theme.Light" parent="SudThemeGlifExpressive.Light">
         <!-- For all AndroidX Alert Dialogs -->
-        <item name="alertDialogTheme">@style/GlifV2ThemeAlertDialog.Light</item>
-        <item name="android:windowBackground">@color/materialColorSurfaceContainer</item>
+        <item name="alertDialogTheme">@style/Theme.Expressive.Dialog.Alert.DayNight</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Expressive.Dialog.Alert.DayNight</item>
+        <item name="android:windowBackground">@color/graphium_suw_background</item>
+        <item name="android:colorBackground">@color/graphium_suw_background</item>
+        <item name="colorSurface">@color/graphium_suw_surface</item>
+        <item name="colorSurfaceContainer">@color/graphium_suw_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_suw_surface_container_high</item>
+        <item name="colorPrimary">@color/graphium_suw_primary</item>
+        <item name="colorOnPrimary">@color/graphium_suw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_suw_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_suw_on_primary_container</item>
+        <item name="android:textColorPrimary">@color/graphium_suw_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_suw_text_secondary</item>
+        <item name="sudColorPrimary">@color/graphium_suw_primary</item>
+        <item name="sudFooterBackgroundColor">@color/graphium_suw_background</item>
+        <item name="sucFooterBarPrimaryFooterBackground">@color/graphium_suw_primary</item>
+        <item name="sucFooterBarPrimaryFooterButtonEnabledTextColor">@color/graphium_suw_on_primary</item>
+        <item name="sucFooterBarSecondaryFooterButtonEnabledTextColor">@color/graphium_suw_primary</item>
+        <item name="sudItemBackgroundColor">@color/graphium_suw_surface_container_high</item>
+        <item name="sudNonActionableItemBackgroundColor">@color/graphium_suw_surface_container</item>
+        <item name="sudItemIconDefaultTint">@color/graphium_suw_primary</item>
         <item name="*android:preferencePanelStyle">@*android:style/PreferencePanel.Dialog</item>
         <item name="fingerprint_layout_theme">@style/FingerprintLayoutTheme</item>
         <item name="face_layout_theme">@style/FaceLayoutTheme</item>
@@ -165,11 +204,12 @@
         <item name="wifi_signal_color">@color/setup_wizard_wifi_color_light</item>
         <item name="wifi_signal">@drawable/wifi_signal</item>
         <item name="wifi_friction">@drawable/wifi_friction</item>
-        <item name="preferenceBackgroundColor">@color/materialColorSurfaceContainer</item>
+        <item name="preferenceBackgroundColor">@color/graphium_suw_surface_container</item>
         <item name="preferenceTheme">@style/PreferenceTheme.SetupWizard</item>
 
         <item name="*android:lockPatternStyle">@style/LockPatternStyle</item>
-        <item name="sudUseBottomProgressBar">true</item>
+        <item name="sudUseBottomProgressBar">false</item>
+        <item name="sudShowFloatingBackButton">false</item>
     </style>
 
     <style name="GlifV3Theme.Light.NoActionBar" parent="GlifV3Theme.Light">
@@ -286,6 +326,18 @@
     <style name="SettingsPreferenceTheme.SetupWizard" parent="@style/PreferenceTheme.SettingsLib">
         <item name="android:clipToPadding">true</item>
         <item name="android:clipChildren">true</item>
+        <item name="android:windowBackground">@color/graphium_suw_background</item>
+        <item name="android:colorBackground">@color/graphium_suw_background</item>
+        <item name="colorSurface">@color/graphium_suw_surface</item>
+        <item name="colorSurfaceContainer">@color/graphium_suw_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_suw_surface_container_high</item>
+        <item name="colorPrimary">@color/graphium_suw_primary</item>
+        <item name="colorOnPrimary">@color/graphium_suw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_suw_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_suw_on_primary_container</item>
+        <item name="android:textColorPrimary">@color/graphium_suw_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_suw_text_secondary</item>
+        <item name="preferenceBackgroundColor">@color/graphium_suw_surface_container</item>
         <item name="android:textAppearanceListItem">@style/TextAppearance.PreferenceTitle.SettingsLib</item>
         <item name="preferenceTheme">@style/PreferenceTheme.SettingsLib</item>
         <item name="android:switchStyle">@style/Switch.SettingsLib</item>
@@ -297,6 +349,18 @@
     <style name="SettingsPreferenceTheme.SetupWizard.Expressive" parent="PreferenceTheme.SettingsLib.Expressive">
         <item name="android:clipToPadding">true</item>
         <item name="android:clipChildren">true</item>
+        <item name="android:windowBackground">@color/graphium_suw_background</item>
+        <item name="android:colorBackground">@color/graphium_suw_background</item>
+        <item name="colorSurface">@color/graphium_suw_surface</item>
+        <item name="colorSurfaceContainer">@color/graphium_suw_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_suw_surface_container_high</item>
+        <item name="colorPrimary">@color/graphium_suw_primary</item>
+        <item name="colorOnPrimary">@color/graphium_suw_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_suw_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_suw_on_primary_container</item>
+        <item name="android:textColorPrimary">@color/graphium_suw_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_suw_text_secondary</item>
+        <item name="preferenceBackgroundColor">@color/graphium_suw_surface_container</item>
         <item name="preferenceTheme">@style/PreferenceTheme.SettingsLib.Expressive</item>
         <item name="preferenceFragmentCompatStyle">@style/SetupWizardPreferenceFragmentStyle</item>
         <!-- For Expressive Switch -->

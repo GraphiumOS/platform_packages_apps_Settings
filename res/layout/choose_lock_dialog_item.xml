@@ -19,12 +19,12 @@
     android:id="@android:id/text1"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:drawablePadding="24dp"
+    android:drawablePadding="20dp"
     android:ellipsize="marquee"
     android:gravity="center_vertical"
-    android:minHeight="?android:attr/listPreferredItemHeight"
-    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:minHeight="56dp"
+    android:paddingEnd="24dp"
+    android:paddingStart="24dp"
     android:textAlignment="viewStart"
     android:textAppearance="@*android:style/TextAppearance.DeviceDefault.Subhead"
-    android:textColor="?android:attr/textColorAlertDialogListItem" />
+    android:textColor="@color/graphium_suw_text_primary" />

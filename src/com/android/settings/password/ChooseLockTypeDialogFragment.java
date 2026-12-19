@@ -187,8 +187,12 @@ public class ChooseLockTypeDialogFragment extends InstrumentedDialogFragment
             ScreenLockType lock = getItem(position);
             TextView textView = (TextView) view;
             textView.setText(mController.getTitle(lock));
-            textView.setCompoundDrawablesRelativeWithIntrinsicBounds(
-                    getIconForScreenLock(context, lock), null, null, null);
+            Drawable icon = getIconForScreenLock(context, lock);
+            if (icon != null) {
+                icon = icon.mutate();
+                icon.setTint(context.getColor(R.color.graphium_suw_primary));
+            }
+            textView.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
             return view;
         }
 

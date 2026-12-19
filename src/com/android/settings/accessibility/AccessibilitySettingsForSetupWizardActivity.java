@@ -100,12 +100,8 @@ public class AccessibilitySettingsForSetupWizardActivity extends SettingsActivit
     private void applyTheme() {
         final boolean isAnySetupWizard = WizardManagerHelper.isAnySetupWizard(getIntent());
         if (isAnySetupWizard) {
-            if (SettingsThemeHelper.isExpressiveTheme(this)) {
-                setTheme(R.style.SettingsPreferenceTheme_SetupWizard_Expressive);
-            } else {
-                setTheme(R.style.SettingsPreferenceTheme_SetupWizard);
-            }
-            ThemeHelper.trySetSuwTheme(this);
+            setTheme(R.style.GlifV4Theme_DayNight);
+            getTheme().applyStyle(R.style.SettingsPreferenceTheme_SetupWizard_Expressive, true);
         }
     }
 }

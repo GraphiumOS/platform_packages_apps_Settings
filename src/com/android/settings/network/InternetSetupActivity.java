@@ -20,7 +20,6 @@ public class InternetSetupActivity extends SettingsActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         setTheme(SetupWizardUtils.getTheme(this, getIntent()));
-        ThemeHelper.trySetDynamicColor(this);
         super.onCreate(savedInstanceState);
     }
 

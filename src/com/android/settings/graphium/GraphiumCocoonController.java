@@ -17,15 +17,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * The lock screen Dynamic Bar options. The preference key is the name of the secure setting.
+ * The Cocoon options. The preference key is the name of the secure setting.
  * The events setting holds a JSON array of the types that are turned off.
  */
-public class GraphiumDynamicBarController extends BasePreferenceController
+public class GraphiumCocoonController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
-    private static final String EVENTS = "dynamic_bar_lockscreen_events";
-    private static final String BATTERY = "dynamic_bar_keyguard_battery_chip_mode";
+    private static final String EVENTS = "cocoon_lockscreen_events";
 
-    public GraphiumDynamicBarController(Context context, String key) {
+    public GraphiumCocoonController(Context context, String key) {
         super(context, key);
     }
 
@@ -47,12 +46,13 @@ public class GraphiumDynamicBarController extends BasePreferenceController
             list.setValues(on);
         } else if (preference instanceof ListPreference list) {
             list.setValue(Integer.toString(Settings.Secure.getInt(
-                    mContext.getContentResolver(), getPreferenceKey(), 1)));
+                    mContext.getContentResolver(), getPreferenceKey(),
+                    // The lock icon is hidden unless chosen otherwise.
+                    "cocoon_fingerprint_icon".equals(getPreferenceKey()) ? 1 : 0)));
         } else {
-            // The bar, its music pill and the charging chip are all on by default.
-            final int fallback = 1;
+            // The switches are on by default.
             ((TwoStatePreference) preference).setChecked(Settings.Secure.getInt(
-                    mContext.getContentResolver(), getPreferenceKey(), fallback) != 0);
+                    mContext.getContentResolver(), getPreferenceKey(), 1) != 0);
         }
     }
 
@@ -66,12 +66,11 @@ public class GraphiumDynamicBarController extends BasePreferenceController
             return Settings.Secure.putString(
                     mContext.getContentResolver(), EVENTS, off.toString());
         }
-        if (preference instanceof ListPreference) {
-            return Settings.Secure.putInt(mContext.getContentResolver(), getPreferenceKey(),
-                    Integer.parseInt((String) newValue));
-        }
-        return Settings.Secure.putInt(mContext.getContentResolver(), getPreferenceKey(),
-                (Boolean) newValue ? 1 : 0);
+        final int value = preference instanceof ListPreference
+                ? Integer.parseInt((String) newValue)
+                : ((Boolean) newValue ? 1 : 0);
+        return Settings.Secure.putInt(
+                mContext.getContentResolver(), getPreferenceKey(), value);
     }
 
     private Set<String> disabledEvents() {

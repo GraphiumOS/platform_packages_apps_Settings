@@ -7,6 +7,14 @@
     <PreferenceCategory
         android:key="graphium_qs_layout"
         android:title="@string/graphium_qs_layout_category">
+        <Preference
+            android:key="graphium_qs_look"
+            android:title="@string/qs_look_title"
+            android:summary="@string/qs_look_summary">
+            <intent
+                android:targetPackage="com.android.settings"
+                android:targetClass="com.android.settings.graphium.QsLookActivity" />
+        </Preference>
         <ListPreference
             android:key="qs_panel_style"
             android:title="@string/qs_panel_style_title"

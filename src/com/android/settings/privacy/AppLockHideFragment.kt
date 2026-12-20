@@ -145,7 +145,8 @@ class AppLockHidePrefController(
 
         val lockCat = PreferenceCategory(mContext).apply { setTitle(R.string.app_lock_category) }
         if (showLock) container.addPreference(lockCat)
-        for (app in apps.filter { showLock }) {
+        // Locked apps first; the sort is stable, so each group stays alphabetical.
+        for (app in apps.filter { showLock }.sortedByDescending { it.isAppLockEnabled }) {
             lockCat.addPreference(SwitchPreferenceCompat(mContext).apply {
                 title = pm.getApplicationLabel(app)
                 icon = pm.getApplicationIcon(app)
@@ -170,7 +171,8 @@ class AppLockHidePrefController(
         }
         if (showHide) container.addPreference(hideCat)
         val hidden = hiddenSet()
-        for (app in apps.filter { showHide }) {
+        // Hidden apps first, likewise.
+        for (app in apps.filter { showHide }.sortedByDescending { it.packageName in hidden }) {
             hideCat.addPreference(SwitchPreferenceCompat(mContext).apply {
                 title = pm.getApplicationLabel(app)
                 icon = pm.getApplicationIcon(app)

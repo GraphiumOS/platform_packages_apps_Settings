@@ -1649,4 +1649,12 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="notification_look_thick">Thick</string>
     <string name="notification_look_off">Off</string>
     <string name="notification_look_strong">Strong</string>
+    <!-- Quick settings appearance screen. [CHAR LIMIT=40] -->
+    <string name="qs_look_title">Customize appearance</string>
+    <!-- [CHAR LIMIT=80] -->
+    <string name="qs_look_summary">Themes, colors, transparency, shape, shadow and text</string>
+    <!-- [CHAR LIMIT=30] -->
+    <string name="qs_look_show_panel">Show panel</string>
+    <!-- [CHAR LIMIT=30] -->
+    <string name="qs_look_reset">Reset</string>
 </resources>

@@ -86,6 +86,7 @@
     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
     <uses-permission android:name="android.permission.READ_DEVICE_CONFIG" />
     <uses-permission android:name="android.permission.STATUS_BAR" />
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <uses-permission android:name="android.permission.MANAGE_USB" />
     <uses-permission android:name="android.permission.MANAGE_DEBUGGING" />
     <uses-permission android:name="android.permission.SET_POINTER_SPEED" />
@@ -6944,6 +6945,12 @@
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
                 android:value="@string/menu_key_apps"/>
         </activity>
+
+        <activity
+            android:name="com.android.settings.graphium.QsLookActivity"
+            android:label="@string/qs_look_title"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight"
+            android:exported="false" />
 
     </application>
 </manifest>

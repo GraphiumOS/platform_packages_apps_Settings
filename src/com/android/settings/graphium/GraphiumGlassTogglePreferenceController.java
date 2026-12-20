@@ -1,0 +1,68 @@
+/*
+ * Copyright (C) 2026 GraphiumOS
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.settings.graphium;
+
+import android.content.Context;
+import android.provider.Settings;
+
+import com.android.settings.core.TogglePreferenceController;
+
+/**
+ * The Frosted and Clear switches plus the plain on/off options of Graphium Glass. Frosted and Clear
+ * share one stored value, so only one can be on and both off is the normal look.
+ */
+public class GraphiumGlassTogglePreferenceController extends TogglePreferenceController {
+    static final String STYLE_KEY = "graphium_glass_style";
+    private static final int OFF = 0;
+    private static final int CLEAR = 1;
+    private static final int FROSTED = 2;
+
+    private final String mSettingKey;
+    private final int mStyle;
+    private final int mDefault;
+
+    public GraphiumGlassTogglePreferenceController(Context context, String key) {
+        super(context, key);
+        switch (key) {
+            case "glass_frosted":
+                mStyle = FROSTED; mSettingKey = STYLE_KEY; mDefault = FROSTED; break;
+            case "glass_clear":
+                mStyle = CLEAR; mSettingKey = STYLE_KEY; mDefault = FROSTED; break;
+            case "dialog_enabled": mStyle = 0; mSettingKey = "graphium_glass_dialog_enabled"; mDefault = 1; break;
+            case "tint_override_enabled": mStyle = 0; mSettingKey = "graphium_glass_tint_override_enabled"; mDefault = 0; break;
+            case "radius_override_enabled": mStyle = 0; mSettingKey = "graphium_glass_radius_override_enabled"; mDefault = 0; break;
+            case "rim_enabled": mStyle = 0; mSettingKey = "graphium_glass_rim_enabled"; mDefault = 0; break;
+            default:
+                throw new IllegalArgumentException("Unknown glass switch: " + key);
+        }
+    }
+
+    @Override public int getAvailabilityStatus() { return AVAILABLE; }
+
+    @Override public boolean isChecked() {
+        final int value = Settings.Global.getInt(mContext.getContentResolver(), mSettingKey,
+                mDefault);
+        return mStyle != 0 ? value == mStyle : value != 0;
+    }
+
+    @Override public boolean setChecked(boolean isChecked) {
+        final int value = mStyle != 0 ? (isChecked ? mStyle : OFF) : (isChecked ? 1 : 0);
+        return Settings.Global.putInt(mContext.getContentResolver(), mSettingKey, value);
+    }
+
+    @Override public int getSliceHighlightMenuRes() { return 0; }
+}

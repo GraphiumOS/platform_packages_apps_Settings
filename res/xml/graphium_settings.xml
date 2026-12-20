@@ -103,6 +103,12 @@
             android:summary="@string/graphium_lockscreen_summary"
             android:fragment="com.android.settings.graphium.GraphiumLockScreenSettingsFragment" />
         <com.android.settings.widget.HomepagePreference
+            android:key="graphium_glass"
+            android:icon="@drawable/ic_homepage_display"
+            android:title="@string/graphium_glass_title"
+            android:summary="@string/graphium_glass_summary"
+            android:fragment="com.android.settings.graphium.GraphiumGlassSettingsFragment" />
+        <com.android.settings.widget.HomepagePreference
             android:key="graphium_gestures"
             android:icon="@drawable/ic_homepage_accessibility"
             android:title="@string/graphium_gestures_title"

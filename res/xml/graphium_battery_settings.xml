@@ -39,6 +39,53 @@
             android:title="@string/charging_animation_title"
             android:summary="@string/charging_animation_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <ListPreference
+            android:key="charging_animation_style"
+            android:title="@string/charging_animation_style_title"
+            android:entries="@array/charging_animation_style_entries"
+            android:entryValues="@array/charging_animation_style_values"
+            android:summary="%s"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="charging_animation_color"
+            android:title="@string/charging_animation_color_title"
+            android:entries="@array/charging_animation_color_entries"
+            android:entryValues="@array/charging_animation_color_values"
+            android:summary="%s"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="charging_animation_duration"
+            android:title="@string/charging_animation_duration_title"
+            android:entries="@array/charging_animation_duration_entries"
+            android:entryValues="@array/charging_animation_duration_values"
+            android:summary="%s"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="charging_animation_opacity"
+            android:title="@string/charging_animation_opacity_title"
+            android:entries="@array/charging_animation_opacity_entries"
+            android:entryValues="@array/charging_animation_opacity_values"
+            android:summary="%s"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="charging_animation_percent"
+            android:title="@string/charging_animation_percent_title"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <SwitchPreferenceCompat
+            android:key="charging_animation_dim"
+            android:title="@string/charging_animation_dim_title"
+            android:dependency="charging_animation"
+            settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+        <Preference
+            android:key="charging_animation_preview"
+            android:title="@string/charging_animation_preview_title"
+            android:summary="@string/charging_animation_preview_summary"
+            settings:controller="com.android.settings.graphium.GraphiumChargingPreviewController" />
     </PreferenceCategory>
 
 </PreferenceScreen>

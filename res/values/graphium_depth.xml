@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lockscreen_depth_title">Depth wallpaper</string>
+    <string name="lockscreen_depth_summary">The large clock sits behind the subject of the wallpaper</string>
+
+    <string-array name="lockscreen_depth_entries">
+        <item>Off</item>
+        <item>Peaks</item>
+        <item>Planet</item>
+        <item>Monolith</item>
+    </string-array>
+    <string-array name="lockscreen_depth_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+</resources>

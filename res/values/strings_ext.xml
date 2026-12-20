@@ -1413,7 +1413,7 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="lock_sounds_summary">Play a sound when the screen locks and unlocks.</string>
     <string name="graphium_extra_display_category">Display</string>
     <string name="charging_animation_title">Charging animation</string>
-    <string name="charging_animation_summary">Show a ripple across the screen when a charger is plugged in while the screen is on.</string>
+    <string name="charging_animation_summary">Play an animation when a charger is plugged in while the screen is on.</string>
     <string name="battery_bar_title">Battery bar</string>
     <string name="battery_bar_summary">Draw a thin line across the top of the screen that is as wide as the battery is full: blue while charging, orange below 20%%, red below 10%%.</string>
     <string name="heads_up_essential_only_title">Essential heads-up only</string>

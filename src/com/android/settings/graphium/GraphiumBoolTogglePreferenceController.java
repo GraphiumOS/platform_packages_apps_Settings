@@ -45,6 +45,8 @@ public class GraphiumBoolTogglePreferenceController extends TogglePreferenceCont
             case "brightness_percent": return ExtSettings.BRIGHTNESS_PERCENT;
             case "status_bar_logo": return ExtSettings.STATUS_BAR_LOGO;
             case "charging_animation": return ExtSettings.CHARGING_ANIMATION;
+            case "charging_animation_percent": return ExtSettings.CHARGING_ANIMATION_PERCENT;
+            case "charging_animation_dim": return ExtSettings.CHARGING_ANIMATION_DIM;
             case "battery_bar": return ExtSettings.BATTERY_BAR;
             case "edge_light": return ExtSettings.EDGE_LIGHT;
             case "recents_kill_app": return ExtSettings.RECENTS_KILL_APP;

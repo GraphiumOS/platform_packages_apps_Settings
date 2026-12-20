@@ -25,6 +25,10 @@ public class GraphiumIntListPreferenceController extends BasePreferenceControlle
 
     private static IntSetting settingForKey(String key) {
         switch (key) {
+            case "charging_animation_style": return ExtSettings.CHARGING_ANIMATION_STYLE;
+            case "charging_animation_color": return ExtSettings.CHARGING_ANIMATION_COLOR;
+            case "charging_animation_duration": return ExtSettings.CHARGING_ANIMATION_DURATION;
+            case "charging_animation_opacity": return ExtSettings.CHARGING_ANIMATION_OPACITY;
             case "qs_panel_alpha": return ExtSettings.QS_PANEL_ALPHA;
             case "status_bar_logo_position": return ExtSettings.STATUS_BAR_LOGO_POSITION;
             case "qs_header_clock_style": return ExtSettings.QS_HEADER_CLOCK_STYLE;

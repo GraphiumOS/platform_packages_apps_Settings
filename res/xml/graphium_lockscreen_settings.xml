@@ -36,6 +36,13 @@
             android:summary="%s"
             android:dependency="lockscreen_media_art"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="lockscreen_depth_scene"
+            android:title="@string/lockscreen_depth_title"
+            android:entries="@array/lockscreen_depth_entries"
+            android:entryValues="@array/lockscreen_depth_values"
+            android:summary="@string/lockscreen_depth_summary"
+            settings:controller="com.android.settings.graphium.GraphiumDepthWallpaperController" />
         <SwitchPreferenceCompat
             android:key="unlock_ripple"
             android:title="@string/unlock_ripple_title"
@@ -123,6 +130,37 @@
             android:title="@string/fingerprint_error_vibration_title"
             android:summary="@string/fingerprint_error_vibration_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+
+    <PreferenceCategory
+        android:key="graphium_dynamic_bar_cat"
+        android:title="@string/graphium_dynamic_bar_title">
+        <SwitchPreferenceCompat
+            android:key="dynamic_bar_lockscreen_enabled"
+            android:title="@string/graphium_dynamic_bar_title"
+            android:summary="@string/graphium_dynamic_bar_summary"
+            settings:controller="com.android.settings.graphium.GraphiumDynamicBarController" />
+        <SwitchPreferenceCompat
+            android:key="dynamic_bar_keyguard_music_pill"
+            android:title="@string/graphium_dynamic_bar_music_title"
+            android:dependency="dynamic_bar_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumDynamicBarController" />
+        <ListPreference
+            android:key="dynamic_bar_keyguard_battery_chip_mode"
+            android:title="@string/graphium_dynamic_bar_battery_title"
+            android:summary="%s"
+            android:entries="@array/graphium_dynamic_bar_battery_entries"
+            android:entryValues="@array/graphium_dynamic_bar_battery_values"
+            android:dependency="dynamic_bar_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumDynamicBarController" />
+        <MultiSelectListPreference
+            android:key="dynamic_bar_lockscreen_events"
+            android:title="@string/graphium_dynamic_bar_events_title"
+            android:entries="@array/graphium_dynamic_bar_event_entries"
+            android:entryValues="@array/graphium_dynamic_bar_event_values"
+            android:dependency="dynamic_bar_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumDynamicBarController" />
     </PreferenceCategory>
 
 </PreferenceScreen>

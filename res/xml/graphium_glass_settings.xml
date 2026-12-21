@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="graphium_glass_screen"
+    android:title="@string/graphium_glass_title">
+
+    <PreferenceCategory android:key="graphium_glass_style_category" android:title="@string/graphium_glass_style_category">
+        <SwitchPreferenceCompat android:key="glass_frosted" android:title="@string/graphium_glass_frosted_title" android:summary="@string/graphium_glass_frosted_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_clear" android:title="@string/graphium_glass_clear_title" android:summary="@string/graphium_glass_clear_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_surfaces" android:title="@string/graphium_glass_surfaces_category">
+        <SwitchPreferenceCompat android:key="glass_system_surfaces" android:title="@string/graphium_glass_system_surfaces_title" android:summary="@string/graphium_glass_system_surfaces_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_launcher" android:title="@string/graphium_glass_launcher_title" android:summary="@string/graphium_glass_launcher_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_rows" android:title="@string/graphium_glass_rows_title" android:summary="@string/graphium_glass_rows_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_rows_blur" android:title="@string/graphium_glass_rows_blur_title" android:summary="@string/graphium_glass_rows_blur_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_sysui_dialogs" android:title="@string/graphium_glass_sysui_dialogs_title" android:summary="@string/graphium_glass_sysui_dialogs_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_general" android:title="@string/graphium_glass_general_category">
+        <SwitchPreferenceCompat android:key="dialog_enabled" android:title="@string/graphium_glass_dialog_enabled_title" android:summary="@string/graphium_glass_dialog_enabled_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_tint" android:title="@string/graphium_glass_tint_category">
+        <SwitchPreferenceCompat android:key="tint_override_enabled" android:title="@string/graphium_glass_tint_override_enabled_title" android:summary="@string/graphium_glass_tint_override_enabled_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <ListPreference android:key="tint_override_mode" android:title="@string/graphium_glass_tint_override_mode_title" android:entries="@array/graphium_glass_tint_override_mode_entries" android:entryValues="@array/graphium_glass_tint_override_mode_values" android:summary="%s" android:dependency="tint_override_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassListPreferenceController" />
+        <ListPreference android:key="tint_override_color" android:title="@string/graphium_glass_tint_override_color_title" android:entries="@array/graphium_glass_tint_override_color_entries" android:entryValues="@array/graphium_glass_tint_override_color_values" android:summary="%s" android:dependency="tint_override_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassListPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="tint_override_alpha" android:title="@string/graphium_glass_tint_override_alpha_title" android:dependency="tint_override_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_radius" android:title="@string/graphium_glass_radius_category">
+        <SwitchPreferenceCompat android:key="radius_override_enabled" android:title="@string/graphium_glass_radius_override_enabled_title" android:summary="@string/graphium_glass_radius_override_enabled_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="radius_override_dp" android:title="@string/graphium_glass_radius_override_dp_title" android:dependency="radius_override_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_rim" android:title="@string/graphium_glass_rim_category">
+        <SwitchPreferenceCompat android:key="rim_enabled" android:title="@string/graphium_glass_rim_enabled_title" android:summary="@string/graphium_glass_rim_enabled_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <ListPreference android:key="rim_style" android:title="@string/graphium_glass_rim_style_title" android:entries="@array/graphium_glass_rim_style_entries" android:entryValues="@array/graphium_glass_rim_style_values" android:summary="%s" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassListPreferenceController" />
+        <ListPreference android:key="rim_color" android:title="@string/graphium_glass_rim_color_title" android:entries="@array/graphium_glass_rim_color_entries" android:entryValues="@array/graphium_glass_rim_color_values" android:summary="%s" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassListPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_strength" android:title="@string/graphium_glass_rim_strength_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_top_alpha" android:title="@string/graphium_glass_rim_top_alpha_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_bottom_alpha" android:title="@string/graphium_glass_rim_bottom_alpha_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_side_alpha" android:title="@string/graphium_glass_rim_side_alpha_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_edge_width" android:title="@string/graphium_glass_rim_edge_width_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_glow_depth" android:title="@string/graphium_glass_rim_glow_depth_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_glow_alpha" android:title="@string/graphium_glass_rim_glow_alpha_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_corner_width_scale" android:title="@string/graphium_glass_rim_corner_width_scale_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_corner_alpha_scale" android:title="@string/graphium_glass_rim_corner_alpha_scale_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_corner_taper_power" android:title="@string/graphium_glass_rim_corner_taper_power_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_light_angle" android:title="@string/graphium_glass_rim_light_angle_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_light_intensity" android:title="@string/graphium_glass_rim_light_intensity_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_opposite_intensity" android:title="@string/graphium_glass_rim_opposite_intensity_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_light_angle_range" android:title="@string/graphium_glass_rim_light_angle_range_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_glass_edge_width" android:title="@string/graphium_glass_rim_glass_edge_width_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+        <com.android.settingslib.widget.SliderPreference android:key="rim_glass_edge_pow" android:title="@string/graphium_glass_rim_glass_edge_pow_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
+    </PreferenceCategory>
+    <Preference
+        android:key="glass_reset"
+        android:title="@string/graphium_glass_reset_title"
+        android:summary="@string/graphium_glass_reset_summary"
+        settings:controller="com.android.settings.graphium.GraphiumGlassResetPreferenceController" />
+</PreferenceScreen>

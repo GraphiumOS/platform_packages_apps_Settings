@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 GraphiumOS. Licensed under the Apache License, Version 2.0. -->
+<resources>
+    <string name="graphium_glass_title">Graphium Glass</string>
+    <string name="graphium_glass_summary">Frosted and Clear glass blur across the system</string>
+    <string name="graphium_glass_style_category">Look</string>
+    <string name="graphium_glass_frosted_title">Frosted</string>
+    <string name="graphium_glass_frosted_summary">Soft, strong blur that keeps text readable on any wallpaper. Turns Clear off.</string>
+    <string name="graphium_glass_clear_title">Clear</string>
+    <string name="graphium_glass_clear_summary">Lighter, see-through glass with less blur. Turns Frosted off. With both off the normal look is used.</string>
+    <string name="graphium_glass_general_category">General</string>
+    <string name="graphium_glass_tint_category">Tint</string>
+    <string name="graphium_glass_radius_category">Blur radius</string>
+    <string name="graphium_glass_rim_category">Glass rim</string>
+    <string name="graphium_glass_dialog_enabled_title">Blur dialogs and toasts</string>
+    <string name="graphium_glass_dialog_enabled_summary">Blur behind dialogs, toasts and similar pop-ups.</string>
+    <string name="graphium_glass_tint_override_enabled_title">Override tint</string>
+    <string name="graphium_glass_tint_override_enabled_summary">Use your own tint instead of the automatic one.</string>
+    <string name="graphium_glass_radius_override_enabled_title">Override blur radius</string>
+    <string name="graphium_glass_radius_override_enabled_summary">Use your own blur radius.</string>
+    <string name="graphium_glass_rim_enabled_title">Glass rim</string>
+    <string name="graphium_glass_rim_enabled_summary">Draw a light edge around glass surfaces.</string>
+    <string name="graphium_glass_tint_override_alpha_title">Tint strength</string>
+    <string name="graphium_glass_radius_override_dp_title">Blur radius</string>
+    <string name="graphium_glass_rim_strength_title">Rim brightness</string>
+    <string name="graphium_glass_rim_top_alpha_title">Rim top brightness</string>
+    <string name="graphium_glass_rim_bottom_alpha_title">Rim bottom brightness</string>
+    <string name="graphium_glass_rim_side_alpha_title">Rim side brightness</string>
+    <string name="graphium_glass_rim_edge_width_title">Rim edge width</string>
+    <string name="graphium_glass_rim_glow_depth_title">Rim glow depth</string>
+    <string name="graphium_glass_rim_glow_alpha_title">Rim glow brightness</string>
+    <string name="graphium_glass_rim_corner_width_scale_title">Rim corner width</string>
+    <string name="graphium_glass_rim_corner_alpha_scale_title">Rim corner brightness</string>
+    <string name="graphium_glass_rim_corner_taper_power_title">Rim corner taper</string>
+    <string name="graphium_glass_rim_light_angle_title">Light angle</string>
+    <string name="graphium_glass_rim_light_intensity_title">Primary light</string>
+    <string name="graphium_glass_rim_opposite_intensity_title">Opposite light</string>
+    <string name="graphium_glass_rim_light_angle_range_title">Light spread</string>
+    <string name="graphium_glass_rim_glass_edge_width_title">Glass bevel depth</string>
+    <string name="graphium_glass_rim_glass_edge_pow_title">Glass edge sharpness</string>
+    <string name="graphium_glass_tint_override_mode_title">Tint source</string>
+    <string-array name="graphium_glass_tint_override_mode_entries">
+        <item>Accent</item>
+        <item>Secondary</item>
+        <item>Custom color</item>
+    </string-array>
+    <string-array name="graphium_glass_tint_override_mode_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="graphium_glass_tint_override_color_title">Custom tint color</string>
+    <string-array name="graphium_glass_tint_override_color_entries">
+        <item>Blue</item>
+        <item>Red</item>
+        <item>Green</item>
+        <item>Amber</item>
+        <item>Purple</item>
+        <item>White</item>
+    </string-array>
+    <string-array name="graphium_glass_tint_override_color_values">
+        <item>-12285185</item>
+        <item>-44462</item>
+        <item>-9834322</item>
+        <item>-10432</item>
+        <item>-5011201</item>
+        <item>-1</item>
+    </string-array>
+    <string name="graphium_glass_rim_style_title">Rim style</string>
+    <string-array name="graphium_glass_rim_style_entries">
+        <item>Classic</item>
+        <item>Directional glass</item>
+    </string-array>
+    <string-array name="graphium_glass_rim_style_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string name="graphium_glass_rim_color_title">Rim color</string>
+    <string-array name="graphium_glass_rim_color_entries">
+        <item>White</item>
+        <item>Blue</item>
+        <item>Red</item>
+        <item>Green</item>
+        <item>Amber</item>
+        <item>Purple</item>
+    </string-array>
+    <string-array name="graphium_glass_rim_color_values">
+        <item>-1</item>
+        <item>-12285185</item>
+        <item>-44462</item>
+        <item>-9834322</item>
+        <item>-10432</item>
+        <item>-5011201</item>
+    </string-array>
+    <string name="graphium_glass_reset_title">Reset to defaults</string>
+    <string name="graphium_glass_reset_summary">Puts the tint, radius and rim of the look that is on back to their defaults</string>
+    <string name="graphium_glass_surfaces_category">Where glass is used</string>
+    <string name="graphium_glass_system_surfaces_title">Shade, lock screen, power and volume</string>
+    <string name="graphium_glass_system_surfaces_summary">Blur on the notification shade, lock screen, power menu and volume panel. On by default.</string>
+    <string name="graphium_glass_launcher_title">Launcher folders and menus</string>
+    <string name="graphium_glass_launcher_summary">Blur behind folders and menus on the home screen. On by default.</string>
+    <string name="graphium_glass_rows_title">See-through notification rows</string>
+    <string name="graphium_glass_rows_summary">Notification rows let the blurred shade show through. On by default.</string>
+    <string name="graphium_glass_rows_blur_title">Blur behind notification rows</string>
+    <string name="graphium_glass_rows_blur_summary">Each row in the shade blurs what is behind it, as on the lock screen. Uses more graphics power. Off by default.</string>
+    <string name="graphium_glass_sysui_dialogs_title">Glass on system dialogs</string>
+    <string name="graphium_glass_sysui_dialogs_summary">Adds glass to the dialogs of the system interface, on top of their own blur. Off by default.</string>
+</resources>

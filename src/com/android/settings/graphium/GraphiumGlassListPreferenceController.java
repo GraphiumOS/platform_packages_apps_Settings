@@ -44,6 +44,13 @@ public class GraphiumGlassListPreferenceController extends BasePreferenceControl
         }
     }
 
+    /** Frosted and Clear each keep their own values: Clear's keys have the extra word. */
+    static String lookKey(Context context, String key) {
+        final boolean clear = Settings.Global.getInt(context.getContentResolver(),
+                "graphium_glass_style", 2) == 1;
+        return clear ? key.replaceFirst("^graphium_glass_", "graphium_glass_clear_") : key;
+    }
+
     @Override public int getAvailabilityStatus() { return AVAILABLE; }
 
     @Override public void displayPreference(PreferenceScreen screen) {
@@ -54,11 +61,11 @@ public class GraphiumGlassListPreferenceController extends BasePreferenceControl
 
     @Override public void updateState(Preference preference) {
         ((ListPreference) preference).setValue(Integer.toString(
-                Settings.Global.getInt(mContext.getContentResolver(), mSettingKey, mDefault)));
+                Settings.Global.getInt(mContext.getContentResolver(), lookKey(mContext, mSettingKey), mDefault)));
     }
 
     @Override public boolean onPreferenceChange(Preference preference, Object newValue) {
-        return Settings.Global.putInt(mContext.getContentResolver(), mSettingKey,
+        return Settings.Global.putInt(mContext.getContentResolver(), lookKey(mContext, mSettingKey),
                 Integer.parseInt((String) newValue));
     }
 }

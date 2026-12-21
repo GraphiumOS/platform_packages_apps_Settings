@@ -51,17 +51,29 @@ public class GraphiumGlassTogglePreferenceController extends TogglePreferenceCon
         }
     }
 
+    /** Frosted and Clear each keep their own values: Clear's keys have the extra word. */
+    static String lookKey(Context context, String key) {
+        final boolean clear = Settings.Global.getInt(context.getContentResolver(),
+                "graphium_glass_style", 2) == 1;
+        return clear ? key.replaceFirst("^graphium_glass_", "graphium_glass_clear_") : key;
+    }
+
+    private String settingKey() {
+        return mSettingKey.equals(STYLE_KEY) || mSettingKey.endsWith("dialog_enabled")
+                ? mSettingKey : lookKey(mContext, mSettingKey);
+    }
+
     @Override public int getAvailabilityStatus() { return AVAILABLE; }
 
     @Override public boolean isChecked() {
-        final int value = Settings.Global.getInt(mContext.getContentResolver(), mSettingKey,
+        final int value = Settings.Global.getInt(mContext.getContentResolver(), settingKey(),
                 mDefault);
         return mStyle != 0 ? value == mStyle : value != 0;
     }
 
     @Override public boolean setChecked(boolean isChecked) {
         final int value = mStyle != 0 ? (isChecked ? mStyle : OFF) : (isChecked ? 1 : 0);
-        return Settings.Global.putInt(mContext.getContentResolver(), mSettingKey, value);
+        return Settings.Global.putInt(mContext.getContentResolver(), settingKey(), value);
     }
 
     @Override public int getSliceHighlightMenuRes() { return 0; }

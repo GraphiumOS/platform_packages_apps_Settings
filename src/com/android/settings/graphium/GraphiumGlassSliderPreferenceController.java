@@ -59,6 +59,13 @@ public class GraphiumGlassSliderPreferenceController extends SliderPreferenceCon
         }
     }
 
+    /** Frosted and Clear each keep their own values: Clear's keys have the extra word. */
+    static String lookKey(Context context, String key) {
+        final boolean clear = Settings.Global.getInt(context.getContentResolver(),
+                "graphium_glass_style", 2) == 1;
+        return clear ? key.replaceFirst("^graphium_glass_", "graphium_glass_clear_") : key;
+    }
+
     @Override public int getAvailabilityStatus() { return AVAILABLE; }
 
     @Override public void displayPreference(PreferenceScreen screen) {
@@ -72,19 +79,25 @@ public class GraphiumGlassSliderPreferenceController extends SliderPreferenceCon
         }
     }
 
+    private int defaultValue() {
+        // Clear starts with a lighter tint.
+        return mSettingKey.endsWith("tint_override_alpha")
+                && lookKey(mContext, mSettingKey).contains("_clear_") ? 30 : mDefault;
+    }
+
     @Override public int getSliderPosition() {
         final int value = mFloat
-                ? Math.round(Settings.Global.getFloat(mContext.getContentResolver(), mSettingKey,
-                        mDefault))
-                : Settings.Global.getInt(mContext.getContentResolver(), mSettingKey, mDefault);
+                ? Math.round(Settings.Global.getFloat(mContext.getContentResolver(), lookKey(mContext, mSettingKey),
+                        defaultValue()))
+                : Settings.Global.getInt(mContext.getContentResolver(), lookKey(mContext, mSettingKey), defaultValue());
         return Math.max(mMin, Math.min(mMax, value));
     }
 
     @Override public boolean setSliderPosition(int position) {
         if (position < mMin || position > mMax) return false;
         return mFloat
-                ? Settings.Global.putFloat(mContext.getContentResolver(), mSettingKey, position)
-                : Settings.Global.putInt(mContext.getContentResolver(), mSettingKey, position);
+                ? Settings.Global.putFloat(mContext.getContentResolver(), lookKey(mContext, mSettingKey), position)
+                : Settings.Global.putInt(mContext.getContentResolver(), lookKey(mContext, mSettingKey), position);
     }
 
     @Override public int getMax() { return mMax; }

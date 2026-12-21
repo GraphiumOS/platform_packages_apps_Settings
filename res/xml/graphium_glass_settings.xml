@@ -42,4 +42,9 @@
         <com.android.settingslib.widget.SliderPreference android:key="rim_glass_edge_width" android:title="@string/graphium_glass_rim_glass_edge_width_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
         <com.android.settingslib.widget.SliderPreference android:key="rim_glass_edge_pow" android:title="@string/graphium_glass_rim_glass_edge_pow_title" android:dependency="rim_enabled" settings:controller="com.android.settings.graphium.GraphiumGlassSliderPreferenceController" />
     </PreferenceCategory>
+    <Preference
+        android:key="glass_reset"
+        android:title="@string/graphium_glass_reset_title"
+        android:summary="@string/graphium_glass_reset_summary"
+        settings:controller="com.android.settings.graphium.GraphiumGlassResetPreferenceController" />
 </PreferenceScreen>

@@ -92,4 +92,6 @@
         <item>-10432</item>
         <item>-5011201</item>
     </string-array>
+    <string name="graphium_glass_reset_title">Reset to defaults</string>
+    <string name="graphium_glass_reset_summary">Puts the tint, radius and rim of the look that is on back to their defaults</string>
 </resources>

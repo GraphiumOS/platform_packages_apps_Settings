@@ -279,7 +279,6 @@ public class SettingsGateway {
         com.android.settings.graphium.GraphiumSettingsFragment.class.getName(),
         com.android.settings.graphium.GraphiumDisplaySettingsFragment.class.getName(),
         com.android.settings.graphium.GraphiumLockScreenSettingsFragment.class.getName(),
-        com.android.settings.graphium.GraphiumGlassSettingsFragment.class.getName(),
         com.android.settings.graphium.GraphiumThemesSettingsFragment.class.getName(),
         com.android.settings.graphium.GraphiumStatusBarSettingsFragment.class.getName(),
         com.android.settings.graphium.GraphiumQuickSettingsFragment.class.getName(),

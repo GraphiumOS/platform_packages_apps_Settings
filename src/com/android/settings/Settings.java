@@ -303,6 +303,10 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    public static class GraphiumGlassSettingsActivity extends SettingsActivity {
+        /* empty */
+    }
+
     public static class DisplaySettingsActivity extends SettingsActivity {
         /* empty */
     }

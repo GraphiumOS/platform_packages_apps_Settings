@@ -94,4 +94,15 @@
     </string-array>
     <string name="graphium_glass_reset_title">Reset to defaults</string>
     <string name="graphium_glass_reset_summary">Puts the tint, radius and rim of the look that is on back to their defaults</string>
+    <string name="graphium_glass_surfaces_category">Where glass is used</string>
+    <string name="graphium_glass_system_surfaces_title">Shade, lock screen, power and volume</string>
+    <string name="graphium_glass_system_surfaces_summary">Blur on the notification shade, lock screen, power menu and volume panel. On by default.</string>
+    <string name="graphium_glass_launcher_title">Launcher folders and menus</string>
+    <string name="graphium_glass_launcher_summary">Blur behind folders and menus on the home screen. On by default.</string>
+    <string name="graphium_glass_rows_title">See-through notification rows</string>
+    <string name="graphium_glass_rows_summary">Notification rows let the blurred shade show through. On by default.</string>
+    <string name="graphium_glass_rows_blur_title">Blur behind notification rows</string>
+    <string name="graphium_glass_rows_blur_summary">Each row in the shade blurs what is behind it, as on the lock screen. Uses more graphics power. Off by default.</string>
+    <string name="graphium_glass_sysui_dialogs_title">Glass on system dialogs</string>
+    <string name="graphium_glass_sysui_dialogs_summary">Adds glass to the dialogs of the system interface, on top of their own blur. Off by default.</string>
 </resources>

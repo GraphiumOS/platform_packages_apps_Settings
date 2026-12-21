@@ -8,6 +8,13 @@
         <SwitchPreferenceCompat android:key="glass_frosted" android:title="@string/graphium_glass_frosted_title" android:summary="@string/graphium_glass_frosted_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
         <SwitchPreferenceCompat android:key="glass_clear" android:title="@string/graphium_glass_clear_title" android:summary="@string/graphium_glass_clear_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
     </PreferenceCategory>
+    <PreferenceCategory android:key="graphium_glass_surfaces" android:title="@string/graphium_glass_surfaces_category">
+        <SwitchPreferenceCompat android:key="glass_system_surfaces" android:title="@string/graphium_glass_system_surfaces_title" android:summary="@string/graphium_glass_system_surfaces_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_launcher" android:title="@string/graphium_glass_launcher_title" android:summary="@string/graphium_glass_launcher_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_rows" android:title="@string/graphium_glass_rows_title" android:summary="@string/graphium_glass_rows_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_rows_blur" android:title="@string/graphium_glass_rows_blur_title" android:summary="@string/graphium_glass_rows_blur_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+        <SwitchPreferenceCompat android:key="glass_sysui_dialogs" android:title="@string/graphium_glass_sysui_dialogs_title" android:summary="@string/graphium_glass_sysui_dialogs_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
+    </PreferenceCategory>
     <PreferenceCategory android:key="graphium_glass_general" android:title="@string/graphium_glass_general_category">
         <SwitchPreferenceCompat android:key="dialog_enabled" android:title="@string/graphium_glass_dialog_enabled_title" android:summary="@string/graphium_glass_dialog_enabled_summary" settings:controller="com.android.settings.graphium.GraphiumGlassTogglePreferenceController" />
     </PreferenceCategory>

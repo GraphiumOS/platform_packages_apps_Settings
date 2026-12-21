@@ -40,6 +40,16 @@ public class GraphiumGlassTogglePreferenceController extends TogglePreferenceCon
         switch (key) {
             case "glass_frosted":
                 mStyle = FROSTED; mSettingKey = STYLE_KEY; mDefault = FROSTED; break;
+            case "glass_system_surfaces":
+                mStyle = 0; mSettingKey = "graphium_glass_system_surfaces"; mDefault = 1; break;
+            case "glass_launcher":
+                mStyle = 0; mSettingKey = "graphium_glass_launcher_enabled"; mDefault = 1; break;
+            case "glass_rows":
+                mStyle = 0; mSettingKey = "graphium_glass_rows_enabled"; mDefault = 1; break;
+            case "glass_rows_blur":
+                mStyle = 0; mSettingKey = "graphium_glass_rows_blur"; mDefault = 0; break;
+            case "glass_sysui_dialogs":
+                mStyle = 0; mSettingKey = "graphium_glass_sysui_dialogs"; mDefault = 0; break;
             case "glass_clear":
                 mStyle = CLEAR; mSettingKey = STYLE_KEY; mDefault = FROSTED; break;
             case "dialog_enabled": mStyle = 0; mSettingKey = "graphium_glass_dialog_enabled"; mDefault = 1; break;
@@ -60,6 +70,9 @@ public class GraphiumGlassTogglePreferenceController extends TogglePreferenceCon
 
     private String settingKey() {
         return mSettingKey.equals(STYLE_KEY) || mSettingKey.endsWith("dialog_enabled")
+                || mSettingKey.endsWith("system_surfaces") || mSettingKey.endsWith("launcher_enabled")
+                || mSettingKey.endsWith("rows_enabled") || mSettingKey.endsWith("rows_blur")
+                || mSettingKey.endsWith("sysui_dialogs")
                 ? mSettingKey : lookKey(mContext, mSettingKey);
     }
 

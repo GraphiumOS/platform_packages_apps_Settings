@@ -299,7 +299,16 @@ class WallpaperStyleActivity : Activity() {
                     while (bounds.outWidth / (sample * 2) >= width) sample *= 2
                     BitmapFactory.decodeResource(res, id, BitmapFactory.Options().apply { inSampleSize = sample })
                 }
-                SOURCE_DEVICE -> contentResolver.loadThumbnail(wall.uri!!, Size(width, height), null)
+                SOURCE_DEVICE ->
+                    try {
+                        contentResolver.loadThumbnail(wall.uri!!, Size(width, height), null)
+                    } catch (e: Exception) {
+                        // A picture from the file browser may have no thumbnail: shrink it here.
+                        ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, wall.uri!!)) { d, info, _ ->
+                            d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                            d.setTargetSampleSize((info.size.width / width).coerceAtLeast(1))
+                        }
+                    }
                 else -> {
                     val drawable = WallpaperManager.getInstance(this).drawable
                     val bitmap =
@@ -457,7 +466,15 @@ class WallpaperStyleActivity : Activity() {
         stripSelected = position
         val value = stripChoices[position].value
         when (tab) {
-            TAB_WALLPAPER -> applyFilter(value)
+            TAB_WALLPAPER ->
+                if (value == SOURCE_BROWSE) {
+                    browse()
+                    // The strip goes back to the source that was in use.
+                    stripSelected = filter
+                    strip.smoothScrollToPosition(filter)
+                } else {
+                    applyFilter(value)
+                }
             TAB_CLOCK -> pendingFont = value
             TAB_COCOON -> pendingCocoon = value
         }
@@ -517,6 +534,7 @@ class WallpaperStyleActivity : Activity() {
                         Choice(getString(R.string.wallpaper_style_all), SOURCE_ALL),
                         Choice(getString(R.string.wallpaper_style_graphium), SOURCE_GRAPHIUM),
                         Choice(getString(R.string.wallpaper_style_device), SOURCE_DEVICE),
+                        Choice(getString(R.string.wallpaper_style_browse), SOURCE_BROWSE),
                     )
             }
         stripSelected =
@@ -539,6 +557,32 @@ class WallpaperStyleActivity : Activity() {
             cards.animate().scaleY(0.96f).scaleX(0.98f).setDuration(130).withEndAction {
                 cards.animate().scaleY(1f).scaleX(1f).setDuration(200).start()
             }.start()
+        }
+    }
+
+    /** Opens the device's file browser to pick any picture as the wallpaper. */
+    private fun browse() {
+        startActivityForResult(
+            Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/*"),
+            REQUEST_BROWSE,
+        )
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (requestCode != REQUEST_BROWSE || resultCode != RESULT_OK || uri == null) return
+        val wall = Wall("b:$uri", getString(R.string.wallpaper_style_picked), SOURCE_DEVICE, uri = uri)
+        // The picked picture comes right after the current wallpaper, and is the chosen one.
+        allWalls.add(1, wall)
+        walls.add(1, wall)
+        pendingWall = wall
+        cards.adapter?.notifyDataSetChanged()
+        cards.post {
+            cards.smoothScrollToPosition(1)
+            cards.post { arrange() }
         }
     }
 
@@ -653,6 +697,8 @@ class WallpaperStyleActivity : Activity() {
         private const val SOURCE_GRAPHIUM = 1
         private const val SOURCE_DEVICE = 2
         private const val SOURCE_CURRENT = 3
+        private const val SOURCE_BROWSE = 4
+        private const val REQUEST_BROWSE = 1
         private const val MAX_DEVICE = 60
 
         private const val TAB_WALLPAPER = 0

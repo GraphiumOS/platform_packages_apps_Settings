@@ -1136,6 +1136,8 @@ For compatibility, this app can still see clipboard metadata, such as whether an
     <string name="wallpaper_style_all">All</string>
     <string name="wallpaper_style_graphium">Graphium</string>
     <string name="wallpaper_style_device">Device</string>
+    <string name="wallpaper_style_browse">Browse…</string>
+    <string name="wallpaper_style_picked">Picked</string>
     <string name="wallpaper_style_cocoon_off">Off</string>
     <string name="wallpaper_style_cocoon_water">Water</string>
     <string name="wallpaper_style_cocoon_simple">Simple</string>

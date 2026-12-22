@@ -679,7 +679,7 @@ class WallpaperStyleActivity : Activity() {
                     cornerRadius = dp(24).toFloat()
                     setColor(if (filled) accent else Color.argb(32, 128, 128, 128))
                 }
-            if (filled) setTextColor(Color.WHITE)
+            if (filled) setTextColor(attr(android.R.attr.textColorPrimaryInverse))
             setOnClickListener { onClick() }
         }
 
@@ -715,7 +715,7 @@ class WallpaperStyleActivity : Activity() {
         private const val ARC_RADIUS = 2.2f
         /** How much smaller a card beside the front one is. */
         private const val SIDE_SHRINK = 0.15f
-        private const val STRIP_ITEM = 96
+        private const val STRIP_ITEM = 124
 
         /** The lock screen clock fonts, in the order of the setting. */
         private val FONTS =

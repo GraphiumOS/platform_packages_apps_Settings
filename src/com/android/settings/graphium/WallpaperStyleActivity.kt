@@ -310,7 +310,7 @@ class WallpaperStyleActivity : Activity() {
                         }
                     }
                 else -> {
-                    val drawable = WallpaperManager.getInstance(this).drawable
+                    val drawable = WallpaperManager.getInstance(this).drawable ?: return null
                     val bitmap =
                         Bitmap.createBitmap(
                             drawable.intrinsicWidth.coerceAtLeast(1),

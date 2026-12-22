@@ -356,11 +356,15 @@ class WallpaperStyleActivity : Activity() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val item = FrameLayout(parent.context)
             item.clipChildren = false
+            // The card: the wallpaper, with a small copy of the screen drawn over it
+            val frame = FrameLayout(parent.context)
             val card = ImageView(parent.context)
             card.scaleType = ImageView.ScaleType.CENTER_CROP
             card.setBackgroundColor(Color.DKGRAY)
-            card.clipToOutline = true
-            card.outlineProvider =
+            frame.addView(card, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            frame.addView(Preview(parent.context), FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            frame.clipToOutline = true
+            frame.outlineProvider =
                 object : ViewOutlineProvider() {
                     override fun getOutline(view: View, outline: Outline) {
                         outline.setRoundRect(0, 0, view.width, view.height, dp(28).toFloat())
@@ -368,18 +372,20 @@ class WallpaperStyleActivity : Activity() {
                         outline.alpha = 0f
                     }
                 }
-            item.addView(card, FrameLayout.LayoutParams(0, 0, Gravity.CENTER))
+            item.addView(frame, FrameLayout.LayoutParams(0, 0, Gravity.CENTER))
             item.layoutParams = RecyclerView.LayoutParams(itemWidth(parent.width), MATCH_PARENT)
             return object : RecyclerView.ViewHolder(item) {}
         }
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             val item = holder.itemView as FrameLayout
-            val card = item.getChildAt(0) as ImageView
+            val frame = item.getChildAt(0) as FrameLayout
+            val card = frame.getChildAt(0) as ImageView
+            (frame.getChildAt(1) as Preview).update()
             val wall = walls[position]
             val width = (cards.width * CARD_WIDTH).toInt()
             val height = (cards.height * CARD_HEIGHT).toInt()
-            card.layoutParams = FrameLayout.LayoutParams(width, height, Gravity.CENTER)
+            frame.layoutParams = FrameLayout.LayoutParams(width, height, Gravity.CENTER)
             item.layoutParams = RecyclerView.LayoutParams(itemWidth(cards.width), MATCH_PARENT)
             card.tag = wall.key
             val cached = cache.get(wall.key)
@@ -481,8 +487,14 @@ class WallpaperStyleActivity : Activity() {
                 } else {
                     applyFilter(value)
                 }
-            TAB_CLOCK -> pendingFont = value
-            TAB_COCOON -> pendingCocoon = value
+            TAB_CLOCK -> {
+                pendingFont = value
+                refreshPreviews()
+            }
+            TAB_COCOON -> {
+                pendingCocoon = value
+                refreshPreviews()
+            }
         }
     }
 
@@ -592,6 +604,101 @@ class WallpaperStyleActivity : Activity() {
         }
     }
 
+    private fun refreshPreviews() {
+        for (i in 0 until cards.childCount) {
+            val frame = (cards.getChildAt(i) as? FrameLayout)?.getChildAt(0) as? FrameLayout
+            (frame?.getChildAt(1) as? Preview)?.update()
+        }
+    }
+
+    /**
+     * What the screen looks like with the chosen options, drawn small over the wallpaper: the
+     * lock screen's clock in the chosen font, the date, the shortcuts and Cocoon, or the home
+     * screen's icons and dock.
+     */
+    private inner class Preview(context: Context) : View(context) {
+        private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        private var typeface: Typeface = Typeface.DEFAULT
+        private var cocoon = false
+        private var scale = 1f
+
+        fun update() {
+            typeface = FONTS.getOrNull(pendingFont)?.second?.let { Typeface.create(it, Typeface.NORMAL) }
+                ?: Typeface.DEFAULT
+            cocoon = pendingCocoon != 0
+            scale = Settings.Secure.getInt(contentResolver, CLOCK_SIZE_KEY, 100).coerceIn(70, 130) / 100f
+            invalidate()
+        }
+
+        private fun fill(argb: Int) {
+            paint.style = android.graphics.Paint.Style.FILL
+            paint.color = argb
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            val w = width.toFloat()
+            val h = height.toFloat()
+            if (isLock) drawLock(canvas, w, h) else drawHome(canvas, w, h)
+        }
+
+        private fun drawLock(canvas: Canvas, w: Float, h: Float) {
+            val now = java.util.Calendar.getInstance()
+            val hour = String.format("%02d", now.get(java.util.Calendar.HOUR_OF_DAY))
+            val minute = String.format("%02d", now.get(java.util.Calendar.MINUTE))
+            // The clock, in the chosen font and size
+            paint.typeface = typeface
+            paint.textAlign = android.graphics.Paint.Align.CENTER
+            paint.textSize = h * 0.2f * scale
+            fill(Color.WHITE)
+            canvas.drawText(hour, w / 2, h * 0.24f, paint)
+            canvas.drawText(minute, w / 2, h * 0.24f + paint.textSize * 0.95f, paint)
+            // The date chip
+            val dateY = h * 0.24f + paint.textSize * 0.95f + h * 0.05f
+            fill(Color.argb(60, 255, 255, 255))
+            val chip = android.graphics.RectF(w * 0.25f, dateY, w * 0.75f, dateY + h * 0.055f)
+            canvas.drawRoundRect(chip, h, h, paint)
+            paint.typeface = Typeface.DEFAULT
+            paint.textSize = h * 0.03f
+            fill(Color.WHITE)
+            val date = java.text.SimpleDateFormat("EEE, MMM d", java.util.Locale.getDefault()).format(now.time)
+            canvas.drawText(date, w / 2, dateY + h * 0.038f, paint)
+            // The shortcuts and Cocoon along the bottom
+            val r = w * 0.07f
+            val cy = h * 0.93f
+            fill(Color.argb(190, 0, 20, 40))
+            canvas.drawCircle(w * 0.12f, cy, r, paint)
+            canvas.drawCircle(w * 0.88f, cy, r, paint)
+            if (cocoon) {
+                val pill = android.graphics.RectF(w * 0.26f, cy - r, w * 0.74f, cy + r)
+                canvas.drawRoundRect(pill, r, r, paint)
+                fill(Color.WHITE)
+                paint.textSize = h * 0.028f
+                canvas.drawText("Timer 04:30", w / 2, cy + h * 0.01f, paint)
+            }
+        }
+
+        private fun drawHome(canvas: Canvas, w: Float, h: Float) {
+            val icon = w * 0.15f
+            val gapX = (w - icon * 4) / 5f
+            fill(Color.argb(110, 255, 255, 255))
+            for (row in 0 until 5) {
+                for (col in 0 until 4) {
+                    val x = gapX + col * (icon + gapX)
+                    val y = h * 0.10f + row * (icon + h * 0.045f)
+                    canvas.drawRoundRect(x, y, x + icon, y + icon, icon * 0.3f, icon * 0.3f, paint)
+                }
+            }
+            // The dock
+            fill(Color.argb(90, 255, 255, 255))
+            canvas.drawRoundRect(w * 0.06f, h * 0.84f, w * 0.94f, h * 0.84f + icon * 1.3f, icon * 0.6f, icon * 0.6f, paint)
+            fill(Color.argb(150, 255, 255, 255))
+            for (col in 0 until 4) {
+                val x = gapX + col * (icon + gapX)
+                canvas.drawRoundRect(x, h * 0.84f + icon * 0.15f, x + icon, h * 0.84f + icon * 1.15f, icon * 0.3f, icon * 0.3f, paint)
+            }
+        }
+    }
+
     private fun openMore() {
         if (tab == TAB_HOME) {
             val home = packageManager
@@ -698,6 +805,7 @@ class WallpaperStyleActivity : Activity() {
         private const val FONT_KEY = "lockscreen_clock_font"
         private const val COCOON_ENABLED = "cocoon_lockscreen_enabled"
         private const val COCOON_ANIMATION = "cocoon_animation"
+        private const val CLOCK_SIZE_KEY = "lockscreen_clock_size"
 
         private const val SOURCE_ALL = 0
         private const val SOURCE_GRAPHIUM = 1

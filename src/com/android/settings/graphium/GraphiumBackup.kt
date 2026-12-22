@@ -98,6 +98,7 @@ object GraphiumBackup {
         Settings.Secure.LOCKSCREEN_MEDIA_ART,
         Settings.Secure.LOCKSCREEN_MEDIA_ART_FILTER,
         Settings.Secure.LOCKSCREEN_MEDIA_ART_ALPHA,
+        Settings.Secure.LOCKSCREEN_CLOCK_SIZE,
         Settings.Secure.LOCKSCREEN_MEDIA_ART_BLUR,
         Settings.Secure.BATTERY_STYLE,
         Settings.Secure.POCKET_DELAY,

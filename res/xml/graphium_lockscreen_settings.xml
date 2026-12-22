@@ -37,6 +37,13 @@
             android:dependency="lockscreen_media_art"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
         <ListPreference
+            android:key="lockscreen_clock_size"
+            android:title="@string/lockscreen_clock_size_title"
+            android:entries="@array/lockscreen_clock_size_entries"
+            android:entryValues="@array/lockscreen_clock_size_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
             android:key="lockscreen_depth_scene"
             android:title="@string/lockscreen_depth_title"
             android:entries="@array/lockscreen_depth_entries"

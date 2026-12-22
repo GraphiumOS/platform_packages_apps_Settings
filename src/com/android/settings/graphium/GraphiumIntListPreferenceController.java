@@ -42,6 +42,7 @@ public class GraphiumIntListPreferenceController extends BasePreferenceControlle
             case "fingerprint_icon_color": return ExtSettings.FINGERPRINT_ICON_COLOR;
             case "lockscreen_media_art_filter": return ExtSettings.LOCKSCREEN_MEDIA_ART_FILTER;
             case "lockscreen_media_art_alpha": return ExtSettings.LOCKSCREEN_MEDIA_ART_ALPHA;
+            case "lockscreen_clock_size": return ExtSettings.LOCKSCREEN_CLOCK_SIZE;
             case "lockscreen_media_art_blur": return ExtSettings.LOCKSCREEN_MEDIA_ART_BLUR;
             case "battery_style": return ExtSettings.BATTERY_STYLE;
             case "pocket_delay": return ExtSettings.POCKET_DELAY;

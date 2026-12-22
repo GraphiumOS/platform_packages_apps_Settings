@@ -1116,6 +1116,17 @@ For compatibility, this app can still see clipboard metadata, such as whether an
         <item>2</item>
         <item>3</item>
     </string-array>
+    <string name="lockscreen_clock_size_title">Clock size</string>
+    <string-array name="lockscreen_clock_size_entries">
+        <item>Small</item>
+        <item>Normal</item>
+        <item>Large</item>
+    </string-array>
+    <string-array name="lockscreen_clock_size_values" translatable="false">
+        <item>80</item>
+        <item>100</item>
+        <item>120</item>
+    </string-array>
     <string-array name="lockscreen_media_art_alpha_entries">
         <item>100%</item>
         <item>80%</item>

@@ -6948,6 +6948,17 @@
         </activity>
 
         <activity
+            android:name="com.android.settings.graphium.WallpaperStyleEntryActivity"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.graphium.action.WALLPAPER_STYLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
             android:name="com.android.settings.graphium.WallpaperStyleActivity"
             android:label="@string/graphium_wallpaper_style_title"
             android:theme="@android:style/Theme.DeviceDefault.DayNight"

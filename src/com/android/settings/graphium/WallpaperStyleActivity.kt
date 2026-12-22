@@ -55,9 +55,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
 import java.util.concurrent.Executors
 import kotlin.math.abs
-import kotlin.math.asin
 import kotlin.math.min
-import kotlin.math.sqrt
 
 /**
  * Graphium > Wallpaper & style > Lock screen / Home screen. From the top: Cancel and Apply, the
@@ -156,8 +154,7 @@ class WallpaperStyleActivity : Activity() {
         )
         cards.addOnLayoutChangeListener { _, l, t, r, b, oldL, oldT, oldR, oldB ->
             if (r - l != oldR - oldL || b - t != oldB - oldT) {
-                val sideCard = (r - l) * ITEM_SPACING
-                val pad = ((r - l) - sideCard.toInt()) / 2
+                val pad = ((r - l) - itemWidth(r - l)) / 2
                 cards.setPadding(pad, 0, pad, 0)
             }
             cards.post { arrange() }
@@ -310,7 +307,19 @@ class WallpaperStyleActivity : Activity() {
                         }
                     }
                 else -> {
-                    val drawable = WallpaperManager.getInstance(this).drawable ?: return null
+                    val manager = WallpaperManager.getInstance(this)
+                    val flag = if (isLock) WallpaperManager.FLAG_LOCK else WallpaperManager.FLAG_SYSTEM
+                    // The one this page changes: the lock screen's, or the home screen's.
+                    val own =
+                        try {
+                            manager.getWallpaperFile(flag)?.use {
+                                BitmapFactory.decodeFileDescriptor(it.fileDescriptor)
+                            }
+                        } catch (e: Exception) {
+                            null
+                        }
+                    if (own != null) return own
+                    val drawable = manager.getDrawable() ?: return null
                     val bitmap =
                         Bitmap.createBitmap(
                             drawable.intrinsicWidth.coerceAtLeast(1),
@@ -360,7 +369,7 @@ class WallpaperStyleActivity : Activity() {
                     }
                 }
             item.addView(card, FrameLayout.LayoutParams(0, 0, Gravity.CENTER))
-            item.layoutParams = RecyclerView.LayoutParams((parent.width * ITEM_SPACING).toInt(), MATCH_PARENT)
+            item.layoutParams = RecyclerView.LayoutParams(itemWidth(parent.width), MATCH_PARENT)
             return object : RecyclerView.ViewHolder(item) {}
         }
 
@@ -371,7 +380,7 @@ class WallpaperStyleActivity : Activity() {
             val width = (cards.width * CARD_WIDTH).toInt()
             val height = (cards.height * CARD_HEIGHT).toInt()
             card.layoutParams = FrameLayout.LayoutParams(width, height, Gravity.CENTER)
-            item.layoutParams = RecyclerView.LayoutParams((cards.width * ITEM_SPACING).toInt(), MATCH_PARENT)
+            item.layoutParams = RecyclerView.LayoutParams(itemWidth(cards.width), MATCH_PARENT)
             card.tag = wall.key
             val cached = cache.get(wall.key)
             if (cached != null) {
@@ -387,25 +396,22 @@ class WallpaperStyleActivity : Activity() {
         }
     }
 
-    /** The front card is bigger; the others shrink and sit lower on a circle, tilted outwards. */
+    /** A card and the margin after it, which is how far apart the cards sit. */
+    private fun itemWidth(total: Int) = (total * CARD_WIDTH).toInt() + dp(CARD_MARGIN)
+
+    /** The cards sit in a straight row with a margin between; the front one is a little bigger. */
     private fun arrange() {
         val middle = cards.width / 2f
-        val radius = cards.width * ARC_RADIUS
         for (i in 0 until cards.childCount) {
             val child = cards.getChildAt(i)
             val x = (child.left + child.right) / 2f - middle
-            val distance = abs(x) / (cards.width * ITEM_SPACING)
+            val distance = abs(x) / itemWidth(cards.width)
             val scale = 1f - SIDE_SHRINK * min(distance, 1f)
-            val dx = x.coerceIn(-radius * 0.95f, radius * 0.95f)
             val card = (child as FrameLayout).getChildAt(0)
             card.pivotX = card.width / 2f
             card.pivotY = card.height / 2f
             card.scaleX = scale
             card.scaleY = scale
-            card.translationY = radius - sqrt(radius * radius - dx * dx)
-            card.rotation = Math.toDegrees(asin((dx / radius).toDouble())).toFloat()
-            // The front card is on top
-            child.translationZ = 20f - min(distance, 10f)
         }
     }
 
@@ -707,14 +713,12 @@ class WallpaperStyleActivity : Activity() {
         private const val TAB_COCOON = 3
         private const val TAB_HOME = 4
 
-        /** How far apart the cards are, of the width; the front card is 0.72 of it. */
-        private const val ITEM_SPACING = 0.18f
-        private const val CARD_WIDTH = 0.72f
+        /** The width of a card, of the screen's, and the margin between cards, in dp. */
+        private const val CARD_WIDTH = 0.62f
+        private const val CARD_MARGIN = 16
         private const val CARD_HEIGHT = 0.96f
-        /** The cards sit on a circle this big, of the width. */
-        private const val ARC_RADIUS = 2.2f
         /** How much smaller a card beside the front one is. */
-        private const val SIDE_SHRINK = 0.15f
+        private const val SIDE_SHRINK = 0.1f
         private const val STRIP_ITEM = 124
 
         /** The lock screen clock fonts, in the order of the setting. */

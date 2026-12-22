@@ -1116,6 +1116,31 @@ For compatibility, this app can still see clipboard metadata, such as whether an
         <item>2</item>
         <item>3</item>
     </string-array>
+    <string name="graphium_wallpaper_style_title">Wallpaper &amp; style</string>
+    <string name="graphium_wallpaper_style_summary">Wallpaper, clock, shortcuts and Cocoon for the lock screen and home screen</string>
+    <string name="wallpaper_style_lock_page_title">Lock screen</string>
+    <string name="wallpaper_style_lock_page_summary">Wallpaper, clock font, shortcuts, Cocoon</string>
+    <string name="wallpaper_style_home_page_title">Home screen</string>
+    <string name="wallpaper_style_home_page_summary">Wallpaper and launcher</string>
+    <string name="wallpaper_style_lock">Lock screen</string>
+    <string name="wallpaper_style_home">Home screen</string>
+    <string name="wallpaper_style_cancel">Cancel</string>
+    <string name="wallpaper_style_apply">Apply</string>
+    <string name="wallpaper_style_current">Current</string>
+    <string name="wallpaper_style_failed">The wallpaper could not be set</string>
+    <string name="wallpaper_style_tab_wallpaper">Wallpaper</string>
+    <string name="wallpaper_style_tab_clock">Clock</string>
+    <string name="wallpaper_style_tab_shortcuts">Shortcuts</string>
+    <string name="wallpaper_style_tab_cocoon">Cocoon</string>
+    <string name="wallpaper_style_tab_launcher">Launcher</string>
+    <string name="wallpaper_style_all">All</string>
+    <string name="wallpaper_style_graphium">Graphium</string>
+    <string name="wallpaper_style_device">Device</string>
+    <string name="wallpaper_style_cocoon_off">Off</string>
+    <string name="wallpaper_style_cocoon_water">Water</string>
+    <string name="wallpaper_style_cocoon_simple">Simple</string>
+    <string name="wallpaper_style_cocoon_still">Still</string>
+    <string name="wallpaper_style_open_more">More settings</string>
     <string name="lockscreen_clock_size_title">Clock size</string>
     <string-array name="lockscreen_clock_size_entries">
         <item>Small</item>

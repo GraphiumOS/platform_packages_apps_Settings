@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="graphium_wallpaper_style_screen"
+    android:title="@string/graphium_wallpaper_style_title">
+    <Preference
+        android:key="wallpaper_style_lock"
+        android:title="@string/wallpaper_style_lock_page_title"
+        android:summary="@string/wallpaper_style_lock_page_summary">
+        <intent
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.graphium.WallpaperStyleActivity">
+            <extra android:name="target" android:value="lock" />
+        </intent>
+    </Preference>
+    <Preference
+        android:key="wallpaper_style_home"
+        android:title="@string/wallpaper_style_home_page_title"
+        android:summary="@string/wallpaper_style_home_page_summary">
+        <intent
+            android:targetPackage="com.android.settings"
+            android:targetClass="com.android.settings.graphium.WallpaperStyleActivity">
+            <extra android:name="target" android:value="home" />
+        </intent>
+    </Preference>
+</PreferenceScreen>

@@ -21,7 +21,6 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
@@ -6946,23 +6945,6 @@
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
                 android:value="@string/menu_key_apps"/>
         </activity>
-
-        <activity
-            android:name="com.android.settings.graphium.WallpaperStyleEntryActivity"
-            android:theme="@android:style/Theme.NoDisplay"
-            android:excludeFromRecents="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.graphium.action.WALLPAPER_STYLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name="com.android.settings.graphium.WallpaperStyleActivity"
-            android:label="@string/graphium_wallpaper_style_title"
-            android:theme="@android:style/Theme.DeviceDefault.DayNight"
-            android:exported="false" />
 
         <activity
             android:name="com.android.settings.graphium.QsLookActivity"

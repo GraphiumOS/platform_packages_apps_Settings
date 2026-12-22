@@ -97,12 +97,6 @@
             android:summary="@string/graphium_quick_settings_summary"
             android:fragment="com.android.settings.graphium.GraphiumQuickSettingsFragment" />
         <com.android.settings.widget.HomepagePreference
-            android:key="graphium_wallpaper_style"
-            android:icon="@drawable/ic_homepage_display"
-            android:title="@string/graphium_wallpaper_style_title"
-            android:summary="@string/graphium_wallpaper_style_summary"
-            android:fragment="com.android.settings.graphium.GraphiumWallpaperStyleFragment" />
-        <com.android.settings.widget.HomepagePreference
             android:key="graphium_lockscreen"
             android:icon="@drawable/ic_homepage_notification"
             android:title="@string/graphium_lockscreen_title"

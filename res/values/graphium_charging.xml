@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="charging_animation_style_title">Animation style</string>
+    <string name="charging_animation_color_title">Animation color</string>
+    <string name="charging_animation_duration_title">Animation length</string>
+    <string name="charging_animation_opacity_title">Animation opacity</string>
+    <string name="charging_animation_percent_title">Show battery level</string>
+    <string name="charging_animation_dim_title">Dim the screen</string>
+    <string name="charging_animation_preview_title">Preview</string>
+    <string name="charging_animation_preview_summary">Play the animation now.</string>
+
+    <string-array name="charging_animation_style_entries">
+        <item>Ripple</item>
+        <item>Rings</item>
+        <item>Bubbles</item>
+        <item>Liquid</item>
+        <item>Gauge</item>
+        <item>Edge glow</item>
+    </string-array>
+    <string-array name="charging_animation_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="charging_animation_color_entries">
+        <item>Green</item>
+        <item>System accent</item>
+        <item>By battery level</item>
+        <item>White</item>
+        <item>Blue</item>
+        <item>Purple</item>
+    </string-array>
+    <string-array name="charging_animation_color_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="charging_animation_duration_entries">
+        <item>Short</item>
+        <item>Normal</item>
+        <item>Long</item>
+        <item>Extra long</item>
+    </string-array>
+    <string-array name="charging_animation_duration_values" translatable="false">
+        <item>1000</item>
+        <item>1500</item>
+        <item>2500</item>
+        <item>4000</item>
+    </string-array>
+
+    <string-array name="charging_animation_opacity_entries">
+        <item>40%</item>
+        <item>60%</item>
+        <item>80%</item>
+        <item>100%</item>
+    </string-array>
+    <string-array name="charging_animation_opacity_values" translatable="false">
+        <item>40</item>
+        <item>60</item>
+        <item>80</item>
+        <item>100</item>
+    </string-array>
+</resources>

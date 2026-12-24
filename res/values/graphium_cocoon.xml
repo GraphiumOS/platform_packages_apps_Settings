@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="graphium_cocoon_title">Cocoon</string>
+    <string name="graphium_cocoon_summary">Notifications, music and timers in one pill on the lock screen</string>
+    <string name="graphium_cocoon_content_title">Content on a locked phone</string>
+    <string name="graphium_cocoon_events_title">Events to show</string>
+    <string name="graphium_cocoon_animation_title">Swipe animation</string>
+    <string name="graphium_cocoon_icon_title">Lock and fingerprint icon</string>
+    <string name="graphium_cocoon_curves_title">Show side curves</string>
+    <string name="graphium_cocoon_haptics_title">Vibrate on swipe</string>
+
+    <string-array name="graphium_cocoon_event_entries">
+        <item>Audio recording</item>
+        <item>Media</item>
+        <item>Calls</item>
+        <item>Notifications</item>
+        <item>Timer</item>
+        <item>Stopwatch</item>
+        <item>Alarm</item>
+        <item>Bluetooth</item>
+        <item>Hotspot</item>
+        <item>Ringer mode</item>
+        <item>VPN</item>
+        <item>Flashlight</item>
+        <item>Ongoing activities</item>
+        <item>Biometric unlock</item>
+        <item>Calls, recording and casting chips</item>
+        <item>Clipboard</item>
+    </string-array>
+    <string-array name="graphium_cocoon_event_values" translatable="false">
+        <item>audio_recording</item>
+        <item>media</item>
+        <item>call</item>
+        <item>notification</item>
+        <item>timer</item>
+        <item>stopwatch</item>
+        <item>alarm</item>
+        <item>bluetooth</item>
+        <item>hotspot</item>
+        <item>ringer</item>
+        <item>vpn</item>
+        <item>torch</item>
+        <item>promoted_ongoing</item>
+        <item>biometric_unlock</item>
+        <item>aosp_chip</item>
+        <item>clipboard</item>
+    </string-array>
+
+    <string-array name="graphium_cocoon_content_entries">
+        <item>Follow lock screen settings</item>
+        <item>Show everything</item>
+        <item>App names only</item>
+    </string-array>
+    <string-array name="graphium_cocoon_content_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="graphium_cocoon_animation_entries">
+        <item>Water drop</item>
+        <item>Simple</item>
+        <item>None</item>
+    </string-array>
+    <string-array name="graphium_cocoon_animation_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="graphium_cocoon_icon_entries">
+        <item>Hide while Cocoon shows</item>
+        <item>Always hide</item>
+        <item>Never hide</item>
+    </string-array>
+    <string-array name="graphium_cocoon_icon_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

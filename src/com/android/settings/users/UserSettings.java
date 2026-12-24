@@ -549,7 +549,8 @@ public class UserSettings extends SettingsPreferenceFragment
         if (!mUserCaps.mIsMain
                 && !isCurrentUserGuest()
                 && !mUserManager.isProfile()
-                && !flagShowUserDetailsSettingsForSelf()) {
+                && !flagShowUserDetailsSettingsForSelf()
+                && !com.android.settings.graphium.SystemClonerHelper.isInCloneSpace(getContext())) {
             String nickname = mUserManager.getUserName();
             MenuItem removeThisUser = menu.add(0, MENU_REMOVE_USER, pos++,
                     getResources().getString(R.string.user_remove_user_menu, nickname));
@@ -1463,19 +1464,22 @@ public class UserSettings extends SettingsPreferenceFragment
         final ArrayList<Integer> missingIcons = new ArrayList<>();
         final ArrayList<UserPreference> userPreferences = new ArrayList<>();
 
+        final boolean inCloneSpace =
+                com.android.settings.graphium.SystemClonerHelper.isInCloneSpace(context);
+
         // mMePreference shows a icon for current user. However when current user is a guest, we
         // don't show the guest user icon, instead we show two preferences for guest user to
         // exit and reset itself. Hence we don't add mMePreference, i.e. guest user to the
         // list of users visible in the UI.
-        if (!isCurrentUserGuest()) {
+        if (!isCurrentUserGuest() && !inCloneSpace) {
             userPreferences.add(mMePreference);
         }
 
-        boolean canOpenUserDetails =
-                isCurrentUserAdmin()
+        boolean canOpenUserDetails = !inCloneSpace
+                && (isCurrentUserAdmin()
                         || (canSwitchUserNow()
                                 && !mUserCaps.mDisallowSwitchUser
-                                && mUserCaps.mUserSwitchingUiEnabled);
+                                && mUserCaps.mUserSwitchingUiEnabled));
 
         for (UserInfo user : users) {
             if (user.isGuest()) {
@@ -1492,7 +1496,7 @@ public class UserSettings extends SettingsPreferenceFragment
                 userPreferences.add(pref);
                 pref.setOnPreferenceClickListener(this);
                 pref.setEnabled(canOpenUserDetails);
-                pref.setSelectable(true);
+                pref.setSelectable(canOpenUserDetails);
                 pref.setKey("id=" + user.id);
             }
             if (pref == null) {

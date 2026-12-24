@@ -36,6 +36,20 @@
             android:summary="%s"
             android:dependency="lockscreen_media_art"
             settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="lockscreen_clock_size"
+            android:title="@string/lockscreen_clock_size_title"
+            android:entries="@array/lockscreen_clock_size_entries"
+            android:entryValues="@array/lockscreen_clock_size_values"
+            android:summary="%s"
+            settings:controller="com.android.settings.graphium.GraphiumIntListPreferenceController" />
+        <ListPreference
+            android:key="lockscreen_depth_scene"
+            android:title="@string/lockscreen_depth_title"
+            android:entries="@array/lockscreen_depth_entries"
+            android:entryValues="@array/lockscreen_depth_values"
+            android:summary="@string/lockscreen_depth_summary"
+            settings:controller="com.android.settings.graphium.GraphiumDepthWallpaperController" />
         <SwitchPreferenceCompat
             android:key="unlock_ripple"
             android:title="@string/unlock_ripple_title"
@@ -123,6 +137,58 @@
             android:title="@string/fingerprint_error_vibration_title"
             android:summary="@string/fingerprint_error_vibration_summary"
             settings:controller="com.android.settings.graphium.GraphiumBoolTogglePreferenceController" />
+    </PreferenceCategory>
+
+
+    <PreferenceCategory
+        android:key="graphium_cocoon_cat"
+        android:title="@string/graphium_cocoon_title">
+        <SwitchPreferenceCompat
+            android:key="cocoon_lockscreen_enabled"
+            android:title="@string/graphium_cocoon_title"
+            android:summary="@string/graphium_cocoon_summary"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <ListPreference
+            android:key="cocoon_content"
+            android:title="@string/graphium_cocoon_content_title"
+            android:summary="%s"
+            android:entries="@array/graphium_cocoon_content_entries"
+            android:entryValues="@array/graphium_cocoon_content_values"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <MultiSelectListPreference
+            android:key="cocoon_lockscreen_events"
+            android:title="@string/graphium_cocoon_events_title"
+            android:entries="@array/graphium_cocoon_event_entries"
+            android:entryValues="@array/graphium_cocoon_event_values"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <ListPreference
+            android:key="cocoon_animation"
+            android:title="@string/graphium_cocoon_animation_title"
+            android:summary="%s"
+            android:entries="@array/graphium_cocoon_animation_entries"
+            android:entryValues="@array/graphium_cocoon_animation_values"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <ListPreference
+            android:key="cocoon_fingerprint_icon"
+            android:title="@string/graphium_cocoon_icon_title"
+            android:summary="%s"
+            android:entries="@array/graphium_cocoon_icon_entries"
+            android:entryValues="@array/graphium_cocoon_icon_values"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <SwitchPreferenceCompat
+            android:key="cocoon_curves"
+            android:title="@string/graphium_cocoon_curves_title"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
+        <SwitchPreferenceCompat
+            android:key="cocoon_haptics"
+            android:title="@string/graphium_cocoon_haptics_title"
+            android:dependency="cocoon_lockscreen_enabled"
+            settings:controller="com.android.settings.graphium.GraphiumCocoonController" />
     </PreferenceCategory>
 
 </PreferenceScreen>
